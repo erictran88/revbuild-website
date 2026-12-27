@@ -1,9 +1,9 @@
 "use client";
 
 import { contactForm } from "@content/contact-form";
-import { home } from "@content/pages/home";
 import { buttonClass } from "@/components/button";
 import { useInquiry } from "@/components/use-inquiry";
+import { homeFor } from "@/lib/home";
 import type { Field } from "@/lib/contact/schema";
 import { HONEYPOT } from "@/lib/contact/spam";
 import type { Locale } from "@/lib/i18n";
@@ -13,13 +13,13 @@ const fixed = { inquiryType: "public-workshop", contactMethod: "zalo" } as const
 
 /** Three fields to save a seat. It uses the same checks and destination as the contact form. */
 export function WorkshopForm({ locale, hasDate }: { locale: Locale; hasDate: boolean }) {
-  const t = home[locale].register;
+  const t = homeFor(locale).register;
   const shared = contactForm[locale];
   const { formRef, status, errors, submitError, onSubmit } = useInquiry(locale, fields, fixed);
 
   if (status === "sent") {
     return (
-      <div role="status" className="sheet p-6 sm:p-10">
+      <div role="status" className="py-6">
         <h3 className="wide text-section">{t.success.title}</h3>
         <p className="mt-3 text-lead text-muted">{hasDate ? t.success.withDate : t.success.noDate}</p>
       </div>
@@ -34,11 +34,11 @@ export function WorkshopForm({ locale, hasDate }: { locale: Locale; hasDate: boo
     "aria-describedby": errors[name] ? `${name}-error` : undefined,
   });
   const control = "block w-full rounded-sm border border-control bg-white px-4 py-3 aria-invalid:border-2 aria-invalid:border-error";
-  const label = (name: "fullName" | "phone" | "goal") => <label htmlFor={name} className="mb-2 block font-bold">{t.labels[name]}</label>;
+  const label = (name: "fullName" | "phone" | "goal") => <label htmlFor={name} className="mb-2 block text-[0.9375rem] font-semibold">{t.labels[name]}</label>;
   const error = (name: Field) => errors[name] && <p id={`${name}-error`} className="mt-2 text-base text-error">{shared.fieldErrors[errors[name]]}</p>;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="sheet relative grid gap-5 p-5 sm:p-10">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative grid gap-4">
       <div>{label("fullName")}<input {...props("fullName")} type="text" autoComplete="name" className={control} />{error("fullName")}</div>
       <div>{label("phone")}<input {...props("phone")} type="tel" autoComplete="tel" className={control} />{error("phone")}</div>
       <div>{label("goal")}<textarea {...props("goal")} rows={3} className={control} />{error("goal")}</div>

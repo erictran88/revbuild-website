@@ -36,7 +36,7 @@ test("every internal link works", async ({ page, request }) => {
   expect(links.size).toBeGreaterThan(25);
   for (const href of links) expect((await request.get(all + href)).status(), href).toBe(200);
   await page.goto("/vi");
-  for (const id of ["workshop", "eric", "register", "business"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  for (const id of ["lo-trinh", "thuc-hanh", "mau-ai", "workshop", "giu-cho"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
 test("redirects to Vietnamese and returns real 404s", async ({ page, request }) => {
@@ -50,14 +50,14 @@ test("redirects to Vietnamese and returns real 404s", async ({ page, request }) 
 
 test("the header leads to each part of the homepage", async ({ page, viewport }) => {
   await page.goto("/vi/contact");
-  if (viewport!.width >= 1024) {
-    await page.getByRole("banner").getByRole("link", { name: "Người hướng dẫn" }).click();
-    await expect(page).toHaveURL(/\/vi#eric$/);
-    await expect(page.locator("#eric h2")).toBeInViewport();
-  }
-  await page.getByRole("banner").getByRole("link", { name: "Giữ chỗ" }).click();
-  await expect(page).toHaveURL(/\/vi#register$/);
-  await expect(page.locator("#register h2")).toBeInViewport();
+  const banner = page.getByRole("banner");
+  if (viewport!.width < 1024) await banner.getByRole("button", { name: "Menu" }).click();
+  await banner.getByRole("link", { name: "Bài thực hành" }).click();
+  await expect(page).toHaveURL(/\/vi#thuc-hanh$/);
+  await expect(page.locator("#thuc-hanh h2")).toBeInViewport();
+  if (viewport!.width < 640) return;
+  await banner.getByRole("link", { name: "Giữ chỗ" }).click();
+  await expect(page.locator("#giu-cho h2")).toBeInViewport();
 });
 
 test("articles can be searched without accents, filtered, and shared by URL", async ({ page }) => {
@@ -80,21 +80,56 @@ test("build page filters by category", async ({ page }) => {
   await expect(page.locator("main article")).toHaveCount(1);
 });
 
-test("the sample email switches between notes, draft and edits, also by keyboard", async ({ page }) => {
+test("the roadmap opens one week at a time, by tab, keyboard, button and link", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.getByText("trước 17h thứ Năm").last()).toBeVisible();
-  await page.getByRole("tab", { name: "AI viết nháp" }).click();
-  await expect(page.getByText("trước 17h thứ Năm").last()).toBeHidden();
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.getByRole("tab", { name: "Bạn ghi chú" })).toBeFocused();
-  await expect(page.getByText("mình hứa gửi file mẫu")).toBeVisible();
+  const panel = page.getByRole("tabpanel");
+  await expect(panel).toHaveCount(1);
+  await page.getByRole("tab", { name: "Tìm khách" }).click();
+  await expect(panel).toContainText("Tìm đúng khách để gọi");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Gặp khách" })).toBeFocused();
+  await expect(panel).toContainText("Vào cuộc gặp đã có chuẩn bị");
+  await panel.getByRole("button", { name: /Tiếp theo/ }).click();
+  await expect(panel).toContainText("Theo sát mà không làm phiền");
+  await expect(page.getByRole("tab", { name: "Theo sát" })).toBeFocused();
+  // The same link works twice, even though the address does not change the second time.
+  for (let click = 0; click < 2; click++) {
+    await page.locator("#thuc-hanh").getByRole("link", { name: /Tuần 6/ }).click();
+    await expect(page.getByRole("tab", { name: "Quy trình" })).toBeInViewport();
+    await expect(panel).toContainText("Biến cách làm thành quy trình");
+    await page.getByRole("tab", { name: "Nội dung" }).click();
+  }
+  await page.goto("/vi/contact");
+  await page.goto("/vi#tuan-4");
+  await expect(panel).toContainText("Theo sát mà không làm phiền");
+  await expect(page.getByRole("tab", { name: "Theo sát" })).toBeInViewport();
+});
+
+test("prompts can be filtered, read and copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/vi");
+  const library = page.locator("#mau-ai");
+  await expect(library.getByRole("listitem")).toHaveCount(12);
+  await library.getByRole("button", { name: /^Theo sát/ }).click();
+  await expect(library.getByRole("listitem")).toHaveCount(2);
+  await library.getByRole("button", { name: /Email sau cuộc gặp/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("tối đa 120 chữ");
+  const axe = await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(axe.violations.map((v) => v.id)).toEqual([]);
+  await dialog.getByRole("button", { name: "Chép mẫu này" }).click();
+  await expect(dialog.getByRole("status")).toContainText("Đã chép");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("[dán ghi chú]");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(library.getByRole("button", { name: /Email sau cuộc gặp/ })).toBeFocused();
 });
 
 test("a seat can be saved with a name, a Zalo number and one task", async ({ page, request }, info) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.2.0.${info.workerIndex}` });
   await page.goto("/vi");
   await page.evaluate(() => ((window as Window & { dataLayer?: unknown[] }).dataLayer = []));
-  await page.locator("#register").getByRole("button", { name: "Giữ chỗ" }).click();
+  await page.locator("#giu-cho").getByRole("button", { name: "Giữ chỗ" }).click();
   await expect(page.getByLabel("Tên của bạn")).toBeFocused();
   await expect(page.getByText("Vui lòng điền mục này.")).toHaveCount(3);
 
@@ -104,7 +139,7 @@ test("a seat can be saved with a name, a Zalo number and one task", async ({ pag
   await page.getByLabel("Việc bạn muốn làm cùng AI").fill("Báo giá");
   await page.getByLabel(/liên hệ với tôi qua Zalo/).check();
   await page.waitForTimeout(3100);
-  await page.locator("#register").getByRole("button", { name: "Giữ chỗ" }).click();
+  await page.locator("#giu-cho").getByRole("button", { name: "Giữ chỗ" }).click();
   await expect(page.getByText("Đã giữ chỗ cho bạn.")).toBeVisible();
 
   const received: { fullName: string }[] = await (await request.get("http://localhost:3211")).json();
@@ -113,21 +148,9 @@ test("a seat can be saved with a name, a Zalo number and one task", async ({ pag
   expect(events).toEqual([{ event: "generate_lead", inquiry_type: "public-workshop", audience: "individual", locale: "vi" }]);
 });
 
-test("phones keep the price and button in reach, without doubling them", async ({ page, viewport }) => {
-  await page.goto("/vi");
-  const bar = page.locator("div.sticky.bottom-0");
-  await expect(bar).toBeHidden();
-  await page.locator("#eric").scrollIntoViewIfNeeded();
-  if (viewport!.width >= 1024) return expect(bar).toBeHidden();
-  await expect(bar).toBeVisible();
-  await bar.getByRole("link", { name: "Giữ chỗ" }).click();
-  await expect(page.locator("#register h2")).toBeInViewport();
-  await expect(bar).toBeHidden();
-});
-
 test("companies go to the contact form with the right request chosen", async ({ page }) => {
   await page.goto("/vi");
-  await page.getByRole("link", { name: "Trao đổi với Eric" }).click();
+  await page.locator("#workshop").getByRole("link", { name: "Trao đổi dự án AI" }).click();
   await expect(page.getByLabel("Bạn quan tâm đến điều gì?")).toHaveValue("corporate-workshop");
   await expect(page.getByLabel("Công ty")).toHaveAttribute("required");
   await page.getByLabel("Bạn quan tâm đến điều gì?").selectOption("public-workshop");

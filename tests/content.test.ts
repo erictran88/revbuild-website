@@ -8,6 +8,7 @@ import { contactForm } from "@content/contact-form";
 import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
 import { liveLocales } from "@content/launch";
+import { projects, weeks } from "@content/roadmap";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
@@ -26,7 +27,8 @@ function shape(value: unknown): unknown {
 
 describe("bilingual content", () => {
   it("has matching structure in both languages", () => {
-    expect(shape(home.vi)).toEqual(shape(home.en));
+    if (home.en) expect(shape(home.vi)).toEqual(shape(home.en));
+    expect(home.en || !liveLocales.includes("en"), "write home.en before opening English").toBeTruthy();
     expect(shape(about.vi)).toEqual(shape(about.en));
     expect(shape(founder.bio.vi)).toEqual(shape(founder.bio.en));
     expect(shape(contactForm.vi)).toEqual(shape(contactForm.en));
@@ -64,6 +66,19 @@ describe("bilingual content", () => {
       expect(isLivePage(`/${rest.join("/")}`), url).toBe(true);
     }
     for (const x of [...products, ...getArticles("vi")].filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(x.slug))).toBe(false);
+  });
+});
+
+describe("roadmap", () => {
+  it("shows the real number of weeks, sessions and prompts", () => {
+    const { stats } = home.vi.hero;
+    expect(stats.slice(0, 3).map((s) => Number(s.value))).toEqual([weeks.length, weeks.flatMap((w) => w.sessions).length, weeks.flatMap((w) => w.prompts).length]);
+  });
+  it("gives every prompt its own id and something to fill in or act on", () => {
+    const prompts = weeks.flatMap((w) => w.prompts);
+    expect(new Set(prompts.map((p) => p.id)).size).toBe(prompts.length);
+    for (const p of prompts) expect(p.text.split("\n").length, p.id).toBeGreaterThanOrEqual(4);
+    for (const p of projects) expect(weeks[p.week - 1], p.name).toBeDefined();
   });
 });
 

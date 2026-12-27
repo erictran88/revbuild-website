@@ -45,6 +45,7 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 content/                 Toàn bộ nội dung. Sửa chữ ở đây, không cần động vào giao diện
   launch.ts              TRANG VÀ NGÔN NGỮ NÀO ĐANG MỞ cho khách xem
   offers.ts              WORKSHOP, DỊCH VỤ, GIÁ, lịch workshop
+  roadmap.ts             LỘ TRÌNH 6 TUẦN, mẫu yêu cầu AI, bài thực hành
   use-cases.ts           Tình huống ứng dụng và quy trình người/AI
   products.ts            Sản phẩm trong trang Xây dựng, danh mục, trạng thái
   site.ts                Tên, tagline, các câu thương hiệu
@@ -67,7 +68,7 @@ tests/  e2e/             Unit test và test trình duyệt
 
 ## Mở và ẩn trang
 
-Web đang mở trang chủ (workshop AI cho Sales B2B) và trang liên hệ, chỉ tiếng Việt. Các trang Học, Ứng dụng, Xây dựng, Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
+Web đang mở trang chủ (lộ trình 6 tuần đưa AI vào công việc Sales, kho mẫu AI, workshop và dịch vụ) và trang liên hệ, chỉ tiếng Việt. Các trang Học, Ứng dụng, Xây dựng, Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
 
 Mở lại trong `content/launch.ts`: thêm `"/learn"` vào `livePages`, hoặc `"en"` vào `liveLocales`. Menu, chân trang và sitemap tự cập nhật. Trước khi mở, thay hết nội dung mẫu của trang đó.
 
@@ -88,9 +89,9 @@ Có thể sửa ngay trên GitHub: mở file, bấm biểu tượng bút chì, l
 | Ẩn hẳn một gói | thêm `hidden: true` |
 | Mở lịch workshop | điền `nextPublicWorkshop`, có ví dụ sẵn trong file |
 
-**Trang chủ:** chữ nằm trong `content/pages/home.ts`. Khi `nextPublicWorkshop` còn trống, trang chủ nói rõ là chưa chốt ngày. Có ngày thì mọi chỗ tự đổi theo.
+**Trang chủ:** tiêu đề và nhãn nằm trong `content/pages/home.ts`; 6 tuần, 12 mẫu yêu cầu và các bài thực hành nằm trong `content/roadmap.ts`. Trang chủ chỉ có tiếng Việt: phải viết `home.en` trước khi mở bản tiếng Anh. Khi `nextPublicWorkshop` còn trống, trang chủ nói rõ là chưa chốt ngày. Có ngày thì mọi chỗ tự đổi theo.
 
-**Ảnh Eric:** bỏ ảnh dọc tỷ lệ 4:5 vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Chưa có ảnh thì trang chủ chỉ hiện chữ.
+**Ảnh Eric:** bỏ ảnh vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Trang chủ cắt ảnh thành hình vuông nên để mặt ở giữa. Chưa có ảnh thì hiện chữ ET.
 
 **Thêm bài viết:** tạo thư mục `content/articles/<tên-bất-kỳ>/` gồm `vi.md` và `en.md`:
 
@@ -167,7 +168,9 @@ Khi có ID của GA4 hoặc Meta Pixel, khách thấy một ô hỏi đồng ý.
 |---|---|
 | `generate_lead` | Gửi form thành công, kèm `inquiry_type` và `audience`. Meta nhận là `Lead` |
 | `workshop_cta_click`, `business_cta_click` | Bấm CTA của từng nhóm khách |
-| `prompt_copy` | Chép mẫu yêu cầu AI ở trang chủ |
+| `prompt_open` | Mở một mẫu yêu cầu AI |
+| `prompt_copy` | Chép một mẫu yêu cầu AI |
+| `help_bubble_click` | Bấm nút Tư vấn ở góc màn hình |
 | `article_read` | Đọc đến cuối bài |
 | `language_switch`, `outbound_click` | Đổi ngôn ngữ, bấm liên kết ra ngoài |
 
@@ -194,6 +197,6 @@ Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng
 
 Quy ước xuyên suốt: **mực xanh là AI viết, bút đỏ viết tay là người sửa** (lớp `marked` và `pen`). Dùng lại được cho slide và bài đăng.
 
-Chữ: Archivo, và Patrick Hand cho phần viết tay (giấy phép OFL, tự host). Lớp `wide` là bản rộng cho tiêu đề. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu cobalt luôn là AI.
+Chữ: Inter (giấy phép OFL, tự host). Màu, bo góc và bóng đổ nằm trong `@theme` của `src/app/globals.css`: đổi `--color-accent` là đổi màu chủ đạo. Biểu tượng vẽ bằng code trong `src/components/icons.tsx`. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu cobalt luôn là AI.
 
 `cacheComponents` được tắt có chủ đích: site hoàn toàn tĩnh, và URL sai cần trả đúng mã 404.

@@ -1,16 +1,16 @@
 import "server-only";
 import { about } from "@content/pages/about";
-import { home } from "@content/pages/home";
 import { applyPage, buildPage, contactPage, learnPage, servicesPage } from "@content/pages/others";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles } from "@/lib/articles";
+import { homeFor } from "@/lib/home";
 import type { Locale } from "@/lib/i18n";
 
 /** Every generated social image: key → headline. */
 export function ogTitles(locale: Locale): Record<string, string> {
   return {
-    home: home[locale].hero.headline.join(" "),
+    home: homeFor(locale).hero.lead + " " + homeFor(locale).hero.accent,
     learn: learnPage[locale].headline,
     apply: applyPage[locale].headline,
     build: buildPage[locale].headline,

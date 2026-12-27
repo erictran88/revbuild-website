@@ -18,9 +18,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <>
       <PageHeader title={t.headline} intro={t.intro} />
-      <div className="wrap grid gap-x-20 gap-y-16 pb-[clamp(4.5rem,9vw,8.5rem)] lg:grid-cols-[7fr_4fr]">
-        <ContactForm locale={locale} />
-        <aside className="lg:border-l lg:border-line lg:pl-10">
+      <div className="wrap grid gap-x-12 gap-y-12 pb-[clamp(3.75rem,6.5vw,5.75rem)] lg:grid-cols-[7fr_4fr]">
+        <div className="self-start rounded-lg border border-line bg-white p-5 shadow-float sm:p-8"><ContactForm locale={locale} /></div>
+        <aside className="lg:pt-8">
           <h2 className="wide text-item">{t.nextTitle}</h2>
           <ol className="mt-5 list-decimal space-y-4 pl-5 text-muted marker:font-semibold marker:text-accent">
             {t.next.map((n) => <li key={n} className="pl-2">{n}</li>)}

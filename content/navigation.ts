@@ -4,9 +4,10 @@ export type NavItem = { href: string; label: Localized };
 
 /** Sections of the homepage, always in the menu. */
 export const homeNav: NavItem[] = [
-  { href: "/#workshop", label: { vi: "Buổi học", en: "The session" } },
-  { href: "/#eric", label: { vi: "Người hướng dẫn", en: "Your instructor" } },
-  { href: "/#business", label: { vi: "Cho doanh nghiệp", en: "For companies" } },
+  { href: "/#lo-trinh", label: { vi: "Lộ trình", en: "Roadmap" } },
+  { href: "/#thuc-hanh", label: { vi: "Bài thực hành", en: "Projects" } },
+  { href: "/#mau-ai", label: { vi: "Mẫu AI", en: "Prompts" } },
+  { href: "/#workshop", label: { vi: "Workshop & Dịch vụ", en: "Workshops & Services" } },
 ];
 
 /** Other pages. Only the ones opened in content/launch.ts are shown. */
@@ -22,8 +23,9 @@ export const contactNav: NavItem = { href: "/contact", label: { vi: "Liên hệ"
 
 /** The two conversion paths: `workshop` for individuals, `project` for businesses. */
 export const cta = {
+  ask: { vi: "Hỏi Eric", en: "Ask Eric" },
   register: { vi: "Giữ chỗ", en: "Save a seat" },
-  talk: { vi: "Trao đổi", en: "Let's Talk" },
+  talk: { vi: "Tư vấn", en: "Let's Talk" },
   workshop: { vi: "Nhận lịch workshop", en: "Get Workshop Dates" },
   project: { vi: "Trao đổi dự\u00a0án\u00a0AI", en: "Discuss an AI Project" },
   guides: { vi: "Xem hướng dẫn AI", en: "Explore AI Guides" },

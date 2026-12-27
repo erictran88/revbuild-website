@@ -16,16 +16,16 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const { locale, file } = await params;
   const title = isLocale(locale) ? ogTitles(locale)[file.replace(/\.png$/, "")] : undefined;
   if (!title) return new Response("Not found", { status: 404 });
-  const [bold, medium] = await Promise.all([font("archivo-expanded-bold.ttf"), font("archivo-medium.ttf")]);
+  const [bold, medium] = await Promise.all([font("inter-600.ttf"), font("inter-500.ttf")]);
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f8f7f4", color: "#15161a", padding: "64px 72px", fontFamily: "Archivo" }}>
-        <div style={{ display: "flex", fontFamily: "Archivo Expanded", fontSize: 36 }}>{site.name}</div>
-        <div style={{ display: "flex", fontFamily: "Archivo Expanded", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.02em", maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#595a61" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#eaeffe", color: "#14181f", padding: "64px 72px", fontFamily: "Inter" }}>
+        <div style={{ display: "flex", fontFamily: "Inter Semibold", fontSize: 36 }}>{site.name}</div>
+        <div style={{ display: "flex", fontFamily: "Inter Semibold", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.02em", maxWidth: 1000 }}>{title}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#4a5260" }}>
           <span>{site.tagline}</span>
-          <span style={{ background: "#2340e8", color: "#ffffff", padding: "8px 18px" }}>{site.domain}</span>
+          <span style={{ background: "#2340e8", color: "#ffffff", padding: "10px 24px", borderRadius: 999 }}>{site.domain}</span>
         </div>
       </div>
     ),
@@ -33,8 +33,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Archivo Expanded", data: bold, weight: 700 },
-        { name: "Archivo", data: medium, weight: 500 },
+        { name: "Inter Semibold", data: bold, weight: 600 },
+        { name: "Inter", data: medium, weight: 500 },
       ],
     },
   );

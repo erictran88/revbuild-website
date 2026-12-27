@@ -31,7 +31,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-sm border-2 border-accent bg-white p-8 sm:p-10">
+      <div role="status" className="py-6">
         <h2 className="wide text-section">{t.success.title}</h2>
         <p className="mt-3 text-lead text-muted">{t.success.text}</p>
         <button
