@@ -26,7 +26,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <nav aria-label={ui[locale].footerNav} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
           {groups.map((g) => (
             <div key={g.title}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold"><span className="size-1.5 rounded-[2px] bg-accent" />{g.title}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold"><span className="size-1.5 rounded-[2px] bg-bright" />{g.title}</h2>
               <ul className="mt-2.5">
                 {g.links.map((l) => <li key={l.href}><a href={localePath(locale, l.href)} className="inline-block py-1.5 text-[0.9375rem] text-muted transition-colors hover:text-accent">{l.label}</a></li>)}
               </ul>
@@ -35,7 +35,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
       </div>
       <div className="wrap pb-24 lg:pb-9">
-        <div aria-hidden="true" className="dots relative text-line"><span className="dots absolute inset-y-0 left-0 w-1/5 bg-white text-accent" /></div>
+        <div aria-hidden="true" className="dots relative text-line"><span className="dots absolute inset-y-0 left-0 w-1/5 bg-white text-bright" /></div>
         <div className="flex flex-wrap gap-x-8 gap-y-1 pt-6 text-sm text-soft">
           <p>© {new Date().getFullYear()} {site.name}</p>
           <p lang="en">{site.support} {site.model}</p>

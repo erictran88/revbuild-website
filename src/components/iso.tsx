@@ -7,7 +7,7 @@ type Point = [number, number];
 const tones: Record<Tone, { top: string; left: string; right: string }> = {
   block: { top: "#4a4b55", left: "#2c2d35", right: "#1b1c22" },
   light: { top: "#eceae3", left: "#d2cfc5", right: "#b7b4a9" },
-  accent: { top: "#5a74ff", left: "#2340e8", right: "#182da6" },
+  accent: { top: "#3fe0c1", left: "#00b594", right: "#007360" },
 };
 
 const U = 24;
@@ -104,7 +104,7 @@ export function StageDrawing({ stage, className }: { stage: 1 | 2 | 3 | 4; class
         [f.top, f.left, f.right].map((p, i) => (
           <polygon key={i} points={toPoints(p)} fill="none" stroke="#15161a" strokeWidth="1.25" strokeDasharray="4 3.5" />
         ))}
-      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#2340e8" />)}
+      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#00b594" />)}
       {stage >= 3 && solid(f, "light", "main")}
       {stage === 4 && [solid(small, "accent", "top"), solid(side, "accent", "side")]}
     </svg>

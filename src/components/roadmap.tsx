@@ -75,7 +75,7 @@ export function Roadmap({ workshop }: { workshop: ReactNode }) {
               onClick={() => select(i)}
               className="group flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-semibold whitespace-nowrap text-muted transition-colors hover:text-ink focus-visible:outline-offset-[-3px] aria-selected:bg-accent-tint aria-selected:text-ink"
             >
-              <span className="grid size-6 place-items-center rounded-full bg-band text-[0.8125rem] text-ink group-aria-selected:bg-accent group-aria-selected:text-white">{i + 1}</span>
+              <span className="grid size-6 place-items-center rounded-full bg-band text-[0.8125rem] text-ink group-aria-selected:bg-bright">{i + 1}</span>
               {w.tab}
             </button>
           ))}
@@ -87,7 +87,7 @@ export function Roadmap({ workshop }: { workshop: ReactNode }) {
           <div className="grid gap-x-9 gap-y-8 lg:grid-cols-[1fr_1.66fr]">
             <div>
               <p className="flex items-center gap-2.5 text-sm text-soft">
-                <span className="rounded-full bg-accent px-3 py-1 font-semibold text-white">{t.week} {i + 1}</span>
+                <span className="rounded-full bg-bright px-3 py-1 font-semibold text-ink">{t.week} {i + 1}</span>
                 {t.phase} {phaseOf(i) + 1}, {phases[phaseOf(i)].toLowerCase()}
               </p>
               <h3 className="wide mt-4 text-[1.625rem] leading-tight">{w.title}</h3>

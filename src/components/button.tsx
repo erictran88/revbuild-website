@@ -8,7 +8,7 @@ const base =
 const sizes = { md: "min-h-12 px-6 py-3", sm: "min-h-11 px-5 py-2 text-[0.9375rem]" };
 
 const variants = {
-  primary: "bg-accent text-white shadow-button hover:bg-accent-hover",
+  primary: "bg-bright text-ink shadow-button hover:bg-bright-hover",
   outline: "border border-line bg-white text-ink shadow-card hover:border-ink",
   dark: "bg-ink text-white hover:bg-accent",
   /** For accent and dark backgrounds */

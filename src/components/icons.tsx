@@ -64,7 +64,7 @@ const art: Record<IconName, React.ReactNode> = {
     <>
       <path d="M16 3v42M24 3v42M32 3v42M3 16h42M3 24h42M3 32h42" stroke="#14181f" strokeWidth="2.8" strokeLinecap="round" />
       <rect x="9" y="9" width="30" height="30" rx="7" fill="#14181f" />
-      <path d="m16 30 4.5-12h1.500l4.5 12M17.7 26h7.100M31 18v12" stroke="#7f9bff" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m16 30 4.5-12h1.500l4.5 12M17.7 26h7.100M31 18v12" stroke="#2fe3c0" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
 };

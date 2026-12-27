@@ -188,15 +188,13 @@ Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng
 
 | Token | Dùng cho |
 |---|---|
-| `paper`, `white` | Nền chính (trắng ấm) và section xen kẽ |
+| `paper`, `white` | Nền chính (xám xanh nhạt) và thẻ trắng |
 | `ink`, `muted` | Chữ chính, chữ phụ; `ink` cũng là nền section tối |
 | `line`, `control` | Đường kẻ, viền ô nhập |
-| `accent`, `accent-hover`, `accent-tint` | Xanh cobalt: CTA, và mọi phần việc do AI làm |
-| `pen`, `struck` | Bút đỏ của người sửa, chữ AI viết đã bị gạch |
+| `accent`, `accent-tint` | Ngọc đậm và nền nhạt: chữ nhấn, liên kết, phần việc do AI làm |
+| `bright`, `bright-hover` | Ngọc sáng: nút và chấm nhỏ. Luôn dùng chữ đen trên màu này |
 | `ink-raised`, `ink-line`, `ink-muted` | Dùng trên nền tối |
 
-Quy ước xuyên suốt: **mực xanh là AI viết, bút đỏ viết tay là người sửa** (lớp `marked` và `pen`). Dùng lại được cho slide và bài đăng.
-
-Chữ: Inter (giấy phép OFL, tự host). Màu, bo góc và bóng đổ nằm trong `@theme` của `src/app/globals.css`: đổi `--color-accent` là đổi màu chủ đạo. Biểu tượng vẽ bằng code trong `src/components/icons.tsx`. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu cobalt luôn là AI.
+Chữ: Inter (giấy phép OFL, tự host). Màu, bo góc và bóng đổ nằm trong `@theme` của `src/app/globals.css`: đổi màu chủ đạo thì sửa cả nhóm `accent` và `bright`, rồi sửa mã màu của logo trong `src/components/iso.tsx` và `src/app/icon.svg`. Biểu tượng vẽ bằng code trong `src/components/icons.tsx`. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu ngọc luôn là AI.
 
 `cacheComponents` được tắt có chủ đích: site hoàn toàn tĩnh, và URL sai cần trả đúng mã 404.

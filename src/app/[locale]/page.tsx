@@ -47,7 +47,7 @@ function SectionHeading({ label, lead, accent, text, center }: HeadingProps) {
   return (
     <div className={center ? "mx-auto max-w-[46rem] text-center" : "max-w-[36rem]"}>
       <p className={`flex items-center gap-2 text-sm font-semibold text-accent ${center ? "justify-center" : ""}`}>
-        <span className="size-2 rounded-[2px] bg-accent" />{label}
+        <span className="size-2 rounded-[2px] bg-bright" />{label}
       </p>
       <h2 className="wide mt-3 text-section">{lead} <span className="inline-block text-accent">{accent}</span></h2>
       <p className="mt-4 text-lead text-muted">{text}</p>
@@ -75,7 +75,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <section className="glow relative -mt-18 pt-18">
           <div className="wrap relative pt-[clamp(3rem,6vw,4.75rem)] pb-[clamp(3rem,6vw,5rem)] text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-muted shadow-card">
-              <span className="size-2 rounded-[2px] bg-accent" />{t.hero.badge}
+              <span className="size-2 rounded-[2px] bg-bright" />{t.hero.badge}
             </p>
             <h1 className="wide mx-auto mt-6 max-w-[58rem] text-display">{t.hero.lead} <span className="inline-block text-accent">{t.hero.accent}</span></h1>
             <p className="mx-auto mt-5 max-w-[35rem] text-lead text-muted">{t.hero.text}</p>
@@ -93,7 +93,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <ol className="grid grid-cols-2 gap-x-2 gap-y-7 py-4 min-[22rem]:grid-cols-3 lg:grid-cols-6 lg:pt-8 lg:pb-5">
                 {weeks.map((w, i) => (
                   <li key={w.tab} className="relative">
-                    {i > 0 && <span aria-hidden="true" className="dots absolute top-[2.125rem] right-[calc(50%+2.5rem)] left-[calc(-50%+2.25rem)] hidden text-accent lg:block" />}
+                    {i > 0 && <span aria-hidden="true" className="dots absolute top-[2.125rem] right-[calc(50%+2.5rem)] left-[calc(-50%+2.25rem)] hidden text-bright lg:block" />}
                     <a href={`#tuan-${i + 1}`} className="group block rounded-sm">
                       <span className="mx-auto grid size-18 place-items-center rounded-[1.125rem] border border-line bg-white shadow-card transition group-hover:-translate-y-1 group-hover:border-accent"><WeekIcon name={w.icon} /></span>
                       <span className="mt-4 block text-sm font-semibold text-accent">{t.plan.week} {i + 1}</span>
@@ -131,7 +131,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <Roadmap
               workshop={
                 <a href="#giu-cho" data-event="workshop_cta_click" className="group flex items-center gap-3 rounded-sm border border-line p-2.5 pr-4 transition-colors hover:border-accent">
-                  <span className="grid size-13 shrink-0 place-items-center rounded-[0.625rem] bg-linear-140 from-[#0d1b6b] to-[#2f55ff] text-white"><Icon name="user" className="size-6" /></span>
+                  <span className="grid size-13 shrink-0 place-items-center rounded-[0.625rem] bg-linear-140 from-[#03352c] to-[#008f77] text-white"><Icon name="user" className="size-6" /></span>
                   <span className="grow">
                     <span className="block leading-snug font-semibold">{t.plan.learnTitle}</span>
                     <span className="block text-sm text-soft">{t.plan.learnText}</span>
@@ -157,7 +157,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     {p.levels.map((l, i) => (
                       <li key={l.title} className="border-t border-line py-4">
                         <p className="label flex items-center gap-2">
-                          <span aria-hidden="true" className="flex gap-0.5">{[0, 1, 2].map((n) => <span key={n} className={`h-2 w-2.5 rounded-[2px] ${n <= i ? "bg-accent" : "bg-line"}`} />)}</span>
+                          <span aria-hidden="true" className="flex gap-0.5">{[0, 1, 2].map((n) => <span key={n} className={`h-2 w-2.5 rounded-[2px] ${n <= i ? "bg-bright" : "bg-line"}`} />)}</span>
                           {t.projects.levels[i]}
                         </p>
                         <p className="mt-1.5 font-semibold">{l.title}</p>
@@ -198,11 +198,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   const p = priceOf(o.id, locale);
                   return (
                     <li key={o.id} className="flex items-start gap-4 py-3">
-                      <span className="grid size-13 shrink-0 place-items-center rounded-sm bg-linear-140 from-[#0d1b6b] to-[#2f55ff] text-white"><Icon name={offerIcons[o.id] ?? "flow"} className="size-6" /></span>
+                      <span className="grid size-13 shrink-0 place-items-center rounded-sm bg-linear-140 from-[#03352c] to-[#008f77] text-white"><Icon name={offerIcons[o.id] ?? "flow"} className="size-6" /></span>
                       <div className="grow">
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           <span className="font-semibold">{o.name[locale]}</span>
-                          <span className={`rounded-full border px-2.5 py-0.5 text-sm font-medium ${o.audience === "individual" ? "border-accent bg-accent text-white" : "border-line bg-paper text-muted"}`}>{t.offers.badges[o.id]}</span>
+                          <span className={`rounded-full border px-2.5 py-0.5 text-sm font-medium ${o.audience === "individual" ? "border-bright bg-bright text-ink" : "border-line bg-paper text-muted"}`}>{t.offers.badges[o.id]}</span>
                         </p>
                         <p className="mt-0.5 text-[0.9375rem] leading-snug text-muted">{o.description[locale]}</p>
                         <p className="mt-1 text-[0.9375rem] font-medium text-accent">{p ? `${o.audience === "business" ? `${t.offers.from} ` : ""}${p.amount} / ${p.unit}` : t.offers.quoted}</p>

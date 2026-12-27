@@ -20,12 +20,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#eaeffe", color: "#14181f", padding: "64px 72px", fontFamily: "Inter" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#e6f9f4", color: "#14181f", padding: "64px 72px", fontFamily: "Inter" }}>
         <div style={{ display: "flex", fontFamily: "Inter Semibold", fontSize: 36 }}>{site.name}</div>
         <div style={{ display: "flex", fontFamily: "Inter Semibold", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.02em", maxWidth: 1000 }}>{title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#4a5260" }}>
           <span>{site.tagline}</span>
-          <span style={{ background: "#2340e8", color: "#ffffff", padding: "10px 24px", borderRadius: 999 }}>{site.domain}</span>
+          <span style={{ background: "#00cba5", color: "#14181f", padding: "10px 24px", borderRadius: 999 }}>{site.domain}</span>
         </div>
       </div>
     ),
