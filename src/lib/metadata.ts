@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { site } from "@content/site";
+import { siteUrl } from "@/lib/env";
+import { defaultLocale, localeMeta, localePath, locales, type Locale } from "@/lib/i18n";
+
+type Options = {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without the language prefix, or one path per language when slugs differ. */
+  path: string | Partial<Record<Locale, string>>;
+  /** Name of the generated social image, see src/lib/og.ts */
+  ogKey: string;
+  ogImage?: string;
+  noindex?: boolean;
+  article?: { publishedTime: string; modifiedTime?: string };
+};
+
+export function pageMetadata({ locale, title, description, path, ogKey, ogImage, noindex, article }: Options): Metadata {
+  const paths = typeof path === "string" ? Object.fromEntries(locales.map((l) => [l, path])) : path;
+  const languages: Record<string, string> = {};
+  for (const l of locales) if (paths[l]) languages[l] = localePath(l, paths[l]);
+  if (paths[defaultLocale]) languages["x-default"] = localePath(defaultLocale, paths[defaultLocale]);
+
+  const url = localePath(locale, paths[locale]);
+  const image = { url: ogImage ?? `/og/${locale}/${ogKey}.png`, width: 1200, height: 630, alt: title };
+  const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { absolute: fullTitle },
+    description,
+    alternates: { canonical: url, languages },
+    robots: noindex ? { index: false, follow: true } : undefined,
+    openGraph: {
+      title: fullTitle,
+      description,
+      url,
+      siteName: site.name,
+      locale: localeMeta[locale].og,
+      alternateLocale: locales.filter((l) => l !== locale && paths[l]).map((l) => localeMeta[l].og),
+      images: [image],
+      ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
+  };
+}

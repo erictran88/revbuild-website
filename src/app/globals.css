@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@source "../../content";
+
+/* ---------- Design tokens ----------
+   Warm white, near black, one cobalt accent. Default Tailwind colors are removed
+   so nothing outside this palette can slip in. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-paper: #f8f7f4;
+  --color-white: #ffffff;
+  --color-line: #d8d6cf;
+  --color-control: #85868c;
+  --color-ink: #15161a;
+  --color-muted: #595a61;
+
+  --color-accent: #2340e8;
+  --color-accent-hover: #1a2fb0;
+  --color-accent-tint: #e5e9fd;
+  --color-error: #b3261e;
+
+  /* On dark (ink) sections */
+  --color-ink-raised: #22232a;
+  --color-ink-line: #3c3d46;
+  --color-ink-muted: #b6b7bf;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  /* Vietnamese stacks accents above capitals, so headline line-height stays above 1.1 */
+  --text-display: clamp(1.9rem, 0.9rem + 5vw, 5.5rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(1.8rem, 1.1rem + 3.3vw, 4rem);
+  --text-title--line-height: 1.14;
+  --text-title--letter-spacing: -0.02em;
+  --text-section: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-section--line-height: 1.18;
+  --text-section--letter-spacing: -0.015em;
+  --text-item: clamp(1.25rem, 1.7vw, 1.5rem);
+  --text-item--line-height: 1.3;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-white); }
+  ::selection { background: var(--color-accent); color: var(--color-white); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility section-y { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+@utility wide { font-stretch: 122%; font-weight: 700; }
+@utility link-line {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+/* ---------- Work lanes ----------
+   One workflow drawn as two lanes: the person above the line, AI below it.
+   On small screens the line turns vertical and each step names its owner. */
+@layer components {
+  .lanes { position: relative; display: grid; gap: 1.25rem; }
+  .lane-names { display: none; }
+  .lane-list { counter-reset: step; }
+  .lane-step { counter-increment: step; position: relative; padding-left: 2.75rem; }
+  .lane-step::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0.875rem; z-index: 1;
+    display: grid; place-items: center;
+    width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    border: 2px solid var(--color-ink); background: var(--color-paper);
+    font-size: 0.9375rem; font-weight: 700; line-height: 1;
+  }
+  .lane-step:not(:last-child)::after { content: ""; position: absolute; left: calc(0.875rem - 1px); top: 1.5rem; bottom: -2.25rem; width: 2px; background: var(--color-ink); }
+  .lane-card { border: 2px solid var(--color-ink); border-radius: var(--radius-sm); background: var(--color-white); padding: 0.875rem 1rem 1rem; }
+  .lane-step[data-who="ai"]::before { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+  .lane-step[data-who="ai"] .lane-card { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+
+  @media (min-width: 64rem) {
+    .lanes { grid-template-columns: 10.5rem repeat(var(--steps), minmax(0, 1fr)); grid-template-rows: 1fr 4.5rem 1fr; gap: 0; }
+    .lanes::before { content: ""; grid-area: 2 / 1 / 3 / -1; align-self: center; height: 2px; background: var(--color-ink); }
+    .lane-names { display: contents; }
+    .lane-names > * { grid-column: 1; font-size: var(--text-item); font-stretch: 122%; font-weight: 700; line-height: 1.2; }
+    .lane-names > :first-child { grid-row: 1; align-self: end; }
+    .lane-names > :last-child { grid-row: 3; color: var(--color-accent); }
+    .lane-list { display: contents; }
+    .lane-step { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; grid-column: calc(var(--i) + 2); padding: 0; }
+    .lane-step::before { position: static; grid-area: 2 / 1; align-self: center; margin-left: 1rem; }
+    .lane-step:not(:last-child)::after { display: none; }
+    .lane-card { position: relative; grid-column: 1; grid-row: 1; align-self: end; }
+    .lane-step[data-who="ai"] .lane-card { grid-row: 3; align-self: start; }
+    /* The neighbouring cell in this lane is empty, so the card can use it. */
+    .lane-step[data-roomy] .lane-card { width: 172%; }
+    .lane-card::after { content: ""; position: absolute; left: calc(1.875rem - 3px); top: 100%; width: 2px; height: 1.45rem; background: var(--color-ink); }
+    .lane-step[data-who="ai"] .lane-card::after { top: auto; bottom: 100%; background: var(--color-accent); }
+    .lane-who { display: none; }
+  }
+  @media (max-width: 63.99rem) {
+    .lane-list { display: grid; gap: 1.25rem; }
+  }
+
+  /* Example picker without JavaScript: each radio shows the panel with the same index. */
+  .lanes-panel { display: none; }
+  .lanes-set:has([data-i="0"]:checked) [data-panel="0"],
+  .lanes-set:has([data-i="1"]:checked) [data-panel="1"],
+  .lanes-set:has([data-i="2"]:checked) [data-panel="2"] { display: block; }
+}
+
+/* ---------- Article body ---------- */
+@layer components {
+  .prose { max-width: 42rem; font-size: 1.125rem; line-height: 1.75; }
+  .prose > * + * { margin-top: 1.25em; }
+  .prose h2 { font-stretch: 116%; font-weight: 700; font-size: 1.5rem; line-height: 1.3; margin-top: 2em; }
+  .prose h3 { font-weight: 700; font-size: 1.1875rem; margin-top: 1.75em; }
+  .prose h2 + *, .prose h3 + * { margin-top: 0.6em; }
+  .prose ul { list-style: square; padding-left: 1.25em; }
+  .prose ol { list-style: decimal; padding-left: 1.4em; }
+  .prose li + li { margin-top: 0.5em; }
+  .prose a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose blockquote { border-left: 3px solid var(--color-accent); padding-left: 1.25rem; }
+  .prose code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+  .prose pre { overflow-x: auto; background: var(--color-ink); color: var(--color-white); padding: 1.25rem; border-radius: var(--radius-sm); }
+  .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .prose :is(th, td) { border-bottom: 1px solid var(--color-line); padding: 0.6em 1em 0.6em 0; text-align: left; }
+  .prose img { max-width: 100%; height: auto; }
+}

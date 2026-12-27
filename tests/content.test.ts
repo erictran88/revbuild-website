@@ -1,0 +1,82 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { founder } from "@content/founder";
+import { about } from "@content/pages/about";
+import { home } from "@content/pages/home";
+import { contactForm } from "@content/contact-form";
+import { offers } from "@content/offers";
+import * as pages from "@content/pages/others";
+import { products } from "@content/products";
+import { useCases } from "@content/use-cases";
+import { getArticles, getTranslation } from "@/lib/articles";
+import { locales, localePath, switchLocalePath } from "@/lib/i18n";
+import { formatVnd } from "@/lib/money";
+import { matches } from "@/lib/search";
+import sitemap from "@/app/sitemap";
+
+/** Same shape in both languages: same keys and same list lengths. */
+function shape(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(shape);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]));
+  return typeof value;
+}
+
+describe("bilingual content", () => {
+  it("has matching structure in both languages", () => {
+    expect(shape(home.vi)).toEqual(shape(home.en));
+    expect(shape(about.vi)).toEqual(shape(about.en));
+    expect(shape(founder.bio.vi)).toEqual(shape(founder.bio.en));
+    expect(shape(contactForm.vi)).toEqual(shape(contactForm.en));
+    for (const page of Object.values(pages)) expect(shape(page.vi)).toEqual(shape(page.en));
+    for (const o of offers) expect(shape(o.deliverables.vi)).toEqual(shape(o.deliverables.en));
+    for (const u of useCases) {
+      for (const key of ["current", "workflow", "tools", "measures"] as const) expect(shape(u[key].vi), u.slug).toEqual(shape(u[key].en));
+      expect(u.workflow.vi.map((s) => s.who)).toEqual(u.workflow.en.map((s) => s.who));
+    }
+    for (const p of products) expect(shape(p.detail.vi)).toEqual(shape(p.detail.en));
+  });
+  it("has every article in both languages, with matching metadata", () => {
+    for (const locale of locales)
+      for (const a of getArticles(locale))
+        for (const other of locales) {
+          const t = getTranslation(a, other);
+          expect(t, `${a.key} is missing ${other}`).not.toBeNull();
+          expect([t!.category, t!.date, t!.placeholder]).toEqual([a.category, a.date, a.placeholder]);
+        }
+  });
+  it("keeps a person in charge of the decisions in every workflow", () => {
+    for (const steps of [...useCases, ...products].flatMap((x) => (x.workflow ? [x.workflow.vi] : [])))
+      expect(steps.filter((s) => s.who === "human").length).toBeGreaterThanOrEqual(2);
+  });
+  it("uses unique slugs and existing images", () => {
+    for (const list of [products, useCases]) expect(new Set(list.map((p) => p.slug)).size).toBe(list.length);
+    for (const p of products) if ("image" in p.cover) expect(fs.existsSync(path.join("public", p.cover.image))).toBe(true);
+  });
+  it("never lists placeholder content in the sitemap", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toContain("https://revbuild.vn/vi/services");
+    expect(urls).toContain("https://revbuild.vn/en/build/revbuild-website");
+    for (const p of products.filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(p.slug))).toBe(false);
+    for (const a of getArticles("vi").filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(a.slug))).toBe(false);
+  });
+});
+
+describe("helpers", () => {
+  it("builds and switches language paths", () => {
+    expect(localePath("vi")).toBe("/vi");
+    expect(localePath("en", "/learn")).toBe("/en/learn");
+    expect(switchLocalePath("/vi", "en")).toBe("/en");
+    expect(switchLocalePath("/vi/build/x", "en")).toBe("/en/build/x");
+  });
+  it("formats prices for each language", () => {
+    expect([formatVnd(499_000, "vi"), formatVnd(499_000, "en")]).toEqual(["499.000đ", "VND 499,000"]);
+    expect([formatVnd(12_000_000, "vi"), formatVnd(12_000_000, "en")]).toEqual(["12 triệu đồng", "VND 12 million"]);
+    expect(formatVnd(1_500_000, "vi")).toBe("1,5 triệu đồng");
+  });
+  it("searches Vietnamese with or without accents", () => {
+    expect(matches("Tự động hóa đơn hàng", "tu dong don")).toBe(true);
+    expect(matches("Tự động hóa", "động")).toBe(true);
+    expect(matches("Hệ thống", "crm")).toBe(false);
+  });
+});
