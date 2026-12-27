@@ -36,7 +36,7 @@ test("every internal link works", async ({ page, request }) => {
   expect(links.size).toBeGreaterThan(25);
   for (const href of links) expect((await request.get(all + href)).status(), href).toBe(200);
   await page.goto("/vi");
-  for (const id of ["lo-trinh", "thuc-hanh", "mau-ai", "workshop", "giu-cho"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  for (const id of ["lo-trinh", "nguoi-va-ai", "giu-cho", "doanh-nghiep"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
 test("redirects to Vietnamese and returns real 404s", async ({ page, request }) => {
@@ -52,10 +52,9 @@ test("the header leads to each part of the homepage", async ({ page, viewport })
   await page.goto("/vi/contact");
   const banner = page.getByRole("banner");
   if (viewport!.width < 1024) await banner.getByRole("button", { name: "Menu" }).click();
-  await banner.getByRole("link", { name: "Bài thực hành" }).click();
-  await expect(page).toHaveURL(/\/vi#thuc-hanh$/);
-  await expect(page.locator("#thuc-hanh h2")).toBeInViewport();
-  if (viewport!.width < 640) return;
+  await banner.getByRole("link", { name: "Doanh nghiệp" }).click();
+  await expect(page).toHaveURL(/\/vi#doanh-nghiep$/);
+  await expect(page.locator("#doanh-nghiep h2")).toBeInViewport();
   await banner.getByRole("link", { name: "Giữ chỗ" }).click();
   await expect(page.locator("#giu-cho h2")).toBeInViewport();
 });
@@ -80,49 +79,56 @@ test("build page filters by category", async ({ page }) => {
   await expect(page.locator("main article")).toHaveCount(1);
 });
 
-test("the roadmap opens one week at a time, by tab, keyboard, button and link", async ({ page }) => {
+test("the climb and the blocks open one week at a time", async ({ page }) => {
   await page.goto("/vi");
-  const panel = page.getByRole("tabpanel");
-  await expect(panel).toHaveCount(1);
-  await page.getByRole("tab", { name: "Tìm khách" }).click();
-  await expect(panel).toContainText("Tìm đúng khách để gọi");
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Gặp khách" })).toBeFocused();
-  await expect(panel).toContainText("Vào cuộc gặp đã có chuẩn bị");
-  await panel.getByRole("button", { name: /Tiếp theo/ }).click();
-  await expect(panel).toContainText("Theo sát mà không làm phiền");
-  await expect(page.getByRole("tab", { name: "Theo sát" })).toBeFocused();
-  // The same link works twice, even though the address does not change the second time.
+  const week = (n: number) => page.locator(`#noi-dung-${n}`);
+  await expect(week(1)).toBeVisible();
+  await page.getByRole("button", { name: /Tìm đúng khách để gọi/ }).click();
+  await expect(week(2)).toBeVisible();
+  await expect(week(1)).toBeHidden();
+  // The same block works twice, even though the address does not change the second time.
   for (let click = 0; click < 2; click++) {
-    await page.locator("#thuc-hanh").getByRole("link", { name: /Tuần 6/ }).click();
-    await expect(page.getByRole("tab", { name: "Quy trình" })).toBeInViewport();
-    await expect(panel).toContainText("Biến cách làm thành quy trình");
-    await page.getByRole("tab", { name: "Nội dung" }).click();
+    await page.getByRole("link", { name: "Tuần 6 Quy trình" }).click();
+    await expect(week(6)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Biến cách làm thành quy trình/ })).toBeInViewport();
+    await page.getByRole("button", { name: /Biến cách làm thành quy trình/ }).click();
+    await expect(week(6)).toBeHidden();
   }
   await page.goto("/vi/contact");
   await page.goto("/vi#tuan-4");
-  await expect(panel).toContainText("Theo sát mà không làm phiền");
-  await expect(page.getByRole("tab", { name: "Theo sát" })).toBeInViewport();
+  await expect(week(4)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Theo sát mà không làm phiền/ })).toBeInViewport();
 });
 
-test("prompts can be filtered, read and copied", async ({ page, context }) => {
+test("every open week is readable and accessible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const n of [3, 6]) {
+    await page.goto("/vi/contact");
+    await page.goto(`/vi#tuan-${n}`);
+    await expect(page.locator(`#noi-dung-${n}`)).toBeVisible();
+    const axe = await new AxeBuilder({ page }).include("#lo-trinh").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test("a prompt can be chosen and copied", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/vi");
-  const library = page.locator("#mau-ai");
-  await expect(library.getByRole("listitem")).toHaveCount(12);
-  await library.getByRole("button", { name: /^Theo sát/ }).click();
-  await expect(library.getByRole("listitem")).toHaveCount(2);
-  await library.getByRole("button", { name: /Email sau cuộc gặp/ }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("tối đa 120 chữ");
-  const axe = await new AxeBuilder({ page }).include("dialog").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  expect(axe.violations.map((v) => v.id)).toEqual([]);
-  await dialog.getByRole("button", { name: "Chép mẫu này" }).click();
-  await expect(dialog.getByRole("status")).toContainText("Đã chép");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("[dán ghi chú]");
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(library.getByRole("button", { name: /Email sau cuộc gặp/ })).toBeFocused();
+  const week = page.locator("#noi-dung-1");
+  await week.getByRole("button", { name: "Bắt AI tự soát lỗi" }).click();
+  await week.getByRole("button", { name: "Chép mẫu này" }).click();
+  await expect(week.getByRole("status")).toContainText("Đã chép");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Soát lại câu trả lời vừa rồi");
+});
+
+test("a job shows which steps are yours and which are AI's", async ({ page }) => {
+  await page.goto("/vi");
+  const section = page.locator("#nguoi-va-ai");
+  await expect(section.getByRole("listitem")).toHaveCount(5);
+  await section.getByRole("button", { name: "Trợ lý AI cho đội sales" }).click();
+  await expect(section.getByRole("listitem").first()).toContainText("Tóm tắt hồ sơ khách");
+  await expect(section.locator('[data-who="human"]')).toHaveCount(2);
 });
 
 test("a seat can be saved with a name, a Zalo number and one task", async ({ page, request }, info) => {
@@ -150,7 +156,7 @@ test("a seat can be saved with a name, a Zalo number and one task", async ({ pag
 
 test("companies go to the contact form with the right request chosen", async ({ page }) => {
   await page.goto("/vi");
-  await page.locator("#workshop").getByRole("link", { name: "Trao đổi dự án AI" }).click();
+  await page.locator("#doanh-nghiep").getByRole("link", { name: "Trao đổi dự án AI" }).click();
   await expect(page.getByLabel("Bạn quan tâm đến điều gì?")).toHaveValue("corporate-workshop");
   await expect(page.getByLabel("Công ty")).toHaveAttribute("required");
   await page.getByLabel("Bạn quan tâm đến điều gì?").selectOption("public-workshop");

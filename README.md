@@ -45,7 +45,7 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 content/                 Toàn bộ nội dung. Sửa chữ ở đây, không cần động vào giao diện
   launch.ts              TRANG VÀ NGÔN NGỮ NÀO ĐANG MỞ cho khách xem
   offers.ts              WORKSHOP, DỊCH VỤ, GIÁ, lịch workshop
-  roadmap.ts             LỘ TRÌNH 6 TUẦN, mẫu yêu cầu AI, bài thực hành
+  roadmap.ts             LỘ TRÌNH 6 TUẦN và mẫu yêu cầu AI
   use-cases.ts           Tình huống ứng dụng và quy trình người/AI
   products.ts            Sản phẩm trong trang Xây dựng, danh mục, trạng thái
   site.ts                Tên, tagline, các câu thương hiệu
@@ -68,7 +68,7 @@ tests/  e2e/             Unit test và test trình duyệt
 
 ## Mở và ẩn trang
 
-Web đang mở trang chủ (lộ trình 6 tuần đưa AI vào công việc Sales, kho mẫu AI, workshop và dịch vụ) và trang liên hệ, chỉ tiếng Việt. Các trang Học, Ứng dụng, Xây dựng, Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
+Web đang mở trang chủ (lộ trình 6 tuần, người và AI chia việc, workshop, dịch vụ doanh nghiệp) và trang liên hệ, chỉ tiếng Việt. Các trang Học, Ứng dụng, Xây dựng, Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
 
 Mở lại trong `content/launch.ts`: thêm `"/learn"` vào `livePages`, hoặc `"en"` vào `liveLocales`. Menu, chân trang và sitemap tự cập nhật. Trước khi mở, thay hết nội dung mẫu của trang đó.
 
@@ -89,9 +89,9 @@ Có thể sửa ngay trên GitHub: mở file, bấm biểu tượng bút chì, l
 | Ẩn hẳn một gói | thêm `hidden: true` |
 | Mở lịch workshop | điền `nextPublicWorkshop`, có ví dụ sẵn trong file |
 
-**Trang chủ:** tiêu đề và nhãn nằm trong `content/pages/home.ts`; 6 tuần, 12 mẫu yêu cầu và các bài thực hành nằm trong `content/roadmap.ts`. Trang chủ chỉ có tiếng Việt: phải viết `home.en` trước khi mở bản tiếng Anh. Khi `nextPublicWorkshop` còn trống, trang chủ nói rõ là chưa chốt ngày. Có ngày thì mọi chỗ tự đổi theo.
+**Trang chủ:** tiêu đề và nhãn nằm trong `content/pages/home.ts`; 6 tuần và 12 mẫu yêu cầu nằm trong `content/roadmap.ts`; phần người và AI chia việc lấy từ `content/use-cases.ts`. Trang chủ chỉ có tiếng Việt: phải viết `home.en` trước khi mở bản tiếng Anh. Khi `nextPublicWorkshop` còn trống, trang chủ nói rõ là chưa chốt ngày. Có ngày thì mọi chỗ tự đổi theo.
 
-**Ảnh Eric:** bỏ ảnh vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Trang chủ cắt ảnh thành hình vuông nên để mặt ở giữa. Chưa có ảnh thì hiện chữ ET.
+**Ảnh Eric:** bỏ ảnh vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Trang chủ cắt ảnh thành hình vuông nên để mặt ở giữa. Chưa có ảnh thì chỉ hiện chữ.
 
 **Thêm bài viết:** tạo thư mục `content/articles/<tên-bất-kỳ>/` gồm `vi.md` và `en.md`:
 
@@ -168,9 +168,7 @@ Khi có ID của GA4 hoặc Meta Pixel, khách thấy một ô hỏi đồng ý.
 |---|---|
 | `generate_lead` | Gửi form thành công, kèm `inquiry_type` và `audience`. Meta nhận là `Lead` |
 | `workshop_cta_click`, `business_cta_click` | Bấm CTA của từng nhóm khách |
-| `prompt_open` | Mở một mẫu yêu cầu AI |
 | `prompt_copy` | Chép một mẫu yêu cầu AI |
-| `help_bubble_click` | Bấm nút Tư vấn ở góc màn hình |
 | `article_read` | Đọc đến cuối bài |
 | `language_switch`, `outbound_click` | Đổi ngôn ngữ, bấm liên kết ra ngoài |
 
@@ -184,17 +182,23 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 
 ## Design system
 
+**Ý tưởng:** RevBuild là Rev (doanh thu) và Build (xây). Mỗi tuần xây một khối, sáu khối cao dần như biểu đồ doanh số. Logo là hai khối đầu của cùng hình đó.
+
+- **Ba màu, ba giai đoạn:** trắng hồng (tuần 1, 2), san hô (tuần 3, 4), tím mận (tuần 5, 6). Vàng là màu thương hiệu.
+- **Mảng màu phẳng**, tràn hết chiều ngang. Không đổ bóng, không gradient, không tiêu đề hai màu.
+- **Hình vẽ** là khối 3D dựng bằng code: `src/components/climb.tsx` (trang chủ) và `src/components/iso.tsx` (logo, trang con).
+
 Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng màu mặc định của Tailwind đã bị gỡ, nên chỉ dùng được màu của thương hiệu.
 
 | Token | Dùng cho |
 |---|---|
-| `paper`, `white` | Nền chính (xám xanh nhạt) và thẻ trắng |
-| `ink`, `muted` | Chữ chính, chữ phụ; `ink` cũng là nền section tối |
+| `paper`, `band` | Nền trắng, nền hồng nhạt |
+| `ink`, `muted` | Chữ chính (cũng là nền nút và chân trang), chữ phụ |
 | `line`, `control` | Đường kẻ, viền ô nhập |
-| `accent`, `accent-tint` | Ngọc đậm và nền nhạt: chữ nhấn, liên kết, phần việc do AI làm |
-| `bright`, `bright-hover` | Ngọc sáng: nút và chấm nhỏ. Luôn dùng chữ đen trên màu này |
+| `bright`, `coral` | Vàng và san hô: mảng màu lớn. Chữ trên hai màu này luôn là `ink`, không dùng chữ trắng |
+| `accent`, `accent-tint` | Tím mận: liên kết, mảng màu có chữ trắng |
 | `ink-raised`, `ink-line`, `ink-muted` | Dùng trên nền tối |
 
-Chữ: Inter (giấy phép OFL, tự host). Màu, bo góc và bóng đổ nằm trong `@theme` của `src/app/globals.css`: đổi màu chủ đạo thì sửa cả nhóm `accent` và `bright`, rồi sửa mã màu của logo trong `src/components/iso.tsx` và `src/app/icon.svg`. Biểu tượng vẽ bằng code trong `src/components/icons.tsx`. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu ngọc luôn là AI.
+Chữ: Be Vietnam Pro (giấy phép OFL, tự host), chỉ có ba độ đậm 400, 600, 800. Sơ đồ chia việc ở các trang con nằm trong `src/components/work-lanes.tsx`.
 
 `cacheComponents` được tắt có chủ đích: site hoàn toàn tĩnh, và URL sai cần trả đúng mã 404.

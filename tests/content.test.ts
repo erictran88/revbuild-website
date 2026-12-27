@@ -8,7 +8,7 @@ import { contactForm } from "@content/contact-form";
 import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
 import { liveLocales } from "@content/launch";
-import { projects, weeks } from "@content/roadmap";
+import { weeks } from "@content/roadmap";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
@@ -70,15 +70,14 @@ describe("bilingual content", () => {
 });
 
 describe("roadmap", () => {
-  it("shows the real number of weeks, sessions and prompts", () => {
-    const { stats } = home.vi.hero;
-    expect(stats.slice(0, 3).map((s) => Number(s.value))).toEqual([weeks.length, weeks.flatMap((w) => w.sessions).length, weeks.flatMap((w) => w.prompts).length]);
+  it("has the six weeks and twelve prompts the homepage promises", () => {
+    expect(weeks.map((w) => w.phase)).toEqual([1, 1, 2, 2, 3, 3]);
+    for (const w of weeks) expect([w.sessions.length, w.prompts.length], w.tab).toEqual([2, 2]);
   });
   it("gives every prompt its own id and something to fill in or act on", () => {
     const prompts = weeks.flatMap((w) => w.prompts);
     expect(new Set(prompts.map((p) => p.id)).size).toBe(prompts.length);
     for (const p of prompts) expect(p.text.split("\n").length, p.id).toBeGreaterThanOrEqual(4);
-    for (const p of projects) expect(weeks[p.week - 1], p.name).toBeDefined();
   });
 });
 

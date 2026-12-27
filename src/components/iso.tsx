@@ -1,13 +1,14 @@
 /** Isometric block drawings: the one illustration language used across the site. */
 
-type Tone = "block" | "light" | "accent";
+type Tone = "block" | "light" | "accent" | "sun";
 type Box = { at: [number, number, number]; size: [number, number, number]; tone: Tone };
 type Point = [number, number];
 
 const tones: Record<Tone, { top: string; left: string; right: string }> = {
-  block: { top: "#4a4b55", left: "#2c2d35", right: "#1b1c22" },
-  light: { top: "#eceae3", left: "#d2cfc5", right: "#b7b4a9" },
-  accent: { top: "#3fe0c1", left: "#00b594", right: "#007360" },
+  block: { top: "#8f4290", left: "#5d2360", right: "#3b1240" },
+  light: { top: "#f7eff6", left: "#ddcfdb", right: "#bfa9bd" },
+  accent: { top: "#ff9070", left: "#ff6a45", right: "#cf4322" },
+  sun: { top: "#ffdd7d", left: "#ffc933", right: "#d99a00" },
 };
 
 const U = 24;
@@ -27,7 +28,8 @@ const box = (tone: Tone, at: Box["at"], size: Box["size"] = [1, 1, 1]): Box => (
 
 /** Boxes are drawn in order, back to front. */
 const scenes = {
-  mark: [box("light", [0, 0, 0], [1, 1, 2]), box("accent", [1, 0, 0], [1, 1, 1])],
+  mark: [box("block", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
+  markOnDark: [box("sun", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
   system: [
     box("block", [0, 0, 0], [5, 5, 0.35]),
     box("light", [0.5, 0.5, 0.35], [1.5, 1.5, 2.6]),
@@ -102,9 +104,9 @@ export function StageDrawing({ stage, className }: { stage: 1 | 2 | 3 | 4; class
     <svg viewBox="-46 -76 92 140" className={className} aria-hidden="true" focusable="false">
       {stage === 2 &&
         [f.top, f.left, f.right].map((p, i) => (
-          <polygon key={i} points={toPoints(p)} fill="none" stroke="#15161a" strokeWidth="1.25" strokeDasharray="4 3.5" />
+          <polygon key={i} points={toPoints(p)} fill="none" stroke="#2b0f2e" strokeWidth="1.25" strokeDasharray="4 3.5" />
         ))}
-      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#00b594" />)}
+      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#ff6a45" />)}
       {stage >= 3 && solid(f, "light", "main")}
       {stage === 4 && [solid(small, "accent", "top"), solid(side, "accent", "side")]}
     </svg>

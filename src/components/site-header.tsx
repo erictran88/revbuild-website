@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { cta, homeNav, mainNav } from "@content/navigation";
+import { contactNav, cta, homeNav, mainNav } from "@content/navigation";
 import { ui } from "@content/ui";
-import { ButtonLink } from "@/components/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -36,13 +35,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [open]);
 
-  const links = [...homeNav, ...pages].map((item) => {
+  const links = [...homeNav, ...pages, contactNav].map((item) => {
     const href = localePath(locale, item.href);
     return { href, label: item.label[locale], active: pathname === href || pathname.startsWith(`${href}/`) };
   });
 
   return (
-    <header className="site-header sticky top-0 z-40">
+    <header data-home={pathname === localePath(locale) || undefined} className="site-header sticky top-0 z-40">
       <div className="wrap flex h-[4.5rem] items-center gap-4 sm:gap-7">
         <Link href={localePath(locale)} aria-label={t.home} className="shrink-0">
           <Logo />
@@ -55,7 +54,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <a
                   href={l.href}
                   aria-current={l.active ? "page" : undefined}
-                  className="border-b-2 border-transparent py-2 text-[0.9375rem] whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink"
+                  className="border-b-2 border-transparent py-2 font-semibold whitespace-nowrap transition-colors hover:border-ink aria-[current=page]:border-ink"
                 >
                   {l.label}
                 </a>
@@ -66,10 +65,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0">
           <LanguageSwitcher locale={locale} />
-          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className="hidden min-h-9 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-sm font-medium whitespace-nowrap shadow-card hover:border-accent sm:flex">
-            <span className="size-2 rounded-full bg-bright" />{cta.register[locale]}
-          </a>
-          <ButtonLink href={localePath(locale, "/contact")} variant="dark" size="sm" className="whitespace-nowrap">{cta.talk[locale]}</ButtonLink>
+          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-ink px-4 font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent sm:px-5"}>{cta.register[locale]}</a>
           <button
             ref={toggleRef}
             type="button"

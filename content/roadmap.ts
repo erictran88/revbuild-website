@@ -7,26 +7,27 @@ export type IconName = "chat" | "search" | "calendar" | "mail" | "pen" | "chip";
 
 export type Prompt = { id: string; title: string; use: string; text: string };
 
+/** Two weeks each: groundwork, practice, system. The color of a week comes from its phase. */
+export type Phase = 1 | 2 | 3;
+
 export type Week = {
+  phase: Phase;
   tab: string;
   title: string;
   text: string;
   icon: IconName;
-  tools: string[];
   sessions: { title: string; points: string[] }[];
   result: string;
   prompts: Prompt[];
 };
 
-export const phases = ["Nền tảng", "Thực hành", "Hệ thống"];
-
 export const weeks: Week[] = [
   {
+    phase: 1,
     tab: "Nền tảng",
     title: "Nói chuyện với AI cho đúng",
     text: "Viết yêu cầu rõ, kiểm tra kết quả, và biết dữ liệu nào không được đưa vào AI.",
     icon: "chat",
-    tools: ["Trợ lý AI", "Trang ghi chú"],
     sessions: [
       {
         title: "Bốn phần của một yêu cầu tốt",
@@ -54,11 +55,11 @@ export const weeks: Week[] = [
     ],
   },
   {
+    phase: 1,
     tab: "Tìm khách",
     title: "Tìm đúng khách để gọi",
     text: "Biến danh sách dài thành một danh sách ngắn, mỗi công ty có lý do rõ ràng để liên hệ.",
     icon: "search",
-    tools: ["Trợ lý AI có tìm web", "Bảng tính"],
     sessions: [
       {
         title: "Viết chân dung khách phù hợp",
@@ -86,11 +87,11 @@ export const weeks: Week[] = [
     ],
   },
   {
+    phase: 2,
     tab: "Gặp khách",
     title: "Vào cuộc gặp đã có chuẩn bị",
     text: "AI lo phần đọc và ghi nhớ. Bạn dành sức cho việc lắng nghe và đặt câu hỏi.",
     icon: "calendar",
-    tools: ["Trợ lý AI", "Lịch", "CRM"],
     sessions: [
       {
         title: "Trước cuộc gặp",
@@ -118,11 +119,11 @@ export const weeks: Week[] = [
     ],
   },
   {
+    phase: 2,
     tab: "Theo sát",
     title: "Theo sát mà không làm phiền",
     text: "Mỗi lần nhắn đều có lý do, đúng việc đã hứa, và dễ để khách trả lời.",
     icon: "mail",
-    tools: ["Trợ lý AI", "Email", "Zalo"],
     sessions: [
       {
         title: "Email sau cuộc gặp",
@@ -150,11 +151,11 @@ export const weeks: Week[] = [
     ],
   },
   {
+    phase: 3,
     tab: "Nội dung",
     title: "Viết nội dung kéo khách đến",
     text: "Câu khách hay hỏi chính là đề tài tốt nhất. AI giúp bạn viết đều mà vẫn giữ giọng riêng.",
     icon: "pen",
-    tools: ["Trợ lý AI", "LinkedIn", "Facebook"],
     sessions: [
       {
         title: "Lấy ý từ việc bán hàng",
@@ -182,11 +183,11 @@ export const weeks: Week[] = [
     ],
   },
   {
+    phase: 3,
     tab: "Quy trình",
     title: "Biến cách làm thành quy trình",
     text: "Từ việc cá nhân thành cách làm chung: đọc pipeline mỗi tuần và giao bớt việc lặp lại cho AI Agent.",
     icon: "chip",
-    tools: ["CRM", "Bảng tính", "AI Agent"],
     sessions: [
       {
         title: "Đọc pipeline cùng AI",
@@ -212,44 +213,5 @@ export const weeks: Week[] = [
         text: "Đây là những việc tôi lặp lại mỗi tuần: [liệt kê việc, số lần, số phút mỗi lần].\nChấm từng việc theo ba tiêu chí: tốn thời gian, có quy tắc rõ, sai thì hậu quả nhỏ.\nChọn một việc nên giao cho AI trước.\nVẽ quy trình tối đa 6 bước, ghi rõ bước nào AI làm, bước nào người duyệt.\nNêu 2 rủi ro và cách phát hiện sớm.",
       },
     ],
-  },
-];
-
-export type Level = { title: string; tools: string[] };
-
-/** Practice projects: three areas, three levels. `week` is where the roadmap teaches the first one (1 to 6). */
-export const projects: { icon: "sales" | "marketing" | "operations"; name: string; text: string; levels: [Level, Level, Level]; week: number }[] = [
-  {
-    icon: "sales",
-    name: "Sales",
-    text: "Gọi đúng người, theo sát đúng lúc.",
-    levels: [
-      { title: "Bộ email theo sát sau cuộc gặp", tools: ["Trợ lý AI", "Email"] },
-      { title: "Danh sách khách có lý do để gọi", tools: ["Trợ lý AI", "Bảng tính"] },
-      { title: "Nhắc việc tự động theo từng deal", tools: ["CRM", "AI Agent"] },
-    ],
-    week: 4,
-  },
-  {
-    icon: "marketing",
-    name: "Marketing",
-    text: "Viết đều mà vẫn đúng giọng.",
-    levels: [
-      { title: "Bài LinkedIn từ câu hỏi của khách", tools: ["Trợ lý AI"] },
-      { title: "Lịch nội dung cho một tháng", tools: ["Trợ lý AI", "Bảng tính"] },
-      { title: "Quy trình từ một bài ra nhiều kênh", tools: ["Trợ lý AI", "AI Agent"] },
-    ],
-    week: 5,
-  },
-  {
-    icon: "operations",
-    name: "Vận hành",
-    text: "Bớt việc lặp lại, bớt lỗi nhỏ.",
-    levels: [
-      { title: "Biên bản họp gọn trong một trang", tools: ["Trợ lý AI"] },
-      { title: "Bản tin doanh số hằng tuần", tools: ["Trợ lý AI", "Bảng tính"] },
-      { title: "Luồng duyệt báo giá có AI soát lỗi", tools: ["CRM", "AI Agent"] },
-    ],
-    week: 6,
   },
 ];

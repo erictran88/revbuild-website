@@ -10,7 +10,7 @@ import type { Locale } from "@/lib/i18n";
 /** Every generated social image: key → headline. */
 export function ogTitles(locale: Locale): Record<string, string> {
   return {
-    home: homeFor(locale).hero.lead + " " + homeFor(locale).hero.accent,
+    home: homeFor(locale).hero.title,
     learn: learnPage[locale].headline,
     apply: applyPage[locale].headline,
     build: buildPage[locale].headline,
