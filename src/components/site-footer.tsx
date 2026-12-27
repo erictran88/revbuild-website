@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { contactInfo } from "@content/contact";
-import { contactNav, mainNav } from "@content/navigation";
+import { contactNav, homeNav, mainNav } from "@content/navigation";
 import { site } from "@content/site";
 import { ui } from "@content/ui";
 import { Logo } from "@/components/logo";
 import { localePath, type Locale } from "@/lib/i18n";
+import { isLivePage } from "@/lib/live";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   return (
@@ -12,12 +13,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1fr_auto] md:gap-20">
         <div>
           <Logo />
-          <p lang="en" className="mt-5 text-lead text-ink-muted">{site.philosophy}<br />{site.model}</p>
+          <p lang="en" className="mt-5 text-lead text-ink-muted">{site.support}<br />{site.model}</p>
         </div>
         <div className="flex flex-wrap gap-x-16 gap-y-10">
           <nav aria-label={ui[locale].footerNav}>
             <ul>
-              {[...mainNav, contactNav].map((item) => (
+              {[...homeNav, ...mainNav.filter((item) => isLivePage(item.href)), contactNav].map((item) => (
                 <li key={item.href}>
                   <Link href={localePath(locale, item.href)} className="inline-block py-1.5 text-ink-muted transition-colors hover:text-white">
                     {item.label[locale]}

@@ -16,7 +16,7 @@ export function isLocale(value: string): value is Locale {
 
 /** localePath("vi", "/learn") → "/vi/learn"; localePath("vi", "/") → "/vi" */
 export function localePath(locale: Locale, path = "/"): string {
-  const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const clean = path === "/" ? "" : path.startsWith("/#") ? path.slice(1) : path.startsWith("/") ? path : `/${path}`;
   return `/${locale}${clean}`;
 }
 

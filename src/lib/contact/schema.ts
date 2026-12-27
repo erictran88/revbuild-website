@@ -18,15 +18,18 @@ const isEmpty = (v: unknown) => typeof v !== "string" || v.trim() === "";
 export const needsCompany = (type: unknown) => businessInquiries.includes(String(type));
 export const needsPhone = (method: unknown) => method === "phone" || method === "zalo";
 
+/** A workshop sign-up can be answered on Zalo alone. Everyone else leaves an email. */
+export const needsEmail = (type: unknown, method: unknown) => type !== "public-workshop" || !needsPhone(method);
+
 /** Shared by the browser and the server. Messages are codes, translated in content/contact-form.ts */
 export const contactSchema = z
   .object({
     inquiryType: z.enum(inquiryTypes, e("choose")),
     fullName: text(120),
-    email: text(200).pipe(z.email(e("email"))),
+    email: optionalText(200).refine((v) => v === "" || z.email().safeParse(v).success, e("email")),
     company: optionalText(160),
     jobTitle: optionalText(120),
-    goal: text(5000).pipe(z.string().min(10, e("tooShort"))),
+    goal: text(5000),
     budget: z.enum(budgetRanges, e("choose")).default("undecided"),
     contactMethod: z.enum(contactMethods, e("choose")).default("email"),
     phone: optionalText(30).refine((v) => v === "" || /^\+?[\d\s().-]{8,}$/.test(v), e("phone")),
@@ -36,6 +39,9 @@ export const contactSchema = z
   })
   // `when` runs these together with the field checks, so the visitor sees every problem at once.
   .refine((d) => !needsCompany(d.inquiryType) || !isEmpty(d.company), { path: ["company"], error: "required", when: () => true })
+  .refine((d) => !needsEmail(d.inquiryType, d.contactMethod) || !isEmpty(d.email), { path: ["email"], error: "required", when: () => true })
+  // "Viết báo giá" is enough for a workshop. A project needs a little more to go on.
+  .refine((d) => d.inquiryType === "public-workshop" || isEmpty(d.goal) || d.goal.trim().length >= 10, { path: ["goal"], error: "tooShort", when: () => true })
   .refine((d) => !needsPhone(d.contactMethod) || !isEmpty(d.phone), { path: ["phone"], error: "required", when: () => true });
 
 export type ContactInput = z.infer<typeof contactSchema>;
@@ -54,6 +60,7 @@ export function toFieldErrors(error: z.ZodError): FieldErrors {
 const freeMail = new Set(["gmail.com", "yahoo.com", "yahoo.com.vn", "outlook.com", "hotmail.com", "icloud.com", "live.com", "proton.me"]);
 
 /** Free addresses are accepted (many people use them) but flagged, to help qualify the inquiry. */
-export function emailKind(email: string): "business" | "free" {
+export function emailKind(email: string): "business" | "free" | "none" {
+  if (!email) return "none";
   return freeMail.has(email.split("@")[1]?.toLowerCase() ?? "") ? "free" : "business";
 }

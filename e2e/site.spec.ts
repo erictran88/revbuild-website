@@ -2,13 +2,16 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const paths = ["", "/learn", "/apply", "/apply/ai-prospecting", "/build", "/build/revbuild-website", "/build/quote-to-order-flow", "/services", "/about", "/contact"];
+/** The same build with every page open, see playwright.config.ts */
+const all = "http://localhost:3212";
+const live = ["/vi", "/vi/contact"];
 const pages = [
   ...["vi", "en"].flatMap((l) => paths.map((p) => `/${l}${p}`)),
   "/vi/learn/crm-khong-cuu-duoc-quy-trinh-chua-ro",
   "/en/learn/crm-wont-fix-an-unclear-process",
 ];
 
-for (const path of pages) {
+for (const path of [...live, ...pages.map((p) => all + p)]) {
   test(`${path} renders cleanly`, async ({ page }) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(e.message));
@@ -16,7 +19,7 @@ for (const path of pages) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("html")).toHaveAttribute("lang", path.slice(1, 3));
+    await expect(page.locator("html")).toHaveAttribute("lang", path.replace(all, "").slice(1, 3));
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "horizontal overflow").toBeLessThanOrEqual(0);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].target} ${v.nodes[0].failureSummary}`)).toEqual([]);
@@ -27,43 +30,38 @@ for (const path of pages) {
 test("every internal link works", async ({ page, request }) => {
   const links = new Set<string>();
   for (const path of pages) {
-    const html = await (await request.get(path)).text();
+    const html = await (await request.get(all + path)).text();
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) links.add(href);
   }
   expect(links.size).toBeGreaterThan(25);
-  for (const href of links) expect((await request.get(href)).status(), href).toBe(200);
-  await page.goto("/vi/services");
-  for (const id of ["individual", "business"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  for (const href of links) expect((await request.get(all + href)).status(), href).toBe(200);
+  await page.goto("/vi");
+  for (const id of ["workshop", "eric", "register", "business"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
 test("redirects to Vietnamese and returns real 404s", async ({ page, request }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/vi$/);
-  for (const path of ["/en/nope", "/en/build/nope", "/en/apply/nope", "/en/learn/nope"]) expect((await request.get(path)).status(), path).toBe(404);
-  await page.goto("/en/nope");
+  for (const path of ["/en/nope", "/en/build/nope", "/en/apply/nope", "/en/learn/nope"]) expect((await request.get(all + path)).status(), path).toBe(404);
+  expect((await request.get("/vi/nope")).status()).toBe(404);
+  await page.goto(`${all}/en/nope`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page hasn't been built.");
 });
 
-test("navigation and language switch keep the visitor on the same page", async ({ page, viewport }) => {
-  await page.goto("/vi");
-  if (viewport!.width < 1024) {
-    const menu = page.getByRole("button", { name: "Menu" });
-    await menu.click();
-    await page.keyboard.press("Escape");
-    await expect(menu).toBeFocused();
-    await menu.click();
+test("the header leads to each part of the homepage", async ({ page, viewport }) => {
+  await page.goto("/vi/contact");
+  if (viewport!.width >= 1024) {
+    await page.getByRole("banner").getByRole("link", { name: "Người hướng dẫn" }).click();
+    await expect(page).toHaveURL(/\/vi#eric$/);
+    await expect(page.locator("#eric h2")).toBeInViewport();
   }
-  await page.getByRole("banner").getByRole("link", { name: "Học", exact: true }).click();
-  await expect(page).toHaveURL(/\/vi\/learn$/);
-  await page.getByRole("link", { name: /CRM không cứu được/ }).click();
-  await expect(page).toHaveURL(/crm-khong-cuu-duoc/);
-  await page.getByRole("banner").getByRole("link", { name: /English/ }).click();
-  await expect(page).toHaveURL(/\/en\/learn\/crm-wont-fix-an-unclear-process$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("banner").getByRole("link", { name: "Giữ chỗ" }).click();
+  await expect(page).toHaveURL(/\/vi#register$/);
+  await expect(page.locator("#register h2")).toBeInViewport();
 });
 
 test("articles can be searched without accents, filtered, and shared by URL", async ({ page }) => {
-  await page.goto("/vi/learn");
+  await page.goto(`${all}/vi/learn`);
   await page.getByRole("searchbox").fill("quy trinh chua ro");
   await expect(page.locator("main article")).toHaveCount(1);
   await page.getByRole("searchbox").fill("");
@@ -77,30 +75,72 @@ test("articles can be searched without accents, filtered, and shared by URL", as
 });
 
 test("build page filters by category", async ({ page }) => {
-  await page.goto("/en/build");
+  await page.goto(`${all}/en/build`);
   await page.getByRole("button", { name: "AI Agents" }).click();
   await expect(page.locator("main article")).toHaveCount(1);
 });
 
-test("workflow examples can be switched, also by keyboard", async ({ page }) => {
-  await page.goto("/en");
-  await expect(page.getByText("Write the criteria")).toBeVisible();
-  await page.locator("label", { hasText: "AI Content Workflow" }).click();
-  await expect(page.getByText("Choose topic and angle")).toBeVisible();
-  await expect(page.getByText("Write the criteria")).toBeHidden();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByText("Brief on the customer")).toBeVisible();
+test("the sample email switches between notes, draft and edits, also by keyboard", async ({ page }) => {
+  await page.goto("/vi");
+  await expect(page.getByText("trước 17h thứ Năm").last()).toBeVisible();
+  await page.getByRole("tab", { name: "AI viết nháp" }).click();
+  await expect(page.getByText("trước 17h thứ Năm").last()).toBeHidden();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: "Bạn ghi chú" })).toBeFocused();
+  await expect(page.getByText("mình hứa gửi file mẫu")).toBeVisible();
 });
 
-test("each audience has its own path to the form", async ({ page }) => {
-  await page.goto("/vi/services");
-  await page.locator("#individual").getByRole("link", { name: "Nhận lịch workshop" }).click();
-  await expect(page.getByLabel("Bạn quan tâm đến điều gì?")).toHaveValue("public-workshop");
-  await expect(page.getByLabel("Công ty")).not.toHaveAttribute("required");
-  await page.goto("/vi/services");
-  await page.locator("#business").getByRole("link", { name: /Workshop AI cho doanh nghiệp/ }).click();
+test("a seat can be saved with a name, a Zalo number and one task", async ({ page, request }, info) => {
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.2.0.${info.workerIndex}` });
+  await page.goto("/vi");
+  await page.evaluate(() => ((window as Window & { dataLayer?: unknown[] }).dataLayer = []));
+  await page.locator("#register").getByRole("button", { name: "Giữ chỗ" }).click();
+  await expect(page.getByLabel("Tên của bạn")).toBeFocused();
+  await expect(page.getByText("Vui lòng điền mục này.")).toHaveCount(3);
+
+  const name = `Người Thử ${info.project.name} ${Date.now()}`;
+  await page.getByLabel("Tên của bạn").fill(name);
+  await page.getByLabel("Số Zalo").fill("0900 000 000");
+  await page.getByLabel("Việc bạn muốn làm cùng AI").fill("Báo giá");
+  await page.getByLabel(/liên hệ với tôi qua Zalo/).check();
+  await page.waitForTimeout(3100);
+  await page.locator("#register").getByRole("button", { name: "Giữ chỗ" }).click();
+  await expect(page.getByText("Đã giữ chỗ cho bạn.")).toBeVisible();
+
+  const received: { fullName: string }[] = await (await request.get("http://localhost:3211")).json();
+  expect(received.find((r) => r.fullName === name)).toMatchObject({ inquiryType: "public-workshop", contactMethod: "zalo", phone: "0900 000 000", email: "", goal: "Báo giá", emailKind: "none" });
+  const events = await page.evaluate(() => (window as Window & { dataLayer?: unknown[] }).dataLayer);
+  expect(events).toEqual([{ event: "generate_lead", inquiry_type: "public-workshop", audience: "individual", locale: "vi" }]);
+});
+
+test("phones keep the price and button in reach, without doubling them", async ({ page, viewport }) => {
+  await page.goto("/vi");
+  const bar = page.locator("div.sticky.bottom-0");
+  await expect(bar).toBeHidden();
+  await page.locator("#eric").scrollIntoViewIfNeeded();
+  if (viewport!.width >= 1024) return expect(bar).toBeHidden();
+  await expect(bar).toBeVisible();
+  await bar.getByRole("link", { name: "Giữ chỗ" }).click();
+  await expect(page.locator("#register h2")).toBeInViewport();
+  await expect(bar).toBeHidden();
+});
+
+test("companies go to the contact form with the right request chosen", async ({ page }) => {
+  await page.goto("/vi");
+  await page.getByRole("link", { name: "Trao đổi với Eric" }).click();
   await expect(page.getByLabel("Bạn quan tâm đến điều gì?")).toHaveValue("corporate-workshop");
   await expect(page.getByLabel("Công ty")).toHaveAttribute("required");
+  await page.getByLabel("Bạn quan tâm đến điều gì?").selectOption("public-workshop");
+  await expect(page.getByLabel("Công ty")).not.toHaveAttribute("required");
+});
+
+test("pages that are not open yet lead to the homepage", async ({ request }) => {
+  const target = async (path: string) => (await request.get(path, { maxRedirects: 0 })).headers().location?.replace(/^https?:\/\/[^/]+/, "");
+  for (const path of ["/vi/learn", "/vi/build/revbuild-website", "/about", "/en", "/en/services"]) expect(await target(path), path).toBe("/vi");
+  expect(await target("/en/contact")).toBe("/vi/contact");
+  expect(await target("/contact")).toBe("/vi/contact");
+  const html = await (await request.get("/vi")).text();
+  expect(html).not.toMatch(/href="\/(en|vi\/(learn|apply|build|services|about))/);
 });
 
 test("no tracking script or banner without configured IDs", async ({ page }) => {

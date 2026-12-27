@@ -43,6 +43,7 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 
 ```
 content/                 Toàn bộ nội dung. Sửa chữ ở đây, không cần động vào giao diện
+  launch.ts              TRANG VÀ NGÔN NGỮ NÀO ĐANG MỞ cho khách xem
   offers.ts              WORKSHOP, DỊCH VỤ, GIÁ, lịch workshop
   use-cases.ts           Tình huống ứng dụng và quy trình người/AI
   products.ts            Sản phẩm trong trang Xây dựng, danh mục, trạng thái
@@ -64,6 +65,14 @@ src/
 tests/  e2e/             Unit test và test trình duyệt
 ```
 
+## Mở và ẩn trang
+
+Web đang mở trang chủ (workshop AI cho Sales B2B) và trang liên hệ, chỉ tiếng Việt. Các trang Học, Ứng dụng, Xây dựng, Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
+
+Mở lại trong `content/launch.ts`: thêm `"/learn"` vào `livePages`, hoặc `"en"` vào `liveLocales`. Menu, chân trang và sitemap tự cập nhật. Trước khi mở, thay hết nội dung mẫu của trang đó.
+
+Xem các trang đang ẩn trên máy: `SHOW_HIDDEN_PAGES=true npm run dev`.
+
 ## Sửa nội dung
 
 Nội dung luôn có cặp `vi` và `en`. Thiếu một bên thì build hoặc test báo lỗi, nên không thể lỡ đăng trang thiếu bản dịch.
@@ -78,6 +87,10 @@ Có thể sửa ngay trên GitHub: mở file, bấm biểu tượng bút chì, l
 | Ẩn mọi giá trên web | `showPrices = false` |
 | Ẩn hẳn một gói | thêm `hidden: true` |
 | Mở lịch workshop | điền `nextPublicWorkshop`, có ví dụ sẵn trong file |
+
+**Trang chủ:** chữ nằm trong `content/pages/home.ts`. Khi `nextPublicWorkshop` còn trống, trang chủ nói rõ là chưa chốt ngày. Có ngày thì mọi chỗ tự đổi theo.
+
+**Ảnh Eric:** bỏ ảnh dọc tỷ lệ 4:5 vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Chưa có ảnh thì trang chủ chỉ hiện chữ.
 
 **Thêm bài viết:** tạo thư mục `content/articles/<tên-bất-kỳ>/` gồm `vi.md` và `en.md`:
 
@@ -96,7 +109,7 @@ Nội dung Markdown.
 
 `category` là một trong: `fundamentals`, `claude`, `sales`, `marketing`, `productivity`, `business`, `build`. Mỗi ngôn ngữ có slug riêng; nút đổi ngôn ngữ tự tìm đúng bản dịch. Trường tùy chọn: `cover` (ảnh 16:9 trong `public/`), `author`, `updated`, `placeholder`. Thời gian đọc được tính tự động.
 
-**Thêm tình huống ứng dụng:** thêm một mục vào `content/use-cases.ts`. Phần chọn ví dụ ở trang chủ hiển thị tối đa ba quy trình.
+**Thêm tình huống ứng dụng:** thêm một mục vào `content/use-cases.ts`.
 
 **Thêm sản phẩm:** thêm một mục vào `content/products.ts`. `cover` nhận ảnh trong `public/` (`{ image: "/images/x.jpg" }`, tỷ lệ 16:10) hoặc hình vẽ có sẵn (`{ scene: "flow" }`). Không đưa dự án khách hàng, dữ liệu thật hoặc source code vào đây khi chưa được phép.
 
@@ -132,11 +145,12 @@ Dữ liệu gửi tới webhook:
   "budget": "undecided | under-20m | 20-50m | 50-100m | over-100m",
   "contactMethod": "email | phone | zalo", "phone": "",
   "consent": true, "locale": "vi | en",
-  "emailKind": "business | free",
+  "emailKind": "business | free | none",
   "source": "revbuild.vn", "submittedAt": "ISO 8601"
 }
 ```
 
+- Form giữ chỗ ở trang chủ chỉ hỏi tên, số Zalo và việc muốn làm: `inquiryType` là `public-workshop`, `contactMethod` là `zalo`, `email` để trống.
 - Công ty bắt buộc với yêu cầu doanh nghiệp. Số điện thoại bắt buộc khi khách chọn gọi điện hoặc Zalo.
 - Web không lưu yêu cầu vào cơ sở dữ liệu. Nơi nhận là nơi duy nhất giữ dữ liệu cá nhân, nên hãy giới hạn người truy cập ở đó.
 - Email miễn phí (Gmail...) vẫn được nhận nhưng đánh dấu `emailKind: "free"` để lọc lead.
@@ -153,6 +167,7 @@ Khi có ID của GA4 hoặc Meta Pixel, khách thấy một ô hỏi đồng ý.
 |---|---|
 | `generate_lead` | Gửi form thành công, kèm `inquiry_type` và `audience`. Meta nhận là `Lead` |
 | `workshop_cta_click`, `business_cta_click` | Bấm CTA của từng nhóm khách |
+| `prompt_copy` | Chép mẫu yêu cầu AI ở trang chủ |
 | `article_read` | Đọc đến cuối bài |
 | `language_switch`, `outbound_click` | Đổi ngôn ngữ, bấm liên kết ra ngoài |
 
@@ -174,8 +189,11 @@ Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng
 | `ink`, `muted` | Chữ chính, chữ phụ; `ink` cũng là nền section tối |
 | `line`, `control` | Đường kẻ, viền ô nhập |
 | `accent`, `accent-hover`, `accent-tint` | Xanh cobalt: CTA, và mọi phần việc do AI làm |
+| `pen`, `struck` | Bút đỏ của người sửa, chữ AI viết đã bị gạch |
 | `ink-raised`, `ink-line`, `ink-muted` | Dùng trên nền tối |
 
-Chữ: Archivo (giấy phép OFL, tự host). Lớp `wide` là bản rộng cho tiêu đề. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu cobalt luôn là AI.
+Quy ước xuyên suốt: **mực xanh là AI viết, bút đỏ viết tay là người sửa** (lớp `marked` và `pen`). Dùng lại được cho slide và bài đăng.
+
+Chữ: Archivo, và Patrick Hand cho phần viết tay (giấy phép OFL, tự host). Lớp `wide` là bản rộng cho tiêu đề. Hình khối vẽ bằng code trong `src/components/iso.tsx`. Sơ đồ chia việc người/AI nằm trong `src/components/work-lanes.tsx`: con người ở trên, AI ở dưới, màu cobalt luôn là AI.
 
 `cacheComponents` được tắt có chủ đích: site hoàn toàn tĩnh, và URL sai cần trả đúng mã 404.

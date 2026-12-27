@@ -40,7 +40,7 @@ export async function deliver(input: ContactInput, env: Env = process.env): Prom
           {
             from: env.CONTACT_FROM_EMAIL,
             to: env.CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
-            reply_to: input.email,
+            ...(input.email && { reply_to: input.email }),
             subject: oneLine(`[RevBuild] ${input.inquiryType}: ${input.fullName}${input.company && `, ${input.company}`}`),
             text: Object.entries(inquiry).map(([key, value]) => `${key}: ${value}`).join("\n"),
           },

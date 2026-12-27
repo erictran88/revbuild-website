@@ -7,10 +7,12 @@ import { home } from "@content/pages/home";
 import { contactForm } from "@content/contact-form";
 import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
+import { liveLocales } from "@content/launch";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
 import { locales, localePath, switchLocalePath } from "@/lib/i18n";
+import { isLivePage } from "@/lib/live";
 import { formatVnd } from "@/lib/money";
 import { matches } from "@/lib/search";
 import sitemap from "@/app/sitemap";
@@ -53,12 +55,15 @@ describe("bilingual content", () => {
     for (const list of [products, useCases]) expect(new Set(list.map((p) => p.slug)).size).toBe(list.length);
     for (const p of products) if ("image" in p.cover) expect(fs.existsSync(path.join("public", p.cover.image))).toBe(true);
   });
-  it("never lists placeholder content in the sitemap", () => {
-    const urls = sitemap().map((e) => e.url);
-    expect(urls).toContain("https://revbuild.vn/vi/services");
-    expect(urls).toContain("https://revbuild.vn/en/build/revbuild-website");
-    for (const p of products.filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(p.slug))).toBe(false);
-    for (const a of getArticles("vi").filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(a.slug))).toBe(false);
+  it("lists only open pages in the sitemap, never placeholders", () => {
+    const urls = sitemap().map((e) => e.url.replace("https://revbuild.vn", ""));
+    expect(urls).toContain("/vi");
+    for (const url of urls) {
+      const [, locale, ...rest] = url.split("/");
+      expect(liveLocales, url).toContain(locale);
+      expect(isLivePage(`/${rest.join("/")}`), url).toBe(true);
+    }
+    for (const x of [...products, ...getArticles("vi")].filter((x) => x.placeholder)) expect(urls.some((u) => u.endsWith(x.slug))).toBe(false);
   });
 });
 
@@ -66,6 +71,7 @@ describe("helpers", () => {
   it("builds and switches language paths", () => {
     expect(localePath("vi")).toBe("/vi");
     expect(localePath("en", "/learn")).toBe("/en/learn");
+    expect(localePath("vi", "/#register")).toBe("/vi#register");
     expect(switchLocalePath("/vi", "en")).toBe("/en");
     expect(switchLocalePath("/vi/build/x", "en")).toBe("/en/build/x");
   });

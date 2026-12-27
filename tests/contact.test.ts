@@ -36,6 +36,13 @@ describe("contact schema", () => {
     expect(errorsFor({ phone: "", contactMethod: "zalo" })).toEqual({ phone: "required" });
     expect(errorsFor({ phone: "", contactMethod: "email" })).toEqual({});
   });
+  it("lets workshop sign-ups leave only a Zalo number and a short task", () => {
+    const seat = { inquiryType: "public-workshop", contactMethod: "zalo", company: "", email: "", goal: "Báo giá" };
+    expect(errorsFor(seat)).toEqual({});
+    expect(errorsFor({ ...seat, contactMethod: "email" })).toEqual({ email: "required" });
+    expect(errorsFor({ ...seat, email: "abc" })).toEqual({ email: "email" });
+    expect(errorsFor({ email: "" })).toEqual({ email: "required" });
+  });
   it("returns one translatable code per invalid field", () => {
     expect(errorsFor({ fullName: "  ", company: undefined, email: "abc", phone: "12", consent: false, goal: "ngắn" })).toEqual({
       fullName: "required", company: "required", email: "email", phone: "phone", consent: "consent", goal: "tooShort",
@@ -47,6 +54,7 @@ describe("contact schema", () => {
   it("flags free email addresses without rejecting them", () => {
     expect(emailKind("ceo@Gmail.com")).toBe("free");
     expect(emailKind("ceo@congty.vn")).toBe("business");
+    expect(emailKind("")).toBe("none");
   });
 });
 
@@ -86,6 +94,8 @@ describe("delivery", () => {
     const mail = JSON.parse(f.mock.calls[0][1]!.body as string);
     expect(mail.subject).not.toMatch(/[\r\n]/);
     expect(mail.reply_to).toBe(valid.email);
+    await deliver({ ...valid, email: "" }, { RESEND_API_KEY: "k", CONTACT_TO_EMAIL: "to@test.vn", CONTACT_FROM_EMAIL: "from@test.vn" });
+    expect(JSON.parse(f.mock.calls[1][1]!.body as string)).not.toHaveProperty("reply_to");
   });
   it("succeeds if one destination works and fails if none do", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

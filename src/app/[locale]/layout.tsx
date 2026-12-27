@@ -20,6 +20,9 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
+/** Handwriting for everything a person writes or corrects. Used only on the homepage, so it is not preloaded. */
+const patrick = localFont({ src: "../../assets/fonts/patrick-hand.woff2", variable: "--font-patrick", weight: "400", display: "swap", preload: false });
+
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 export const metadata: Metadata = {
@@ -27,13 +30,13 @@ export const metadata: Metadata = {
   title: site.name,
   verification: { google: googleSiteVerification },
 };
-export const viewport: Viewport = { themeColor: "#f8f7f4", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${archivo.variable} ${patrick.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a href="#main" className="sr-only z-50 bg-accent px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           {ui[locale].skip}

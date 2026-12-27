@@ -1,5 +1,5 @@
 import { cta } from "@content/navigation";
-import { finalCta } from "@content/pages/home";
+import { finalCta } from "@content/pages/shared";
 import { ButtonLink } from "@/components/button";
 import { ProjectLink, WorkshopLink } from "@/components/cta-links";
 import { localePath, type Locale } from "@/lib/i18n";

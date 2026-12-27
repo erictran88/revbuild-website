@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { cta, mainNav } from "@content/navigation";
+import { cta, homeNav, mainNav } from "@content/navigation";
 import { ui } from "@content/ui";
 import { ButtonLink } from "@/components/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
 import { localePath, type Locale } from "@/lib/i18n";
+import { isLivePage } from "@/lib/live";
+
+const pages = mainNav.filter((item) => isLivePage(item.href));
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
@@ -33,13 +36,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [open]);
 
-  const links = mainNav.map((item) => {
+  const links = [...homeNav, ...pages].map((item) => {
     const href = localePath(locale, item.href);
     return { href, label: item.label[locale], active: pathname === href || pathname.startsWith(`${href}/`) };
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Link href={localePath(locale)} aria-label={t.home} className="shrink-0">
           <Logo />
@@ -63,10 +66,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="flex items-center gap-2 lg:gap-5">
           <LanguageSwitcher locale={locale} />
-          <div className="hidden lg:block">
-            <ButtonLink href={localePath(locale, "/contact")} className="whitespace-nowrap">{cta.talk[locale]}</ButtonLink>
-          </div>
-          <button
+          <ButtonLink href={localePath(locale, "/#register")} data-event="workshop_cta_click" className="whitespace-nowrap">{cta.register[locale]}</ButtonLink>
+          {/* The homepage sections are one scroll away, so phones only need a menu when there are more pages. */}
+          {pages.length > 0 && <button
             ref={toggleRef}
             type="button"
             aria-expanded={open}
@@ -75,7 +77,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             className="-mr-2 min-h-11 px-2 font-semibold lg:hidden"
           >
             {open ? t.close : t.menu}
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -95,9 +97,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-          <ButtonLink href={localePath(locale, "/contact")} onClick={() => setOpenAt(null)}>
-            {cta.talk[locale]}
-          </ButtonLink>
         </nav>
       </div>
     </header>

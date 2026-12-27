@@ -15,5 +15,7 @@ export default defineConfig({
   webServer: [
     { command: "node e2e/webhook.mjs", url: "http://localhost:3211" },
     { command: "npx next start -p 3210", url: "http://localhost:3210/vi", env: { CONTACT_WEBHOOK_URL: "http://localhost:3211" } },
+    // Same build with every page open, so the ones hidden in content/launch.ts stay tested.
+    { command: "npx next start -p 3212", url: "http://localhost:3212/en", env: { SHOW_HIDDEN_PAGES: "true" } },
   ],
 });

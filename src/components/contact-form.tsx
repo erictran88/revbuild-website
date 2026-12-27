@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { contactForm } from "@content/contact-form";
 import { businessInquiries, inquiryTypes, type InquiryType } from "@content/inquiry-types";
 import { buttonClass } from "@/components/button";
-import { trackEvent } from "@/lib/analytics";
-import { budgetRanges, contactMethods, contactSchema, needsCompany, needsPhone, toFieldErrors, type Field, type FieldErrors, type SubmitError } from "@/lib/contact/schema";
+import { useInquiry } from "@/components/use-inquiry";
+import { budgetRanges, contactMethods, needsCompany, needsEmail, needsPhone, type Field } from "@/lib/contact/schema";
 import { HONEYPOT } from "@/lib/contact/spam";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,16 +15,11 @@ const isType = (v: string | null): v is InquiryType => inquiryTypes.some((t) => 
 
 export function ContactForm({ locale }: { locale: Locale }) {
   const t = contactForm[locale];
-  const formRef = useRef<HTMLFormElement>(null);
-  const openedAt = useRef(0);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitError, setSubmitError] = useState<SubmitError | null>(null);
+  const { formRef, status, errors, submitError, onSubmit, reset } = useInquiry(locale, fieldOrder);
   const [type, setType] = useState("");
   const [method, setMethod] = useState("email");
 
   useEffect(() => {
-    openedAt.current = Date.now();
     // /contact?type=corporate-workshop preselects what the visitor came for.
     const wanted = new URLSearchParams(window.location.search).get("type");
     const select = formRef.current?.elements.namedItem("inquiryType");
@@ -32,48 +27,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       select.value = wanted;
       select.dispatchEvent(new Event("change", { bubbles: true }));
     }
-  }, []);
-
-  function showErrors(next: FieldErrors) {
-    setErrors(next);
-    const first = fieldOrder.find((f) => next[f]);
-    const el = first && formRef.current?.elements.namedItem(first);
-    if (el instanceof HTMLElement) el.focus();
-  }
-
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (status === "sending") return;
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    const parsed = contactSchema.safeParse({ ...data, consent: data.consent === "on", locale });
-    if (!parsed.success) {
-      setSubmitError("invalid");
-      showErrors(toFieldErrors(parsed.error));
-      return;
-    }
-    setErrors({});
-    setSubmitError(null);
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...parsed.data, [HONEYPOT]: data[HONEYPOT], elapsedMs: Date.now() - openedAt.current }),
-      });
-      const result: { ok: boolean; error?: SubmitError; fields?: FieldErrors } = await res.json();
-      if (result.ok) {
-        trackEvent("generate_lead", { inquiry_type: parsed.data.inquiryType, audience: needsCompany(parsed.data.inquiryType) ? "business" : "individual", locale });
-        setStatus("sent");
-        return;
-      }
-      setStatus("idle");
-      setSubmitError(result.error ?? "delivery_failed");
-      if (result.fields) showErrors(result.fields);
-    } catch {
-      setStatus("idle");
-      setSubmitError("network");
-    }
-  }
+  }, [formRef]);
 
   if (status === "sent") {
     return (
@@ -84,10 +38,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
           type="button"
           className="mt-6 min-h-11 font-semibold text-accent link-line"
           onClick={() => {
-            openedAt.current = Date.now();
             setType("");
             setMethod("email");
-            setStatus("idle");
+            reset();
           }}
         >
           {t.success.again}
@@ -96,6 +49,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     );
   }
 
+  const emailRequired = needsEmail(type, method);
   const props = (name: Field, hint?: string) => ({
     id: name,
     name,
@@ -125,7 +79,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         {error("inquiryType")}
       </div>
       <div>{label("fullName")}<input {...props("fullName")} type="text" autoComplete="name" required />{error("fullName")}</div>
-      <div>{label("email")}<input {...props("email")} type="email" autoComplete="email" required />{error("email")}</div>
+      <div>{label("email", !emailRequired)}<input {...props("email")} type="email" autoComplete="email" required={emailRequired} />{error("email")}</div>
       <div>{label("company", !needsCompany(type))}<input {...props("company")} type="text" autoComplete="organization" required={needsCompany(type)} />{error("company")}</div>
       <div>{label("jobTitle", true)}<input {...props("jobTitle")} type="text" autoComplete="organization-title" />{error("jobTitle")}</div>
       <div className="sm:col-span-2">

@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ui } from "@content/ui";
-import { localeMeta, locales, switchLocalePath, type Locale } from "@/lib/i18n";
+import { liveLocales } from "@content/launch";
+import { localeMeta, switchLocalePath, type Locale } from "@/lib/i18n";
 
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  if (liveLocales.length < 2) return null;
   return (
     <div className="flex items-center">
-      {locales.map((l) =>
+      {liveLocales.map((l) =>
         l === locale ? (
           <span key={l} aria-current="true" className="px-2 py-2 font-semibold" lang={l}>
             <span className="sr-only">{localeMeta[l].label}</span>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { liveLocales } from "@content/launch";
 import { site } from "@content/site";
 import { siteUrl } from "@/lib/env";
-import { defaultLocale, localeMeta, localePath, locales, type Locale } from "@/lib/i18n";
+import { defaultLocale, localeMeta, localePath, type Locale } from "@/lib/i18n";
 
 type Options = {
   locale: Locale;
@@ -17,9 +18,9 @@ type Options = {
 };
 
 export function pageMetadata({ locale, title, description, path, ogKey, ogImage, noindex, article }: Options): Metadata {
-  const paths = typeof path === "string" ? Object.fromEntries(locales.map((l) => [l, path])) : path;
+  const paths = typeof path === "string" ? Object.fromEntries(liveLocales.concat(locale).map((l) => [l, path])) : path;
   const languages: Record<string, string> = {};
-  for (const l of locales) if (paths[l]) languages[l] = localePath(l, paths[l]);
+  for (const l of liveLocales) if (paths[l]) languages[l] = localePath(l, paths[l]);
   if (paths[defaultLocale]) languages["x-default"] = localePath(defaultLocale, paths[defaultLocale]);
 
   const url = localePath(locale, paths[locale]);
@@ -38,7 +39,7 @@ export function pageMetadata({ locale, title, description, path, ogKey, ogImage,
       url,
       siteName: site.name,
       locale: localeMeta[locale].og,
-      alternateLocale: locales.filter((l) => l !== locale && paths[l]).map((l) => localeMeta[l].og),
+      alternateLocale: liveLocales.filter((l) => l !== locale && paths[l]).map((l) => localeMeta[l].og),
       images: [image],
       ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
     },
