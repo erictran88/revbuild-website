@@ -1,20 +1,20 @@
 ---
-title: "Asking AI for Work: Four Parts to Include"
+title: "Asking Claude for Work: Four Parts to Include"
 slug: asking-ai-for-work-four-parts
-description: "A short frame that helps AI return something usable from the first few tries."
+description: "A short frame that helps Claude return something usable from the first few tries."
 category: fundamentals
 tags: [prompts, basics]
 date: 2026-12-27
 author: RevBuild
 ---
 
-When AI gives a generic answer, the cause is usually the request. It doesn't know who you are, what the result is for, or what good looks like.
+When Claude gives a generic answer, the cause is usually the request. It doesn't know who you are, what the result is for, or what good looks like.
 
 ## The four parts
 
 1. **Context:** what you are working on, and for whom.
 2. **Task:** one clear verb, such as summarize, compare, or draft.
-3. **Material:** paste the real content so AI doesn't have to guess.
+3. **Material:** paste the real content so Claude doesn't have to guess.
 4. **Criteria:** length, tone, format, and what to avoid.
 
 ## An example

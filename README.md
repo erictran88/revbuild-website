@@ -123,6 +123,8 @@ Nội dung Markdown.
 
 **Thêm sản phẩm:** thêm một mục vào `content/products.ts`. `cover` nhận ảnh trong `public/` (`{ image: "/images/x.jpg" }`, tỷ lệ 16:10) hoặc hình vẽ có sẵn (`{ scene: "flow" }`). Không đưa dự án khách hàng, dữ liệu thật hoặc source code vào đây khi chưa được phép.
 
+**Nhắc tên công cụ:** RevBuild chỉ dùng và chia sẻ Claude. Chỗ nào khách thao tác thì ghi "Claude"; chữ "AI" chỉ dùng cho chủ đề chung (tiêu đề, từ khóa tìm kiếm). Không giới thiệu trợ lý AI khác.
+
 **`placeholder: true`** gắn nhãn "Nội dung mẫu", thêm `noindex`, loại khỏi sitemap và thư viện.
 
 **Tiêu đề tiếng Việt:** dùng `\u00a0` thay dấu cách để giữ từ ghép trên cùng một dòng, ví dụ `"kinh\u00a0doanh"`.
@@ -198,6 +200,7 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 - **Nền sáng, một màu chữ:** nền trắng ngả xanh, mọi chữ dùng một màu xanh đá. Tiêu đề nét 600, bo tròn.
 - **Ba màu, có nghĩa cố định:** xanh trời là cá nhân và việc người làm, xanh lá non là doanh nghiệp và việc AI làm, xanh denim là nút và liên kết.
 - **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho khung chứa form và nền chờ của video.
+- **Khung nội dung** rộng tối đa 1280px (`wrap`), lề hai bên khoảng 80px trên màn hình 1440.
 - Không đổ bóng, không tiêu đề hai màu.
 - **Logo** là chữ R ghép từ ba khối: `src/components/logo.tsx`, `src/app/icon.svg`. File để dùng ngoài web nằm trong `brand/`. Chỗ nhỏ hơn 100px chiều ngang thì chỉ dùng biểu tượng.
 - **Hình vẽ** là khối 3D dựng bằng code: `src/components/scene.tsx` (trang chủ) và `src/components/iso.tsx` (trang con).

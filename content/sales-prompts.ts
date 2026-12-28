@@ -4,15 +4,15 @@ export type Prompt = { id: string; title: string; use: string; text: string };
 export const salesPrompts: Prompt[] = [
   {
     id: "gioi-thieu",
-    title: "Để AI hiểu việc của bạn",
+    title: "Để Claude hiểu việc của bạn",
     use: "Làm một lần, dán vào đầu mọi cuộc trò chuyện sau này.",
     text:
       "Hãy phỏng vấn tôi để viết một trang mô tả công việc sales của tôi.\nHỏi từng câu một, tối đa 8 câu, về: sản phẩm tôi bán, khách hàng chính, lý do họ mua, lý do họ từ chối, đối thủ, cách tôi xưng hô với khách.\nKhi đủ thông tin, viết lại thành một trang dưới 250 chữ để tôi dán vào các cuộc trò chuyện sau.\nKhông thêm điều gì tôi chưa nói.",
   },
   {
     id: "kiem-tra",
-    title: "Bắt AI tự soát lỗi",
-    use: "Dùng ngay sau khi AI trả lời, trước khi gửi cho khách.",
+    title: "Nhờ Claude tự soát lỗi",
+    use: "Dùng ngay sau khi Claude trả lời, trước khi gửi cho khách.",
     text:
       "Soát lại câu trả lời vừa rồi của bạn.\nLập bảng gồm ba cột: dữ kiện, nguồn, mức chắc chắn.\nĐánh dấu mọi tên riêng, con số, ngày tháng và lời hứa mà tôi chưa cung cấp.\nChỗ nào bạn suy đoán, ghi rõ là suy đoán.\nSau đó viết lại bản sạch, bỏ hết phần suy đoán.",
   },
@@ -68,7 +68,7 @@ export const salesPrompts: Prompt[] = [
   {
     id: "giu-giong",
     title: "Viết bài mà vẫn là giọng bạn",
-    use: "Khi bài AI viết nghe giống mọi người khác.",
+    use: "Khi bài Claude viết nghe giống mọi người khác.",
     text:
       "Đây là 3 bài tôi tự viết: [dán bài].\nMô tả giọng văn của tôi trong 5 gạch đầu dòng: độ dài câu, cách mở đầu, từ hay dùng, từ không bao giờ dùng, cách kết.\nSau đó viết bài mới về [chủ đề], dùng câu chuyện này: [kể ngắn].\nTối đa 200 chữ. Không thêm số liệu hay trải nghiệm mà tôi chưa kể.",
   },
@@ -81,9 +81,9 @@ export const salesPrompts: Prompt[] = [
   },
   {
     id: "chon-viec-tu-dong",
-    title: "Chọn việc giao cho AI trước",
+    title: "Chọn việc giao cho Claude trước",
     use: "Trước khi tốn tiền cho bất kỳ công cụ nào.",
     text:
-      "Đây là những việc tôi lặp lại mỗi tuần: [liệt kê việc, số lần, số phút mỗi lần].\nChấm từng việc theo ba tiêu chí: tốn thời gian, có quy tắc rõ, sai thì hậu quả nhỏ.\nChọn một việc nên giao cho AI trước.\nVẽ quy trình tối đa 6 bước, ghi rõ bước nào AI làm, bước nào người duyệt.\nNêu 2 rủi ro và cách phát hiện sớm.",
+      "Đây là những việc tôi lặp lại mỗi tuần: [liệt kê việc, số lần, số phút mỗi lần].\nChấm từng việc theo ba tiêu chí: tốn thời gian, có quy tắc rõ, sai thì hậu quả nhỏ.\nChọn một việc nên giao cho Claude trước.\nVẽ quy trình tối đa 6 bước, ghi rõ bước nào AI làm, bước nào người duyệt.\nNêu 2 rủi ro và cách phát hiện sớm.",
   },
 ];

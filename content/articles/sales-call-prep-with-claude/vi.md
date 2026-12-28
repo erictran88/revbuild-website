@@ -18,7 +18,7 @@ Dán vào cuộc trò chuyện ghi chú các lần trao đổi trước, email g
 
 > Từ tư liệu trên, tóm tắt trong một trang: khách quan tâm điều gì, hai bên đã hứa gì, điều gì còn chưa rõ. Đề xuất năm câu hỏi. Chỗ nào là suy đoán thì ghi rõ là suy đoán.
 
-Câu cuối rất quan trọng. Nó giúp bạn phân biệt điều khách đã nói với điều AI tự suy ra.
+Câu cuối rất quan trọng. Nó giúp bạn phân biệt điều khách đã nói với điều Claude tự suy ra.
 
 ## Bước 3: Tập thử
 
@@ -26,4 +26,4 @@ Nhờ Claude đóng vai người mua khó tính và hỏi ngược lại bạn. 
 
 ## Việc của bạn
 
-Đối chiếu tên, con số và lời hứa với ghi chú gốc trước khi gọi. AI có thể nhầm, còn người chịu trách nhiệm với khách là bạn.
+Đối chiếu tên, con số và lời hứa với ghi chú gốc trước khi gọi. Claude có thể nhầm, còn người chịu trách nhiệm với khách là bạn.

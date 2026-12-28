@@ -1,7 +1,7 @@
 ---
 title: "What should you keep out of AI?"
 slug: what-to-keep-out-of-ai
-description: "One rule that is easy to remember, and how to hide details before pasting into ChatGPT, Claude, or Gemini."
+description: "One rule that is easy to remember, and how to hide details before pasting into Claude."
 category: fundamentals
 tags: [data safety, basics]
 date: 2026-12-28
@@ -25,9 +25,9 @@ AI rarely needs a real name to help you. Use a code instead:
 
 That is enough for a good follow-up email. Fill in the real name yourself before you send it.
 
-For spreadsheets, paste only the header row and two or three rows of made-up data. AI can write the formula without seeing the real numbers.
+For spreadsheets, paste only the header row and two or three rows of made-up data. Claude can write the formula without seeing the real numbers.
 
 ## Two things to do today
 
-1. Open the settings of the tool you use, find the section on data, and check whether your conversations are used for training. Turn it off if you don't want that.
+1. Open the settings in Claude, find the section on privacy, and check whether your conversations are used for training. Turn it off if you don't want that.
 2. Ask your company or school whether it has rules about AI. If it does, those rules come before any advice in this article.

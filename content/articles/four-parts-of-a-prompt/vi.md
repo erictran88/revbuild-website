@@ -1,20 +1,20 @@
 ---
-title: "Viết yêu cầu cho AI: bốn phần nên có"
+title: "Viết yêu cầu cho Claude: bốn phần nên có"
 slug: viet-yeu-cau-cho-ai-bon-phan-nen-co
-description: "Một khung ngắn để AI trả về kết quả dùng được ngay từ những lần đầu."
+description: "Một khung ngắn để Claude trả về kết quả dùng được ngay từ những lần đầu."
 category: fundamentals
 tags: [prompt, căn bản]
 date: 2026-12-27
 author: RevBuild
 ---
 
-Khi AI trả lời chung chung, nguyên nhân thường nằm ở yêu cầu. AI chưa biết bạn là ai, kết quả dùng vào việc gì và thế nào là đạt.
+Khi Claude trả lời chung chung, nguyên nhân thường nằm ở yêu cầu. Claude chưa biết bạn là ai, kết quả dùng vào việc gì và thế nào là đạt.
 
 ## Bốn phần
 
 1. **Bối cảnh:** bạn đang làm việc gì, cho ai.
 2. **Việc cần làm:** một động từ rõ ràng, ví dụ tóm tắt, so sánh, viết nháp.
-3. **Tư liệu:** dán nội dung thật vào, đừng để AI đoán.
+3. **Tư liệu:** dán nội dung thật vào, đừng để Claude đoán.
 4. **Tiêu chí:** độ dài, giọng văn, định dạng và những điều cần tránh.
 
 ## Một ví dụ

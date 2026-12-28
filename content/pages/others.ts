@@ -4,7 +4,7 @@ type PageIntro = { seo: { title: string; description: string }; headline: string
 
 export const learnPage: Localized<PageIntro> = {
   vi: {
-    seo: { title: "Thư viện AI: bài viết và mẫu yêu cầu làm sẵn", description: "Bài viết và mẫu yêu cầu AI chép về dùng ngay, cho giáo viên, nhân viên văn phòng, chuyên gia và đội bán hàng." },
+    seo: { title: "Thư viện AI: bài viết và mẫu yêu cầu làm sẵn", description: "Bài viết và mẫu yêu cầu cho Claude, chép về dùng ngay, cho giáo viên, nhân viên văn phòng, chuyên gia và đội bán hàng." },
     headline: "Xem, đọc, rồi làm\u00a0thử",
     intro: "Chọn phần dành cho bạn. Mỗi nội dung dừng ở một việc bạn thử được ngay hôm nay.",
   },

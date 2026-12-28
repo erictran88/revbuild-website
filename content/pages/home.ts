@@ -12,6 +12,7 @@ export type HomeContent = {
     taskLabel: string;
     prompt: string;
     pasteInto: string;
+    signUp: string;
     split: string;
     you: string;
     ai: string;
@@ -30,17 +31,18 @@ const vi: HomeContent = {
   },
   hero: {
     title: "Việc nào đang lấy hết thời gian của\u00a0bạn?",
-    text: "Chọn nghề và việc đang vướng. Bạn nhận ngay cách làm cùng AI, không cần biết công nghệ.",
+    text: "Chọn nghề và việc đang vướng. Bạn nhận ngay cách làm cùng Claude, không cần biết công nghệ.",
   },
   finder: {
     sentence: ["Tôi là", "tuần nào cũng đau đầu\u00a0vì"],
     roleLabel: "Nghề của bạn",
     taskLabel: "Việc đang vướng",
-    prompt: "Chép mẫu này cho AI",
-    pasteInto: "Dán vào ChatGPT, Claude, Gemini hoặc trợ lý AI bạn đang dùng.",
+    prompt: "Chép mẫu này cho Claude",
+    pasteInto: "Dán vào ô chat của Claude. Chưa có tài khoản?",
+    signUp: "Tạo miễn phí",
     split: "Ai làm phần nào",
     you: "Bạn",
-    ai: "AI",
+    ai: "Claude",
     next: {
       individual: { title: "Muốn có người làm\u00a0cùng?", text: "Một buổi 1:1 với Eric, làm trên chính việc của bạn.", button: "Nhận tư vấn 1:1" },
       business: { title: "Muốn cả đội cùng làm\u00a0được?", text: "Eric cùng bạn dựng quy trình, rồi đưa CRM và AI vào.", button: "Trao đổi 30 phút" },
@@ -52,7 +54,7 @@ const vi: HomeContent = {
     title: "Khi bạn muốn có người làm\u00a0cùng",
     individual: {
       title: "Cá nhân: tư vấn 1:1",
-      text: "Mang một việc thật tới, hai bên làm lại việc đó cùng AI.",
+      text: "Mang một việc thật tới, hai bên làm lại việc đó cùng Claude.",
       points: ["Thử AI rồi mà câu trả lời chung chung", "Tối nào cũng mang việc về nhà", "Không biết dữ liệu nào không nên đưa vào AI"],
       button: "Xem buổi 1:1",
     },
@@ -65,7 +67,7 @@ const vi: HomeContent = {
   },
   founder: {
     title: "Eric Tran trực tiếp tư vấn cho\u00a0bạn",
-    text: "15 năm bán phần mềm cho doanh nghiệp, phần lớn thời gian ngồi với người bán hàng và người quản lý để hiểu công việc của họ đang vướng ở đâu.",
+    text: "15 năm bán phần mềm cho doanh nghiệp, phần lớn thời gian ngồi với người bán hàng và người quản lý để hiểu công việc của họ đang vướng\u00a0ở\u00a0đâu.",
     button: "Kể việc bạn đang vướng",
   },
 };

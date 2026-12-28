@@ -1,7 +1,7 @@
 ---
 title: "Dữ liệu nào không nên đưa vào AI?"
 slug: du-lieu-nao-khong-nen-dua-vao-ai
-description: "Một quy tắc dễ nhớ và cách che thông tin trước khi dán vào ChatGPT, Claude hay Gemini."
+description: "Một quy tắc dễ nhớ và cách che thông tin trước khi dán vào Claude."
 category: fundamentals
 tags: [an toàn dữ liệu, căn bản]
 date: 2026-12-28
@@ -23,11 +23,11 @@ AI thường không cần biết tên thật để giúp bạn. Hãy thay bằng
 
 > Khách A, ngành thực phẩm, khoảng 50 nhân viên, đã nhận báo giá mười ngày trước và chưa trả lời.
 
-Câu này đủ để AI viết một email theo sát tốt. Khi có kết quả, bạn điền tên thật vào rồi gửi.
+Câu này đủ để Claude viết một email theo sát tốt. Khi có kết quả, bạn điền tên thật vào rồi gửi.
 
-Với bảng tính, chỉ dán dòng tiêu đề và hai ba dòng dữ liệu giả. AI viết được công thức mà không cần thấy số thật.
+Với bảng tính, chỉ dán dòng tiêu đề và hai ba dòng dữ liệu giả. Claude viết được công thức mà không cần thấy số thật.
 
 ## Hai việc nên làm hôm nay
 
-1. Mở phần cài đặt của công cụ bạn đang dùng, tìm mục về dữ liệu và xem nội dung trò chuyện có được dùng để huấn luyện AI không. Tắt nếu bạn không muốn.
+1. Mở phần cài đặt của Claude, tìm mục về quyền riêng tư và xem nội dung trò chuyện có được dùng để huấn luyện AI không. Tắt nếu bạn không muốn.
 2. Hỏi công ty hoặc trường xem đã có quy định về AI chưa. Nếu có, quy định đó đứng trên mọi lời khuyên trong bài này.

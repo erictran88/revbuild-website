@@ -23,7 +23,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-x-10 border-t border-ink-line py-5 text-sm text-ink-muted">
-          <p>© {new Date().getFullYear()} {site.name}</p>
+          <p className="max-w-[46rem] py-1.5">© {new Date().getFullYear()} {site.name}. {ui[locale].claudeNote}</p>
           <ContactDetails locale={locale} />
         </div>
       </div>

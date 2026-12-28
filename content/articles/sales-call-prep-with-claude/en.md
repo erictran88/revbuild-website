@@ -18,7 +18,7 @@ Paste in notes from earlier conversations, the latest email, and the customer's 
 
 > From the material above, summarize on one page: what the customer cares about, what each side promised, and what is still unclear. Suggest five questions. Where you are guessing, say so.
 
-The last sentence matters. It separates what the customer said from what AI inferred.
+The last sentence matters. It separates what the customer said from what Claude inferred.
 
 ## Step 3: Rehearse
 
@@ -26,4 +26,4 @@ Ask Claude to play a skeptical buyer and question you. Prepare again for any que
 
 ## Your part
 
-Check names, figures, and promises against your original notes before the call. AI can be wrong, and you are the one accountable to the customer.
+Check names, figures, and promises against your original notes before the call. Claude can be wrong, and you are the one accountable to the customer.

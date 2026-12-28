@@ -76,7 +76,7 @@ test("the sentence on the homepage answers each job and each pain", async ({ pag
   await expect(finder.getByRole("status")).toContainText("Đã chép");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("file Excel");
   await finder.getByRole("link", { name: "Nhận tư vấn 1:1" }).click();
-  await expect(page.getByLabel("Việc bạn muốn làm cùng AI")).toHaveValue("Tôi muốn làm cùng AI: gộp bảng tính.");
+  await expect(page.getByLabel("Việc bạn muốn làm cùng Claude")).toHaveValue("Tôi muốn làm cùng Claude: gộp bảng tính.");
 
   await page.goto("/vi");
   await page.getByLabel("Nghề của bạn").selectOption("chủ doanh nghiệp");
@@ -106,7 +106,7 @@ test("the library is split by audience, filtered by type, and searched without a
   const rows = page.locator("main li h3");
   await expect(page.getByRole("link", { name: "Dữ liệu nào không nên đưa vào AI?" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Video" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Mẫu yêu cầu AI" }).click();
+  await page.getByRole("button", { name: "Mẫu cho Claude" }).click();
   await expect(rows).toHaveCount(9);
   await page.getByRole("button", { name: "Soạn nháp giáo án một tiết" }).click();
   await expect(page.getByText("Soạn nháp giáo án 45 phút")).toBeVisible();
@@ -147,7 +147,7 @@ test("a person can ask with a name, a Zalo number and one task", async ({ page, 
   const name = `Người Thử ${info.project.name} ${Date.now()}`;
   await page.getByLabel("Tên của bạn").fill(name);
   await page.getByLabel("Số Zalo").fill("0900 000 000");
-  await page.getByLabel("Việc bạn muốn làm cùng AI").fill("Báo giá");
+  await page.getByLabel("Việc bạn muốn làm cùng Claude").fill("Báo giá");
   await page.getByLabel(/liên hệ với tôi qua Zalo/).check();
   await page.waitForTimeout(3100); // the form rejects submissions faster than a person can type
   await page.getByRole("button", { name: "Gửi cho Eric" }).click();

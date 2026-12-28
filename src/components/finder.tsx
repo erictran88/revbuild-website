@@ -65,7 +65,7 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
       <div key={id} className="finder-answer">
         <section>
           <h2 className="font-semibold">{t.prompt}</h2>
-          <p className="mb-4 text-sm text-muted">{t.pasteInto}</p>
+          <p className="mb-4 text-sm text-muted">{t.pasteInto} <a href="https://claude.ai" rel="noopener" className="link-line text-ink">{t.signUp}</a></p>
           <CopyPrompt id={id} text={task.prompt} locale={locale} />
         </section>
         <section>
@@ -73,7 +73,7 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
           <ol className="grid gap-2.5">
             {task.steps.map((s) => (
               <li key={s.text} data-who={s.who} className="flex items-baseline gap-3">
-                <span className={`w-12 shrink-0 rounded-[0.5rem] py-0.5 text-center text-sm font-semibold ${s.who === "ai" ? "bg-green" : "bg-sky-tint"}`}>{t[s.who]}</span>
+                <span className={`w-16 shrink-0 rounded-[0.5rem] py-0.5 text-center text-sm font-semibold ${s.who === "ai" ? "bg-green" : "bg-sky-tint"}`}>{t[s.who]}</span>
                 <span>{s.text}</span>
               </li>
             ))}

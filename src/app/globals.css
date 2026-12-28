@@ -88,9 +88,11 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 75.5rem;
+  /* 1280px of content on a 1440px screen, then it stops growing. */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  max-width: calc(80rem + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: var(--gutter);
 }
 @utility section-y { padding-block: clamp(3.75rem, 6.5vw, 5.75rem); }
 @utility wide { font-weight: 600; letter-spacing: -0.015em; }
@@ -161,7 +163,7 @@
   .scene { width: min(100%, 15.5rem); margin: 1.25rem auto -2.25rem; }
   @media (min-width: 48rem) {
     .hero { grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center; }
-    .scene { width: min(100%, 24rem); margin: 0 auto -2.75rem; }
+    .scene { width: min(100%, 25rem); margin: 0 auto -2.75rem; }
   }
 
   /* One sentence with two choices, and its answer. It covers the foot of the drawing. */

@@ -4,7 +4,7 @@
  * - Add a job: add a role. Add a pain: add a task to its role. The page, the library and the links follow.
  * - `id` is the link to share: revbuild.vn/vi#soan-bai opens the homepage with that task chosen.
  * - Prompts are pasted as they are. The parts in [square brackets] are what the reader fills in.
- * - Steps start and end with the person. AI never has the last word.
+ * - Steps start and end with the person. Claude never has the last word.
  */
 import type { Audience } from "@content/library";
 

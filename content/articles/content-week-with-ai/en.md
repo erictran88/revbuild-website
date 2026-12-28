@@ -1,7 +1,7 @@
 ---
-title: "A Week of Content with AI: How to Split the Work"
+title: "A Week of Content with Claude: How to Split the Work"
 slug: a-week-of-content-with-ai
-description: "How to divide work between writer and AI so you publish steadily and keep your voice."
+description: "How to divide work between writer and Claude so you publish steadily and keep your voice."
 category: marketing
 tags: [content, workflow]
 date: 2026-12-27
@@ -12,7 +12,7 @@ Content written entirely by AI tends to be correct but flat. Content written ent
 
 ## A schedule to try
 
-| Day | Writer | AI |
+| Day | Writer | Claude |
 |---|---|---|
 | Monday | Pick one topic, write three sentences of opinion | Gather material, point out missing facts |
 | Tuesday | Add a real example | Outline from the opinion and example |
