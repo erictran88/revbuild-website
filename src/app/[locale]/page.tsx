@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { founder } from "@content/founder";
+import { tasks } from "@content/tasks";
+import { leads, marketing, pipeline, workflowsUi } from "@content/workflows";
 import { Accented } from "@/components/accented";
 import { buttonClass, ButtonLink } from "@/components/button";
 import { Finder } from "@/components/finder";
@@ -9,6 +11,8 @@ import { ClosingBand } from "@/components/final-cta";
 import { Library } from "@/components/library";
 import { Questions } from "@/components/questions";
 import { Scene } from "@/components/scene";
+import { LeadScreen, MarketingScreen, PipelineScreen } from "@/components/screens";
+import { Workflow } from "@/components/workflow";
 import { getArticles } from "@/lib/articles";
 import { homeFor } from "@/lib/home";
 import { localePath } from "@/lib/i18n";
@@ -20,6 +24,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   const locale = await getLocale(params);
   return pageMetadata({ locale, ...homeFor(locale).seo, path: "/", ogKey: "home" });
 }
+
+/** Everything but the picture, with the name of the prompt to try. */
+const words = ({ name, title, job, steps, alt, task }: Omit<typeof marketing, "screen">) => ({ name, title, job, steps, alt, prompt: { id: task, title: tasks.find((x) => x.id === task)!.title } });
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await getLocale(params);
@@ -47,7 +54,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="dich-vu" className="bg-white">
+      <section id="ung-dung" className="bg-white">
+        <div className="wrap section-y">
+          <h2 className="wide text-section"><Accented text={workflowsUi.title} part={workflowsUi.accent} /></h2>
+          <p className="mt-4 max-w-[42rem] text-lead text-muted">{workflowsUi.text}</p>
+          <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(4rem,8vw,7rem)]">
+            <Workflow id="marketing" tone="tone-blue" {...words(marketing)}><MarketingScreen /></Workflow>
+            <Workflow id="quan-ly-lead" tone="tone-orange" flip {...words(leads)}><LeadScreen /></Workflow>
+            <Workflow id="sales-pipeline" tone="" {...words(pipeline)}><PipelineScreen /></Workflow>
+          </div>
+        </div>
+      </section>
+
+      <section id="dich-vu">
         <div className="wrap section-y">
           <h2 className="wide text-section">{t.work.title}</h2>
           <p className="mt-4 max-w-[42rem] text-lead text-muted">{t.work.text}</p>
@@ -65,7 +84,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="eric">
+      <section id="eric" className="bg-white">
         <div className="wrap section-y grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
             {founder.photo && <Image src={founder.photo} alt={founder.name} width={240} height={240} className="mb-6 size-28 rounded-sm object-cover" />}
@@ -82,7 +101,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="thu-vien" className="bg-white">
+      <section id="thu-vien">
         <div className="wrap section-y">
           <h2 className="wide text-section">{t.library.title}</h2>
           <p className="mt-4 mb-7 max-w-[42rem] text-lead text-muted">{t.library.text}</p>
@@ -91,7 +110,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <Questions {...t.questions} />
+      <Questions {...t.questions} className="bg-white" />
 
       <ClosingBand title={t.closing.title} text={t.closing.text}>
         <ButtonLink href={localePath(locale, "/contact")} data-event="consult_cta_click" variant="light">{t.closing.button}</ButtonLink>

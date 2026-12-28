@@ -101,6 +101,32 @@ test("the card beside the answer follows the problem, for all nine", async ({ pa
   expect(seen.size).toBe(9);
 });
 
+test("the picture follows the steps of each area of work", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vi");
+  const area = page.locator("#sales-pipeline");
+  const forecast = area.locator("dl");
+  await expect(forecast).toHaveCSS("opacity", "1");
+  await area.getByRole("button", { name: "Tìm cơ hội có rủi ro" }).click();
+  await expect(forecast).toHaveCSS("opacity", "0");
+  await expect(area.locator('[data-at="1"]').first()).toHaveCSS("opacity", "1");
+  await area.getByRole("link", { name: "Soi lại dự báo doanh số" }).click();
+  await expect(page.getByLabel("Chỗ đang vướng")).toHaveValue("du-bao");
+  await expect(page.locator(".finder-sentence")).toBeInViewport();
+});
+
+test("a picked step stays, even when the picture only then comes into view", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/vi");
+  const area = page.locator("#sales-pipeline");
+  const button = area.getByRole("button", { name: "Tìm cơ hội có rủi ro" });
+  await button.evaluate((el) => { el.scrollIntoView({ block: "start", behavior: "instant" }); (el as HTMLElement).click(); });
+  await expect(area.locator(".screen")).toBeInViewport({ ratio: 0.5 });
+  await page.waitForTimeout(1500);
+  await expect(area.locator(".screen")).toHaveAttribute("data-step", "1");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+});
+
 test("the homepage closes with an invitation, and a way back to the prompts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vi");

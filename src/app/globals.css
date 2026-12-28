@@ -160,8 +160,8 @@
 
   /* White carries the page. Color sits on an edge, a word or a soft light, never on a large flat panel. */
   .card { --tone: var(--color-accent); border: 1px solid var(--color-line); border-top: 3px solid var(--tone); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 1.5rem 3rem -2rem rgb(21 36 29 / 0.22); }
-  .tone-blue { --tone: var(--color-blue); }
-  .tone-orange { --tone: var(--color-orange); }
+  .tone-blue { --tone: var(--color-blue); --tone-ink: #2457a0; --tint: #e8f0fb; }
+  .tone-orange { --tone: var(--color-orange); --tone-ink: var(--color-orange-ink); --tint: var(--color-apricot-tint); }
   .wash { border: 1px solid var(--color-line); background: linear-gradient(#edf5f0, var(--color-white)); }
   .soft { --cover: var(--color-green-tint); border: 1px solid var(--color-line); background: linear-gradient(var(--cover), var(--color-white)); }
   .glow { background: radial-gradient(circle at 82% 12rem, #dcf0e4, transparent min(38rem, 85vw)); }
@@ -192,6 +192,27 @@
   .finder-answer { display: grid; gap: 2.25rem; margin-top: 1.125rem; padding-top: 1.625rem; border-top: 1px solid var(--color-line); }
   @media (min-width: 48rem) { .finder-answer { grid-template-columns: 1.3fr 1fr; } .finder-answer > :last-child { grid-column: 1 / -1; } }
   @media (min-width: 64rem) { .finder-answer { grid-template-columns: 1.45fr 1.1fr 0.9fr; } .finder-answer > :last-child { grid-column: auto; align-self: start; } }
+
+  /* An area of work: words and a picture that follow the same steps. On a phone the picture comes before the steps. */
+  .workflow { display: grid; gap: 1.75rem 4rem; }
+  .workflow:not(.tone-blue, .tone-orange) { --tone: var(--color-accent); --tone-ink: var(--color-accent); --tint: var(--color-accent-tint); }
+  .workflow-step { display: flex; gap: 0.875rem; width: 100%; padding: 0.75rem 0.875rem; border: 1px solid transparent; border-radius: var(--radius-sm); text-align: left; cursor: pointer; transition: background 0.15s; }
+  .workflow-step:hover { background: var(--color-band); }
+  .workflow-step[aria-pressed="true"] { border-color: var(--tone); background: var(--color-white); box-shadow: inset 3px 0 var(--tone); }
+  .screen { align-self: center; min-width: 0; border: 1px solid var(--color-line); border-top: 3px solid var(--tone); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 2rem 4rem -2.5rem rgb(21 36 29 / 0.35); font-size: 0.9375rem; line-height: 1.5; }
+  .screen .paper { padding: 0.875rem 1rem; border: 1px solid var(--color-line); border-left: 3px solid var(--tone); border-radius: var(--radius-sm); }
+  .screen [data-at] { transition: opacity 0.35s, transform 0.35s var(--ease-snap); }
+  .screen[data-step="0"] :is([data-at="1"], [data-at="2"], [data-at="3"]),
+  .screen[data-step="1"] :is([data-at="2"], [data-at="3"]),
+  .screen[data-step="2"] [data-at="3"],
+  .screen[data-step="3"] [data-until="2"] { opacity: 0; transform: translateY(0.5rem); }
+  @media (min-width: 64rem) {
+    .workflow { grid-template-columns: 1fr 1.35fr; grid-template-rows: auto 1fr; }
+    .workflow > .screen { grid-area: 1 / 2 / 3 / 3; }
+    .workflow-flip { grid-template-columns: 1.35fr 1fr; }
+    .workflow-flip > * { grid-column: 2; }
+    .workflow-flip > .screen { grid-area: 1 / 1 / 3 / 2; }
+  }
 
   /* Numbered steps on one line */
   .steps { display: grid; gap: 2rem 2.5rem; counter-reset: step; }

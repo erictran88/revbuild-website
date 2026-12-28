@@ -9,6 +9,7 @@ import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
 import { liveLocales } from "@content/launch";
 import { roles, tasks } from "@content/tasks";
+import { leads, marketing, pipeline } from "@content/workflows";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
@@ -96,6 +97,22 @@ describe("homepage tasks and library", () => {
   });
   it("draws a cover for every article that has no image", () => {
     for (const i of getLibrary("vi")) if (i.kind === "article" && !i.cover) expect(isScene(i.id), i.id).toBe(true);
+  });
+});
+
+describe("areas of work", () => {
+  it("starts and ends with a person, and leads to a prompt that exists", () => {
+    for (const w of [marketing, leads, pipeline]) {
+      expect([w.steps[0].who, w.steps[3].who], w.name).toEqual(["you", "you"]);
+      expect(tasks.some((t) => t.id === w.task), w.name).toBe(true);
+    }
+  });
+  it("adds up the forecast in the pipeline picture", () => {
+    const million = (s: string) => Number(s.split(" ")[0]);
+    const { stages, forecast } = pipeline.screen;
+    const risky = stages.flatMap((s) => s.deals).filter((d) => d.risk).reduce((n, d) => n + million(d.value), 0);
+    const safe = stages.slice(2).flatMap((s) => s.deals).filter((d) => !d.risk).reduce((n, d) => n + million(d.value), 0);
+    expect(forecast.map((f) => million(f.value))).toEqual([safe, risky]);
   });
 });
 
