@@ -44,7 +44,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     <header className="site-header sticky top-0 z-40">
       <div className="wrap flex h-[4.5rem] items-center gap-4 sm:gap-7">
         <Link href={localePath(locale)} aria-label={t.home} className="shrink-0">
-          <Logo />
+          <Logo className="h-6 w-auto sm:h-[1.75rem]" />
         </Link>
 
         <nav aria-label={t.mainNav} className="ml-auto hidden lg:block">

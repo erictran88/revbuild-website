@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@content/site";
-import { Mark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { isLocale, locales } from "@/lib/i18n";
 import { ogTitles } from "@/lib/og";
 
@@ -22,14 +22,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(200deg, #dcf0e4, #fafaf9 55%)", color: "#15241d", padding: "64px 72px", fontFamily: "Body" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 150 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, alignSelf: "flex-start" }}>
-            <Mark width={44} height={46} />
-            <div style={{ display: "flex", fontFamily: "Heading", fontSize: 42 }}><span>{site.name.slice(0, 3)}</span><span style={{ color: "#1d7a54" }}>{site.name.slice(3)}</span></div>
-          </div>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
-            {["#e07a35", "#e07a35", "#2a66bd", "#2a66bd", "#1d7a54", "#1d7a54"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
-          </div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", height: 174 }}>
+          <Logo width={250} height={50} />
+          {/* The pile of blocks from the homepage, the top one solved. */}
+          <svg width={174} height={174} viewBox="0 0 174 174" fill="none" stroke="#15241d" strokeWidth={3}>
+            {[[0, 2], [1, 2], [2, 2], [1, 1], [2, 1], [2, 0]].map(([x, y]) => <rect key={`${x}${y}`} x={2 + x * 58} y={2 + y * 58} width={52} height={52} rx={12} fill={y ? "none" : "#3aa176"} />)}
+          </svg>
         </div>
         <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.015em", maxWidth: 1000 }}>{title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#53605a" }}>

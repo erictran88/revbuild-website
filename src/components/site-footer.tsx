@@ -12,7 +12,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="on-dark bg-ink text-white">
       <div className="wrap flex flex-wrap items-start justify-between gap-x-16 gap-y-10 py-14">
         <div>
-          <Logo onDark />
+          <Logo tone="onDark" className="h-6 w-auto sm:h-[1.75rem]" />
           <p lang="en" className="mt-4 max-w-[22rem] text-ink-muted">{site.support} {site.model}</p>
         </div>
         <nav aria-label={ui[locale].footerNav}>
