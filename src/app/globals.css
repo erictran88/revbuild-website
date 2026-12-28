@@ -148,10 +148,8 @@
     .site-header { animation: header-line linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
   }
 
-  /* The colors of the three stages, washed out, left to right: the same order as the blocks standing in front. */
-  .wash, .hero::before { background: linear-gradient(97deg, #ffe9ad, #ffd3bd 48%, #ccd2ff); }
-  .hero { position: relative; }
-  .hero::before { content: ""; position: absolute; inset: 22% 0 0; mask-image: linear-gradient(to bottom, transparent, #000); }
+  /* The one gradient on the site: a panel, never a page background. */
+  .wash { background: linear-gradient(115deg, #dfe3ff 20%, #f3e4f1 62%, #ffe3d3); }
 
   /* The headline sits in the empty corner above the low blocks. */
   .hero-copy { position: relative; z-index: 1; padding-top: clamp(2rem, 5vw, 3.5rem); }
@@ -181,6 +179,8 @@
   .week { --field: var(--color-bright-tint); --mark: var(--color-bright); background: var(--field); border-radius: var(--radius-lg); }
   .week[data-phase="2"] { --field: var(--color-coral-tint); --mark: var(--color-coral); }
   .week[data-phase="3"] { --field: var(--color-accent-tint); --mark: var(--color-accent); }
+  /* An open week is a sheet of paper, so its blocks and text carry the color. */
+  .week[data-open] { --field: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line); }
   .week-bar {
     display: flex; align-items: center; gap: clamp(0.875rem, 2vw, 1.5rem); width: 100%; min-height: 4.75rem;
     padding: 0.75rem clamp(1rem, 2.5vw, 2rem); text-align: left; cursor: pointer;

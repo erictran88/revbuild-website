@@ -39,7 +39,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     // The homepage is written in Vietnamese only, see content/pages/home.ts
     <div lang="vi">
-      <section className="hero overflow-hidden">
+      <section className="hero overflow-hidden border-b border-line">
         <div className="wrap relative">
           <div className="hero-copy">
             <h1 className="wide text-display">{t.hero.title}</h1>
@@ -71,18 +71,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="giu-cho" className="wash">
-        <div className="wrap grid items-center gap-x-16 gap-y-10 section-y lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <h2 className="wide text-section">{t.register.title}</h2>
-            <p className="mt-5 max-w-[34rem] text-lead">{t.register.text}</p>
-            {price && <p className="mt-9 flex flex-wrap items-baseline gap-x-3 text-lead"><span className="wide text-[clamp(3rem,7vw,5.5rem)] leading-none tabular-nums">{price.amount}</span> / {price.unit}</p>}
-            <div className="mt-8 flex max-w-[34rem] items-center gap-4 border-t border-ink/30 pt-5">
-              {founder.photo && <Image src={founder.photo} alt="" width={160} height={160} className="size-20 shrink-0 rounded-sm object-cover" />}
-              <div><p className="font-semibold">{t.register.host}</p><p>{date}</p></div>
+      <section id="giu-cho">
+        <div className="wrap pb-[clamp(3.75rem,6.5vw,5.75rem)]">
+          <div className="wash grid items-center gap-x-14 gap-y-10 rounded-lg p-5 pt-9 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:p-14">
+            <div>
+              <h2 className="wide text-section">{t.register.title}</h2>
+              <p className="mt-5 max-w-[34rem] text-lead">{t.register.text}</p>
+              {price && <p className="mt-9 flex flex-wrap items-baseline gap-x-3 text-lead"><span className="wide text-[clamp(3rem,7vw,5.5rem)] leading-none tabular-nums">{price.amount}</span> / {price.unit}</p>}
+              <div className="mt-8 flex max-w-[34rem] items-center gap-4 border-t border-ink/30 pt-5">
+                {founder.photo && <Image src={founder.photo} alt="" width={160} height={160} className="size-20 shrink-0 rounded-sm object-cover" />}
+                <div><p className="font-semibold">{t.register.host}</p><p>{date}</p></div>
+              </div>
             </div>
+            <div className="rounded-lg bg-white p-5 sm:p-8"><WorkshopForm locale={locale} hasDate={Boolean(nextPublicWorkshop)} /></div>
           </div>
-          <div className="rounded-lg bg-white p-5 sm:p-8"><WorkshopForm locale={locale} hasDate={Boolean(nextPublicWorkshop)} /></div>
         </div>
       </section>
 

@@ -94,7 +94,7 @@ function PromptSheet({ prompts }: { prompts: Prompt[] }) {
   }
 
   return (
-    <div className="flex flex-col self-start overflow-hidden rounded-lg bg-white">
+    <div className="flex flex-col self-start overflow-hidden rounded-lg border border-line bg-white">
       <div role="group" aria-label={t.prompts} className="grid grid-cols-2">
         {prompts.map((p, i) => (
           <button key={p.id} type="button" aria-pressed={current === i} onClick={() => { setCurrent(i); setMessage(""); }} className="sheet-tab">{p.title}</button>

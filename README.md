@@ -185,8 +185,8 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 **Ý tưởng:** RevBuild là Rev (doanh thu) và Build (xây). Mỗi tuần xây một khối, sáu khối cao dần như biểu đồ doanh số. Logo là hai khối đầu của cùng hình đó.
 
 - **Nền sáng, một màu chữ:** nền trắng ấm, mọi chữ và đường kẻ dùng xanh đậm. Tiêu đề nét vừa (500), không in đậm.
-- **Ba màu, ba giai đoạn:** vàng (tuần 1, 2), cam (tuần 3, 4), xanh dương (tuần 5, 6). Màu tươi chỉ nằm ở các khối; mảng lớn dùng bản nhạt của ba màu đó.
-- **Một dải màu loang** (`.wash`) đi từ vàng qua cam tới xanh, đúng thứ tự các khối. Chỉ dùng ở đầu trang và phần giữ chỗ.
+- **Ba màu, ba giai đoạn:** vàng (tuần 1, 2), cam (tuần 3, 4), xanh dương (tuần 5, 6). Màu tươi chỉ nằm ở các khối; các thanh tuần đang đóng dùng bản nhạt của ba màu đó.
+- **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho một khung duy nhất: phần giữ chỗ.
 - Không đổ bóng, không tiêu đề hai màu.
 - **Hình vẽ** là khối 3D dựng bằng code: `src/components/climb.tsx` (trang chủ) và `src/components/iso.tsx` (logo, trang con).
 
