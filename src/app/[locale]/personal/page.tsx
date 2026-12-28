@@ -14,11 +14,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/personal
   return pageMetadata({ locale: await getLocale(params), ...t.seo, path: "/personal", ogKey: "personal" });
 }
 
+const tones = ["", "tone-blue", "tone-orange"];
+
 export default async function PersonalPage({ params }: PageProps<"/[locale]/personal">) {
   const locale = await getLocale(params);
   return (
     <div lang="vi">
-      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="personal" className="h-72 w-auto" />}>
+      <PageHeader title={t.headline} accent={t.accent} intro={t.intro} picture={<Scene name="personal" className="h-72 w-auto" />}>
         <a href="#gui" className={buttonClass("primary", "mt-8")}>{t.button}</a>
       </PageHeader>
 
@@ -27,8 +29,8 @@ export default async function PersonalPage({ params }: PageProps<"/[locale]/pers
           <h2 className="wide text-section">{t.jobs.title}</h2>
           <p className="mt-4 text-lead text-muted">{t.jobs.text}</p>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {roles.filter((r) => r.audience === "individual").map((r) => (
-              <div key={r.id} className="rounded-lg bg-paper p-6 sm:p-8">
+            {roles.filter((r) => r.audience === "individual").map((r, i) => (
+              <div key={r.id} className={`card p-6 sm:p-8 ${tones[i]}`}>
                 {isScene(r.id) && <Scene name={r.id} className="h-32 w-auto" />}
                 <h3 className="wide mt-5 text-2xl first-letter:uppercase">{r.label}</h3>
                 <ul className="mt-3">

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * Flat, no shadow, no second accent. Covers are 320 by 180.
  */
 const line = "#15241d";
-const green = "#86cba4";
+const green = "var(--tone, #3aa176)";
 
 const Sq = ({ x, y, s, solid, ...rest }: { x: number; y: number; s: number; solid?: boolean; strokeDasharray?: string; fill?: string }) => (
   <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} fill={solid ? green : undefined} {...rest} />
@@ -150,7 +150,7 @@ const scenes = {
   "content-week-with-ai": cover(
     <>
       <path d="M40 90C40 90 40 90 40 90S66 124 80 124S106 108.7 120 90S146 56 160 56S186 71.3 200 90S226 124 240 124S266 108.7 280 90" />
-      {[90, 124, 90, 56, 90, 124, 90].map((y, i) => <Sq key={i} x={40 + i * 40} y={y} s={i === 3 ? 28 : 18} solid={i === 3} {...(i === 3 ? {} : { fill: "var(--cover)" })} />)}
+      {[90, 124, 90, 56, 90, 124, 90].map((y, i) => <Sq key={i} x={40 + i * 40} y={y} s={i === 3 ? 28 : 18} solid={i === 3} {...(i === 3 ? {} : { fill: "#fff" })} />)}
     </>,
   ),
   "crm-unclear-process": cover(<><path d={crmLine} /><path d="M278 82l8 8 -8 8" /><Sq x={212} y={90} s={30} solid /></>),

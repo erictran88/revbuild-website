@@ -11,9 +11,9 @@ export function AskPanel({ locale, audience, title, text, note }: { locale: Loca
           <div>
             <h2 className="wide text-section">{title}</h2>
             <p className="mt-5 max-w-[32rem] text-lead">{text}</p>
-            <p className="mt-6 max-w-[32rem] border-t border-ink/30 pt-5 font-medium">{note}</p>
+            <p className="mt-6 max-w-[32rem] border-t border-line pt-5 font-medium">{note}</p>
           </div>
-          <div className="rounded-lg bg-white p-5 sm:p-8"><AskForm locale={locale} audience={audience} /></div>
+          <div className="card p-5 sm:p-8"><AskForm locale={locale} audience={audience} /></div>
         </div>
       </div>
     </section>

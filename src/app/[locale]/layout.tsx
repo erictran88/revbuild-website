@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: site.name,
   verification: { google: googleSiteVerification },
 };
-export const viewport: Viewport = { themeColor: "#fafaf7", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#fafaf9", colorScheme: "light" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;

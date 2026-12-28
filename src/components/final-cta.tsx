@@ -8,7 +8,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 export function FinalCta({ locale, kind = "both" }: { locale: Locale; kind?: "both" | "workshop" | "project" | "personal" | "business" }) {
   const t = finalCta[locale][kind];
   return (
-    <section className="on-dark bg-accent text-white">
+    <section className="on-dark glow-deep text-white">
       <div className="wrap grid items-end gap-10 py-[clamp(4rem,8vw,7rem)] lg:grid-cols-[1fr_auto]">
         <div>
           <h2 className="wide max-w-[20ch] text-title">{t.title}</h2>

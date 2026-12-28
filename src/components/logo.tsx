@@ -1,7 +1,7 @@
 import { site } from "@content/site";
 
 const tones = {
-  color: ["#1b7551", "#55a980", "#f2a066"],
+  color: ["#1d7a54", "#55a980", "#f2a066"],
   onDark: ["#c5e6d2", "#ffffff", "#f2a066"],
 } as const;
 
@@ -17,11 +17,12 @@ export function Mark({ tone = "color", ...props }: { tone?: keyof typeof tones; 
   );
 }
 
+/** The name reads as two words: Rev, then Build in green. */
 export function Logo({ onDark }: { onDark?: boolean }) {
   return (
     <span className="flex items-center gap-2 sm:gap-2.5">
       <Mark tone={onDark ? "onDark" : "color"} className="h-[1.375rem] w-auto sm:h-[1.6875rem]" />
-      <span className="text-xl leading-none font-semibold tracking-[-0.01em] sm:text-2xl">{site.name}</span>
+      <span className="text-xl leading-none font-semibold tracking-[-0.01em] sm:text-2xl">{site.name.slice(0, 3)}<span className={onDark ? "text-green" : "text-accent"}>{site.name.slice(3)}</span></span>
     </span>
   );
 }

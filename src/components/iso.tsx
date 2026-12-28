@@ -5,7 +5,7 @@ type Box = { at: [number, number, number]; size: [number, number, number]; tone:
 type Point = [number, number];
 
 const tones: Record<Tone, { top: string; left: string; right: string }> = {
-  block: { top: "#55a980", left: "#1b7551", right: "#10452f" },
+  block: { top: "#55a980", left: "#1d7a54", right: "#10452f" },
   light: { top: "#ffffff", left: "#e6ece8", right: "#c6d2ca" },
   accent: { top: "#c5e6d2", left: "#86cba4", right: "#5fae82" },
 };

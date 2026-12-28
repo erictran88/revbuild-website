@@ -11,13 +11,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/business
   return pageMetadata({ locale: await getLocale(params), ...t.seo, path: "/business", ogKey: "business" });
 }
 
-const tones = ["bg-apricot", "bg-green", "bg-accent text-white"];
+const tones = ["tone-orange", "tone-blue", ""];
 
 export default async function BusinessPage({ params }: PageProps<"/[locale]/business">) {
   const locale = await getLocale(params);
   return (
     <div lang="vi">
-      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="business" className="h-80 w-auto" />}>
+      <PageHeader title={t.headline} accent={t.accent} intro={t.intro} picture={<Scene name="business" className="h-80 w-auto" />}>
         <a href="#gui" className={buttonClass("primary", "mt-8")}>{t.button}</a>
       </PageHeader>
 
@@ -40,7 +40,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
           <h2 className="wide text-section">{t.parts.title}</h2>
           <ol className="rise mt-9">
             {t.parts.items.map((p, i) => (
-              <li key={p.title} className={`rounded-lg p-6 sm:p-8 ${tones[i]}`}>
+              <li key={p.title} className={`card p-6 sm:p-8 ${tones[i]}`}>
                 <h3 className="wide text-2xl">{i + 1}. {p.title}</h3>
                 <p className="mt-2 font-medium">{p.text}</p>
                 <ul className="mt-5 list-[square] space-y-2 pl-5">{p.get.map((g) => <li key={g}>{g}</li>)}</ul>

@@ -9,6 +9,7 @@ export const personalPage = {
     description: "Buổi 1:1 với Eric Tran trên chính công việc của bạn: soạn bài, báo cáo, bảng tính, đề xuất. Không cần biết code.",
   },
   headline: "Không rành công nghệ vẫn dùng được\u00a0AI",
+  accent: "vẫn dùng được\u00a0AI",
   intro: "Buổi 1:1 với Eric, dùng Claude trên chính công việc của bạn. Không cần biết code, không cần cài đặt gì phức tạp.",
   button: "Kể việc bạn đang vướng",
   jobs: { title: "Thường bắt đầu từ những việc\u00a0này", text: "Bấm vào một việc để xem cách làm và chép mẫu miễn phí." },
@@ -34,6 +35,7 @@ export const businessPage = {
     description: "Xây quy trình Sales và Marketing rõ ràng trước, rồi đưa CRM và AI vào đúng chỗ. Buổi trao đổi đầu dài 30 phút, miễn phí.",
   },
   headline: "Quy trình bán hàng rõ\u00a0trước, CRM và AI theo\u00a0sau",
+  accent: "rõ\u00a0trước",
   intro: "Dành cho doanh nghiệp SME muốn đội bán hàng làm cùng một cách, và người quản lý thấy rõ việc gì đang diễn ra.",
   button: "Trao đổi 30 phút, miễn phí",
   pains: {

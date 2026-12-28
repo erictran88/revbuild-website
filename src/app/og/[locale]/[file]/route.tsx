@@ -21,14 +21,14 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#fafaf7", color: "#15241d", padding: "64px 72px", fontFamily: "Body" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(200deg, #dcf0e4, #fafaf9 55%)", color: "#15241d", padding: "64px 72px", fontFamily: "Body" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 150 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, alignSelf: "flex-start" }}>
             <Mark width={44} height={46} />
-            <span style={{ fontFamily: "Heading", fontSize: 42 }}>{site.name}</span>
+            <div style={{ display: "flex", fontFamily: "Heading", fontSize: 42 }}><span>{site.name.slice(0, 3)}</span><span style={{ color: "#1d7a54" }}>{site.name.slice(3)}</span></div>
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
-            {["#fbdcc0", "#fbdcc0", "#86cba4", "#86cba4", "#1b7551", "#1b7551"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
+            {["#e07a35", "#e07a35", "#2a66bd", "#2a66bd", "#1d7a54", "#1d7a54"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
           </div>
         </div>
         <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.015em", maxWidth: 1000 }}>{title}</div>

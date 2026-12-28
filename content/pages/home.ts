@@ -4,7 +4,7 @@ type Section = { title: string; text: string };
 
 export type HomeContent = {
   seo: { title: string; description: string };
-  hero: Section;
+  hero: Section & { accent: string };
   finder: {
     /** The sentence around the two choices: before role, before task. */
     sentence: [string, string];
@@ -31,7 +31,9 @@ const vi: HomeContent = {
     description: "Chọn nghề và việc đang vướng, nhận ngay cách làm cùng AI. Tư vấn 1:1 cho người không rành công nghệ, và xây quy trình bán hàng với CRM và AI cho doanh nghiệp SME.",
   },
   hero: {
-    title: "Việc nào đang lấy hết thời gian của\u00a0bạn?",
+    title: "Việc nào đang lấy hết thời\u00a0gian của\u00a0bạn?",
+    /** The part of the title in green. */
+    accent: "thời\u00a0gian của\u00a0bạn?",
     text: "Chọn nghề và việc đang vướng. Bạn nhận ngay cách làm cùng Claude, không cần biết công nghệ.",
   },
   finder: {

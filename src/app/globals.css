@@ -9,16 +9,16 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-paper: #fafaf7;
+  --color-paper: #fafaf9;
   --color-band: #f0f4f0;
   --color-white: #ffffff;
-  --color-line: #e1e6e1;
+  --color-line: #e5e8e5;
   --color-control: #72807a;
   --color-ink: #15241d;
   --color-muted: #53605a;
 
   /* Forest green: buttons and links. White text on it. */
-  --color-accent: #1b7551;
+  --color-accent: #1d7a54;
   --color-accent-tint: #e4f2ea;
   /* Apricot: individuals, and the work people do. Mint green: companies, and the work AI does.
      Always put ink on apricot and green, never white. */
@@ -27,6 +27,12 @@
   --color-apricot-tint: #fdf0e4;
   --color-green-tint: #e6f3ea;
   --color-green-soft: #c5e6d2;
+  /* Edges and small marks only: green, blue, orange tell three things apart side by side. */
+  --color-blue: #2a66bd;
+  --color-orange: #e07a35;
+  /* Orange dark enough to read as text on its tint */
+  --color-orange-ink: #98490f;
+  --color-deep: #0f3527;
   --color-error: #b3261e;
 
   /* On dark (ink) sections */
@@ -150,14 +156,18 @@
 
 /* ---------- Homepage ---------- */
 @layer components {
-  /* A thin line appears under the header once the page scrolls. */
   .site-header { background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
-  @supports (animation-timeline: scroll()) {
-    .site-header { animation: header-line linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
-  }
 
-  /* The one gradient on the site: a panel, never a page background. */
-  .wash { background: linear-gradient(115deg, #e4f2ea 20%, #f3f3e8 60%, #fdf0e4); }
+  /* White carries the page. Color sits on an edge, a word or a soft light, never on a large flat panel. */
+  .card { --tone: var(--color-accent); border: 1px solid var(--color-line); border-top: 3px solid var(--tone); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 1.5rem 3rem -2rem rgb(21 36 29 / 0.22); }
+  .tone-blue { --tone: var(--color-blue); }
+  .tone-orange { --tone: var(--color-orange); }
+  .wash { border: 1px solid var(--color-line); background: linear-gradient(#edf5f0, var(--color-white)); }
+  .soft { --cover: var(--color-green-tint); border: 1px solid var(--color-line); background: linear-gradient(var(--cover), var(--color-white)); }
+  .glow { background: radial-gradient(circle at 82% 12rem, #dcf0e4, transparent min(38rem, 85vw)); }
+  .glow-deep { background: radial-gradient(45rem circle at 88% 110%, #23805a, transparent) var(--color-deep); }
+  .btn-primary { background: linear-gradient(135deg, var(--color-accent), #26835c); box-shadow: 0 0.625rem 1.25rem -0.75rem rgb(29 122 84 / 0.7); }
+  .btn-primary:hover { background: var(--color-ink); box-shadow: none; }
 
   .hero { display: grid; padding-top: clamp(1.5rem, 2vw, 1.75rem); }
   /* Lines keep the same weight at every size. The homepage line is drawn on, which needs a scaling stroke. */
@@ -172,7 +182,7 @@
   }
 
   /* One sentence with two choices, and its answer. */
-  .finder { position: relative; padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.375rem, 3vw, 2.25rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
+  .finder { position: relative; box-shadow: 0 2rem 4rem -2.5rem rgb(21 36 29 / 0.25); padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.375rem, 3vw, 2.25rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
   .finder-sentence { font-size: clamp(1.4375rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.75; text-wrap: wrap; }
   .choice { position: relative; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.125em 0.5em 0.2em; border-radius: var(--radius-sm); background: var(--color-accent-tint); color: var(--color-accent); line-height: 1.3; white-space: nowrap; transition: background 0.15s; }
   .choice:hover { background: var(--color-green-soft); }
@@ -192,7 +202,7 @@
   /* Numbered steps on one line */
   .steps { display: grid; gap: 2rem 2.5rem; counter-reset: step; }
   .steps > li { counter-increment: step; }
-  .steps > li::before { content: counter(step); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--color-green-soft); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+  .steps > li::before { content: counter(step); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--color-accent-tint); color: var(--color-accent); font-size: 1.25rem; font-weight: 700; line-height: 1; }
 
   /* Three parts, each standing a step higher than the last */
   .rise { display: grid; gap: 0.75rem; }
@@ -212,7 +222,6 @@
 
 @keyframes land { from { opacity: 0; transform: translateY(-3rem); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes header-line { from { border-color: transparent; } }
 @keyframes settle { from { opacity: 0; transform: translateY(0.75rem); } }
 
 /* ---------- Article body ---------- */

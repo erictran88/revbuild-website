@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: Props) {
   const tryOut = locale === "vi" ? tasks.filter((x) => x.article === article.key) : [];
   return (
     <>
-      <article>
+      <article className="glow">
         <header className="wrap grid items-center gap-x-16 gap-y-8 pt-10 pb-14 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Breadcrumbs locale={locale} parent={{ href: "/learn", label: learnNav.label[locale] }} current={article.title} />
@@ -111,10 +111,10 @@ export default async function ArticlePage({ params }: Props) {
                 </div>
               )}
               {tryOut.length > 0 && (
-                <div className="rounded-lg bg-green-tint p-6">
+                <div className="card p-6">
                   <h2 className="wide text-item">{t.tryNow}</h2>
                   <ul className="mt-3">
-                    {tryOut.map((x) => <li key={x.id} className="border-t border-ink/15"><Link href={localePath(locale, `/#${x.id}`)} className="flex min-h-12 items-center py-2.5 font-medium decoration-accent decoration-2 underline-offset-4 hover:underline">{x.title}</Link></li>)}
+                    {tryOut.map((x) => <li key={x.id} className="border-t border-line"><Link href={localePath(locale, `/#${x.id}`)} className="flex min-h-12 items-center py-2.5 font-medium decoration-accent decoration-2 underline-offset-4 hover:underline">{x.title}</Link></li>)}
                   </ul>
                 </div>
               )}
