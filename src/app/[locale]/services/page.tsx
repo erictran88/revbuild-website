@@ -81,7 +81,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           <p className="mt-2 text-lead text-muted">{t.business.intro}</p>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {featured.map((o) => (
-              <article key={o.id} className="flex flex-col rounded-sm border-2 border-ink bg-white p-7 sm:p-10">
+              <article key={o.id} className="flex flex-col rounded-sm border border-line bg-white p-7 sm:p-10">
                 <h3 className="wide text-section">{o.name[locale]}</h3>
                 <p className="mt-3 text-lead">{o.description[locale]}</p>
                 <p className="mt-5 mb-7"><span className="font-semibold">{t.fit}:</span> {o.fit[locale]}</p>

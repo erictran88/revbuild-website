@@ -41,7 +41,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   });
 
   return (
-    <header data-home={pathname === localePath(locale) || undefined} className="site-header sticky top-0 z-40">
+    <header className="site-header sticky top-0 z-40">
       <div className="wrap flex h-[4.5rem] items-center gap-4 sm:gap-7">
         <Link href={localePath(locale)} aria-label={t.home} className="shrink-0">
           <Logo />
@@ -54,7 +54,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <a
                   href={l.href}
                   aria-current={l.active ? "page" : undefined}
-                  className="border-b-2 border-transparent py-2 font-semibold whitespace-nowrap transition-colors hover:border-ink aria-[current=page]:border-ink"
+                  className="border-b border-transparent py-2 font-medium whitespace-nowrap transition-colors hover:border-ink aria-[current=page]:border-ink"
                 >
                   {l.label}
                 </a>
@@ -65,14 +65,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0">
           <LanguageSwitcher locale={locale} />
-          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-ink px-4 font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent sm:px-5"}>{cta.register[locale]}</a>
+          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-ink px-4 font-medium whitespace-nowrap text-white transition-colors hover:bg-accent sm:px-5"}>{cta.register[locale]}</a>
           <button
             ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpenAt(open ? null : pathname)}
-            className="-mr-2 min-h-11 px-2 font-semibold lg:hidden"
+            className="-mr-2 min-h-11 px-2 font-medium lg:hidden"
           >
             {open ? t.close : t.menu}
           </button>

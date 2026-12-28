@@ -12,12 +12,12 @@ const STEP = 168;
 const heights = [3.5, 5.5, 7.5, 9.5, 11.5, 13.5];
 const GROUND = 74;
 
-const c = { ink: "#2b0f2e", white: "#ffffff", mist: "#eadce8", mistDark: "#cdb5ca", sun: "#ffc933", sunDark: "#d99a00", coral: "#ff6a45", coralDark: "#cf4322", plum: "#5d2360", plumDark: "#3b1240", rose: "#ffb8a6" };
+const c = { ink: "#14194f", white: "#ffffff", mistDark: "#c3c8ea", sun: "#ffc94d", sunDark: "#e0a01c", coral: "#ff8a55", coralDark: "#dd6230", blue: "#3d4bd8", blueDark: "#2a35a6", mint: "#35c28f", mintDark: "#1f9a6e", rose: "#ffd0bb" };
 
 export const phaseColors: Record<Phase, { top: string; left: string; right: string; text: string }> = {
-  1: { top: "#ffffff", left: "#f1e4ef", right: "#d3bcd0", text: c.ink },
-  2: { top: "#ff9070", left: "#ff6a45", right: "#cf4322", text: c.ink },
-  3: { top: "#8f4290", left: "#5d2360", right: "#3b1240", text: "#ffffff" },
+  1: { top: "#ffe08f", left: "#ffc94d", right: "#eeb02f", text: c.ink },
+  2: { top: "#ffb18c", left: "#ff8a55", right: "#e96f3b", text: c.ink },
+  3: { top: "#7480f0", left: "#3d4bd8", right: "#2a35a6", text: "#ffffff" },
 };
 
 const at = (x: number, y: number, z = 0) => [(x - y) * 0.866 * U, (x + y) * 0.5 * U - z * U] as const;
@@ -62,7 +62,7 @@ const objects: Record<string, ReactNode> = {
   chat: (
     <>
       <Shadow x={0.5} y={0.7} w={3} d={0.9} />
-      <Solid x={1.3} y={1.6} face={c.plum} side={c.plumDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
+      <Solid x={1.3} y={1.6} face={c.blue} side={c.blueDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
       <Solid x={0.35} y={2.9} face={c.coral} side={c.coralDark} d={`${rect(0, -62, 66, 44, 11)}M12 -20v18l18 -18Z`}>
         <path d="M14 -48h38M14 -34h24" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
       </Solid>
@@ -71,15 +71,15 @@ const objects: Record<string, ReactNode> = {
   search: (
     <>
       <Shadow x={0.7} y={1.2} w={2.9} d={1} />
-      <Solid x={0.5} y={1.5} depth={1} face={c.rose} side="#e88f7a" d="M0 0V-52h24V0Z"><path d="M6 -42h4m4 0h4M6 -32h4m4 0h4M6 -22h4m4 0h4" stroke={c.coralDark} strokeWidth="5" /></Solid>
-      <Solid x={0.9} y={2.7} depth={0.6} face={c.plum} side={c.plumDark} d="M38 -30 47 -39 73 -9 64 0Z" />
-      <Solid x={0.9} y={2.7} depth={0.6} face={c.plum} side={c.plumDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill="#fff" opacity="0.72" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
+      <Solid x={0.5} y={1.5} depth={1} face={c.rose} side="#f0a384" d="M0 0V-52h24V0Z"><path d="M6 -42h4m4 0h4M6 -32h4m4 0h4M6 -22h4m4 0h4" stroke={c.coralDark} strokeWidth="5" /></Solid>
+      <Solid x={0.9} y={2.7} depth={0.6} face={c.blue} side={c.blueDark} d="M38 -30 47 -39 73 -9 64 0Z" />
+      <Solid x={0.9} y={2.7} depth={0.6} face={c.blue} side={c.blueDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill="#fff" opacity="0.72" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
     </>
   ),
   calendar: (
     <>
       <Shadow x={0.2} y={1.6} w={3.5} d={1.1} />
-      <Person x={0.25} y={2.4} face={c.plum} side={c.plumDark} />
+      <Person x={0.25} y={2.4} face={c.blue} side={c.blueDark} />
       <Person x={2.45} y={2.4} face={c.white} side={c.mistDark} />
       <Solid x={0.95} y={3.4} depth={1} face={c.sun} side={c.sunDark} d="M0 -20h46v6h-18v14h-10v-14h-18Z" />
     </>
@@ -88,9 +88,9 @@ const objects: Record<string, ReactNode> = {
     <>
       <Shadow x={0.4} y={1.6} w={3.4} d={1} />
       <Solid x={0.3} y={2.6} face={c.white} side={c.mistDark} d={rect(0, -56, 76, 52, 6)}>
-        <path d="M5 -52 38 -24 71 -52" fill="none" stroke={c.plum} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M5 -52 38 -24 71 -52" fill="none" stroke={c.blue} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
       </Solid>
-      <Solid x={2.75} y={3} depth={0.5} face={c.plum} side={c.plumDark} d={circle(20, -72, 14)}><path d="m14 -72 4 5 8 -9" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></Solid>
+      <Solid x={2.75} y={3} depth={0.5} face={c.blue} side={c.blueDark} d={circle(20, -72, 14)}><path d="m14 -72 4 5 8 -9" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></Solid>
     </>
   ),
   pen: (
@@ -106,7 +106,7 @@ const objects: Record<string, ReactNode> = {
     <>
       <Shadow x={0.3} y={1.4} w={3.5} d={1.1} />
       <Solid x={2.75} y={1.4} depth={0.25} face={c.ink} side={c.ink} d="M12 0V-108h5V0Z" />
-      <Solid x={2.75} y={1.4} depth={0.25} face={c.coral} side={c.coralDark} d="M17 -108 54 -97 17 -82Z" />
+      <Solid x={2.75} y={1.4} depth={0.25} face={c.mint} side={c.mintDark} d="M17 -108 54 -97 17 -82Z" />
       <Person x={2.55} y={2.6} face={c.coral} side={c.coralDark} />
       <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.coral} /></Solid>
       <Solid x={0.2} y={2.1} depth={0.2} face={c.coral} side={c.coralDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
@@ -122,8 +122,7 @@ export function WeekBlock({ week, className }: { week: number; className?: strin
   const w = weeks[week];
   return (
     <svg viewBox="-86 -122 172 262" className={className} aria-hidden="true">
-      {/* Always the white block: the others would vanish into the field of their own week. */}
-      <Block down={2 * U} phase={1} />
+      <Block down={2 * U} phase={w.phase} />
       <use href={`#vat-${w.icon}`} />
     </svg>
   );

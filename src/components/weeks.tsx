@@ -58,7 +58,7 @@ export function Weeks({ pictures }: { pictures: ReactNode[] }) {
                 </div>
                 <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
                   {w.sessions.map((s, n) => (
-                    <section key={s.title} className="border-t-2 border-current pt-4">
+                    <section key={s.title} className="border-t border-ink/25 pt-4">
                       <h4 className="font-semibold">{t.session} {n + 1}: {s.title.charAt(0).toLowerCase() + s.title.slice(1)}</h4>
                       <ul className="mt-3 list-[square] space-y-2 pl-5">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
                     </section>
@@ -94,7 +94,7 @@ function PromptSheet({ prompts }: { prompts: Prompt[] }) {
   }
 
   return (
-    <div className="flex flex-col self-start rounded-lg bg-white text-ink">
+    <div className="flex flex-col self-start overflow-hidden rounded-lg bg-white">
       <div role="group" aria-label={t.prompts} className="grid grid-cols-2">
         {prompts.map((p, i) => (
           <button key={p.id} type="button" aria-pressed={current === i} onClick={() => { setCurrent(i); setMessage(""); }} className="sheet-tab">{p.title}</button>

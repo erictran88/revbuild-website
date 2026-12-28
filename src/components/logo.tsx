@@ -6,7 +6,7 @@ export function Logo({ onDark }: { onDark?: boolean }) {
   return (
     <span className="flex items-center gap-2 sm:gap-2.5">
       <IsoScene name={onDark ? "markOnDark" : "mark"} className="h-7 w-auto sm:h-8" />
-      <span className="wide text-xl leading-none tracking-[-0.02em]">{site.name}</span>
+      <span className="text-xl font-semibold leading-none tracking-[-0.02em]">{site.name}</span>
     </span>
   );
 }

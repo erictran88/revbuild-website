@@ -49,7 +49,7 @@ export function Analytics({ locale }: { locale: Locale }) {
   if (consent === "unset") {
     const t = ui[locale].tracking;
     return (
-      <section aria-label={t.title} className="fixed inset-x-4 bottom-4 z-50 max-w-lg rounded-sm border-2 border-ink bg-white p-5 sm:left-auto">
+      <section aria-label={t.title} className="fixed inset-x-4 bottom-4 z-50 max-w-lg rounded-sm border border-control bg-white p-5 sm:left-auto">
         <p>{t.text}</p>
         <div className="mt-4 flex gap-3">
           <button type="button" onClick={() => choose("granted")} className={buttonClass("primary", "flex-1")}>{t.accept}</button>

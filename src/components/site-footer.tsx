@@ -21,9 +21,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </ul>
         </nav>
       </div>
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-10 border-t border-ink-line py-5 text-sm text-ink-muted">
-        <p>© {new Date().getFullYear()} {site.name}</p>
-        <ContactDetails locale={locale} />
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-x-10 border-t border-ink-line py-5 text-sm text-ink-muted">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <ContactDetails locale={locale} />
+        </div>
       </div>
     </footer>
   );
