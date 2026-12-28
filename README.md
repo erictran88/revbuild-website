@@ -189,7 +189,7 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 
 ## Deploy
 
-**Vercel (khuyến nghị):** đưa code lên GitHub, import vào Vercel, thêm biến môi trường, deploy. Sau đó thêm domain `revbuild.vn` và trỏ DNS theo hướng dẫn trên Vercel. Bản preview không bao giờ được index; bản production chỉ được index khi có `ALLOW_INDEXING=true`.
+**Vercel (khuyến nghị):** đưa code lên GitHub, import vào Vercel, thêm biến môi trường, deploy. Sau đó thêm domain `revbuild.vn` và trỏ DNS theo hướng dẫn trên Vercel. Địa chỉ chính là `revbuild.vn`; `www.revbuild.vn` được chuyển về đó trong `next.config.ts`, nên trong Vercel đừng đặt `revbuild.vn` chuyển hướng sang `www` (sẽ bị lặp vòng). Bản preview không bao giờ được index; bản production chỉ được index khi có `ALLOW_INDEXING=true`.
 
 **Server riêng:** `npm ci`, `npm run build`, rồi `npm start` sau một reverse proxy có HTTPS. Proxy cần chuyển tiếp `Host` và ghi đè `X-Forwarded-For` bằng IP thật của khách.
 

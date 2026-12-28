@@ -256,3 +256,12 @@ test("search engines are kept out until indexing is allowed", async ({ request }
   expect(robots).not.toMatch(/^Disallow: \/$/m);
   expect(robots).not.toContain("Sitemap:");
 });
+
+test("www leads to the one public address", async ({ request }) => {
+  for (const path of ["/", "/vi/contact?type=sme-consulting"]) {
+    const res = await request.get(path, { headers: { host: "www.revbuild.vn" }, maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(new URL(res.headers().location).href).toBe(`https://revbuild.vn${path}`);
+  }
+  expect((await request.get("/vi", { maxRedirects: 0 })).status()).toBe(200);
+});

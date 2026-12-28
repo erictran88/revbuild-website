@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { isIndexable } from "./src/lib/env";
+import { isIndexable, siteUrl } from "./src/lib/env";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
+  },
+  // One public address. If Vercel is ever set to send revbuild.vn to www, remove this or the two will loop.
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.revbuild.vn" }], destination: `${siteUrl}/:path*`, permanent: true }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
