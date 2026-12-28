@@ -1,14 +1,14 @@
 /** Isometric block drawings: the one illustration language used across the site. */
 
-type Tone = "block" | "light" | "accent" | "sun";
+type Tone = "block" | "light" | "accent" | "sky";
 type Box = { at: [number, number, number]; size: [number, number, number]; tone: Tone };
 type Point = [number, number];
 
 const tones: Record<Tone, { top: string; left: string; right: string }> = {
-  block: { top: "#7480f0", left: "#3d4bd8", right: "#2a35a6" },
+  block: { top: "#434cb4", left: "#1f2677", right: "#13184f" },
   light: { top: "#ffffff", left: "#dde0f7", right: "#bcc2ea" },
-  accent: { top: "#ffb18c", left: "#ff8a55", right: "#e96f3b" },
-  sun: { top: "#ffe08f", left: "#ffc94d", right: "#eeb02f" },
+  accent: { top: "#86ebcb", left: "#30d3a1", right: "#1fb68a" },
+  sky: { top: "#e6ecff", left: "#c3d0fa", right: "#a5b5ef" },
 };
 
 const U = 24;
@@ -29,7 +29,7 @@ const box = (tone: Tone, at: Box["at"], size: Box["size"] = [1, 1, 1]): Box => (
 /** Boxes are drawn in order, back to front. */
 const scenes = {
   mark: [box("block", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
-  markOnDark: [box("sun", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
+  markOnDark: [box("sky", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
   system: [
     box("block", [0, 0, 0], [5, 5, 0.35]),
     box("light", [0.5, 0.5, 0.35], [1.5, 1.5, 2.6]),
@@ -106,7 +106,7 @@ export function StageDrawing({ stage, className }: { stage: 1 | 2 | 3 | 4; class
         [f.top, f.left, f.right].map((p, i) => (
           <polygon key={i} points={toPoints(p)} fill="none" stroke="#14194f" strokeWidth="1.25" strokeDasharray="4 3.5" />
         ))}
-      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#ff8a55" />)}
+      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#30d3a1" />)}
       {stage >= 3 && solid(f, "light", "main")}
       {stage === 4 && [solid(small, "accent", "top"), solid(side, "accent", "side")]}
     </svg>

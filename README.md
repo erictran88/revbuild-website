@@ -185,7 +185,7 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 **Ý tưởng:** RevBuild là Rev (doanh thu) và Build (xây). Mỗi tuần xây một khối, sáu khối cao dần như biểu đồ doanh số. Logo là hai khối đầu của cùng hình đó.
 
 - **Nền sáng, một màu chữ:** nền trắng ấm, mọi chữ và đường kẻ dùng xanh đậm. Tiêu đề nét vừa (500), không in đậm.
-- **Ba màu, ba giai đoạn:** vàng (tuần 1, 2), cam (tuần 3, 4), xanh dương (tuần 5, 6). Màu tươi chỉ nằm ở các khối; các thanh tuần đang đóng dùng bản nhạt của ba màu đó.
+- **Ba màu, ba giai đoạn:** xanh nhạt (tuần 1, 2), xanh lá (tuần 3, 4), xanh đậm (tuần 5, 6). Logo dùng xanh đậm và xanh lá. Màu tươi chỉ nằm ở các khối; các thanh tuần đang đóng dùng bản nhạt của ba màu đó.
 - **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho một khung duy nhất: phần giữ chỗ.
 - Không đổ bóng, không tiêu đề hai màu.
 - **Hình vẽ** là khối 3D dựng bằng code: `src/components/climb.tsx` (trang chủ) và `src/components/iso.tsx` (logo, trang con).
@@ -197,8 +197,8 @@ Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng
 | `paper`, `white`, `band` | Nền trắng ấm, nền trắng, nền xanh rất nhạt |
 | `ink`, `muted` | Chữ chính (cũng là nền nút và chân trang), chữ phụ |
 | `line`, `control` | Đường kẻ, viền ô nhập |
-| `bright`, `coral` | Vàng và cam. Chữ trên hai màu này luôn là `ink`, không dùng chữ trắng. Bản nhạt: `bright-tint`, `coral-tint` |
-| `accent`, `accent-tint` | Xanh dương: liên kết, bước AI làm, mảng màu có chữ trắng; và bản nhạt |
+| `sky`, `green` | Xanh nhạt và xanh lá (cũng là màu của bước AI làm). Chữ trên hai màu này luôn là `ink`, không dùng chữ trắng. Bản nhạt: `sky-tint`, `green-tint` |
+| `accent`, `accent-tint` | Xanh dương: liên kết, trạng thái rê chuột; và bản nhạt |
 | `ink-raised`, `ink-line`, `ink-muted` | Dùng trên nền tối |
 
 Chữ: Be Vietnam Pro (giấy phép OFL, tự host), chỉ có ba độ đậm 400, 500, 600. Sơ đồ chia việc ở các trang con nằm trong `src/components/work-lanes.tsx`.

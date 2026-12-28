@@ -10,7 +10,7 @@ const variants = {
   /** For washed fields */
   line: "border border-ink text-ink hover:bg-white",
   /** For dark fields */
-  light: "bg-white text-ink hover:bg-bright",
+  light: "bg-white text-ink hover:bg-green",
   ghost: "border border-white text-white hover:bg-white hover:text-ink",
 };
 export type ButtonVariant = keyof typeof variants;

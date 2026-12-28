@@ -12,12 +12,12 @@ const STEP = 168;
 const heights = [3.5, 5.5, 7.5, 9.5, 11.5, 13.5];
 const GROUND = 74;
 
-const c = { ink: "#14194f", white: "#ffffff", mistDark: "#c3c8ea", sun: "#ffc94d", sunDark: "#e0a01c", coral: "#ff8a55", coralDark: "#dd6230", blue: "#3d4bd8", blueDark: "#2a35a6", mint: "#35c28f", mintDark: "#1f9a6e", rose: "#ffd0bb" };
+const c = { ink: "#14194f", white: "#ffffff", mistDark: "#b9c3ea", sky: "#dfe7ff", skyDark: "#9fb0ee", green: "#30d3a1", greenDark: "#1a9f78", navy: "#262e8f", navyDark: "#14194f", violet: "#8f8af0", violetDark: "#655fce" };
 
 export const phaseColors: Record<Phase, { top: string; left: string; right: string; text: string }> = {
-  1: { top: "#ffe08f", left: "#ffc94d", right: "#eeb02f", text: c.ink },
-  2: { top: "#ffb18c", left: "#ff8a55", right: "#e96f3b", text: c.ink },
-  3: { top: "#7480f0", left: "#3d4bd8", right: "#2a35a6", text: "#ffffff" },
+  1: { top: "#e6ecff", left: "#c3d0fa", right: "#a5b5ef", text: c.ink },
+  2: { top: "#86ebcb", left: "#30d3a1", right: "#1fb68a", text: c.ink },
+  3: { top: "#434cb4", left: "#1f2677", right: "#13184f", text: "#ffffff" },
 };
 
 const at = (x: number, y: number, z = 0) => [(x - y) * 0.866 * U, (x + y) * 0.5 * U - z * U] as const;
@@ -62,8 +62,8 @@ const objects: Record<string, ReactNode> = {
   chat: (
     <>
       <Shadow x={0.5} y={0.7} w={3} d={0.9} />
-      <Solid x={1.3} y={1.6} face={c.blue} side={c.blueDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
-      <Solid x={0.35} y={2.9} face={c.coral} side={c.coralDark} d={`${rect(0, -62, 66, 44, 11)}M12 -20v18l18 -18Z`}>
+      <Solid x={1.3} y={1.6} face={c.navy} side={c.navyDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
+      <Solid x={0.35} y={2.9} face={c.green} side={c.greenDark} d={`${rect(0, -62, 66, 44, 11)}M12 -20v18l18 -18Z`}>
         <path d="M14 -48h38M14 -34h24" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
       </Solid>
     </>
@@ -71,47 +71,47 @@ const objects: Record<string, ReactNode> = {
   search: (
     <>
       <Shadow x={0.7} y={1.2} w={2.9} d={1} />
-      <Solid x={0.5} y={1.5} depth={1} face={c.rose} side="#f0a384" d="M0 0V-52h24V0Z"><path d="M6 -42h4m4 0h4M6 -32h4m4 0h4M6 -22h4m4 0h4" stroke={c.coralDark} strokeWidth="5" /></Solid>
-      <Solid x={0.9} y={2.7} depth={0.6} face={c.blue} side={c.blueDark} d="M38 -30 47 -39 73 -9 64 0Z" />
-      <Solid x={0.9} y={2.7} depth={0.6} face={c.blue} side={c.blueDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill="#fff" opacity="0.72" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
+      <Solid x={0.5} y={1.5} depth={1} face={c.violet} side={c.violetDark} d="M0 0V-52h24V0Z"><path d="M6 -42h4m4 0h4M6 -32h4m4 0h4M6 -22h4m4 0h4" stroke={c.white} strokeWidth="5" /></Solid>
+      <Solid x={0.9} y={2.7} depth={0.6} face={c.navy} side={c.navyDark} d="M38 -30 47 -39 73 -9 64 0Z" />
+      <Solid x={0.9} y={2.7} depth={0.6} face={c.navy} side={c.navyDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill="#fff" opacity="0.72" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
     </>
   ),
   calendar: (
     <>
       <Shadow x={0.2} y={1.6} w={3.5} d={1.1} />
-      <Person x={0.25} y={2.4} face={c.blue} side={c.blueDark} />
+      <Person x={0.25} y={2.4} face={c.navy} side={c.navyDark} />
       <Person x={2.45} y={2.4} face={c.white} side={c.mistDark} />
-      <Solid x={0.95} y={3.4} depth={1} face={c.sun} side={c.sunDark} d="M0 -20h46v6h-18v14h-10v-14h-18Z" />
+      <Solid x={0.95} y={3.4} depth={1} face={c.sky} side={c.skyDark} d="M0 -20h46v6h-18v14h-10v-14h-18Z" />
     </>
   ),
   mail: (
     <>
       <Shadow x={0.4} y={1.6} w={3.4} d={1} />
       <Solid x={0.3} y={2.6} face={c.white} side={c.mistDark} d={rect(0, -56, 76, 52, 6)}>
-        <path d="M5 -52 38 -24 71 -52" fill="none" stroke={c.blue} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M5 -52 38 -24 71 -52" fill="none" stroke={c.navy} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
       </Solid>
-      <Solid x={2.75} y={3} depth={0.5} face={c.blue} side={c.blueDark} d={circle(20, -72, 14)}><path d="m14 -72 4 5 8 -9" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></Solid>
+      <Solid x={2.75} y={3} depth={0.5} face={c.navy} side={c.navyDark} d={circle(20, -72, 14)}><path d="m14 -72 4 5 8 -9" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></Solid>
     </>
   ),
   pen: (
     <>
       <Shadow x={0.6} y={1.4} w={3} d={1} />
       <Solid x={0.6} y={2.3} depth={0.6} face={c.white} side={c.mistDark} d={rect(0, -80, 56, 80, 6)}>
-        <path d="M11 -66h34" stroke={c.coral} strokeWidth="7" strokeLinecap="round" /><path d="M11 -50h34M11 -38h34M11 -26h18" stroke={c.mistDark} strokeWidth="5" strokeLinecap="round" />
+        <path d="M11 -66h34" stroke={c.green} strokeWidth="7" strokeLinecap="round" /><path d="M11 -50h34M11 -38h34M11 -26h18" stroke={c.mistDark} strokeWidth="5" strokeLinecap="round" />
       </Solid>
-      <Solid x={1.9} y={3} depth={0.55} face={c.sun} side={c.sunDark} d="M0 -2 3 -18 39 -60 52 -49 16 -7Z"><path d="M0 -2 3 -18 16 -7Z" fill={c.rose} /><path d="M33 -53 39 -60 52 -49 46 -42Z" fill={c.coral} /></Solid>
+      <Solid x={1.9} y={3} depth={0.55} face={c.green} side={c.greenDark} d="M0 -2 3 -18 39 -60 52 -49 16 -7Z"><path d="M0 -2 3 -18 16 -7Z" fill={c.white} /><path d="M33 -53 39 -60 52 -49 46 -42Z" fill={c.violet} /></Solid>
     </>
   ),
   chip: (
     <>
       <Shadow x={0.3} y={1.4} w={3.5} d={1.1} />
-      <Solid x={2.75} y={1.4} depth={0.25} face={c.ink} side={c.ink} d="M12 0V-108h5V0Z" />
-      <Solid x={2.75} y={1.4} depth={0.25} face={c.mint} side={c.mintDark} d="M17 -108 54 -97 17 -82Z" />
-      <Person x={2.55} y={2.6} face={c.coral} side={c.coralDark} />
-      <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.coral} /></Solid>
-      <Solid x={0.2} y={2.1} depth={0.2} face={c.coral} side={c.coralDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
+      <Solid x={2.75} y={1.4} depth={0.25} face={c.white} side={c.mistDark} d="M12 0V-108h5V0Z" />
+      <Solid x={2.75} y={1.4} depth={0.25} face={c.green} side={c.greenDark} d="M17 -108 54 -97 17 -82Z" />
+      <Person x={2.55} y={2.6} face={c.violet} side={c.violetDark} />
+      <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.green} /></Solid>
+      <Solid x={0.2} y={2.1} depth={0.2} face={c.green} side={c.greenDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
       <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={rect(0, -74, 50, 36, 9)}>
-        <path d={rect(7, -66, 36, 20, 7)} fill={c.ink} /><path d={`${circle(18, -56, 4)}${circle(32, -56, 4)}`} fill={c.sun} />
+        <path d={rect(7, -66, 36, 20, 7)} fill={c.ink} /><path d={`${circle(18, -56, 4)}${circle(32, -56, 4)}`} fill={c.green} />
       </Solid>
     </>
   ),

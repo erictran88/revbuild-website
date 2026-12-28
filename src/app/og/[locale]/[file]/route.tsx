@@ -24,7 +24,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 150 }}>
           <span style={{ fontFamily: "Heading", fontSize: 40, alignSelf: "flex-start" }}>{site.name}</span>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
-            {["#ffc94d", "#ffc94d", "#ff8a55", "#ff8a55", "#3d4bd8", "#3d4bd8"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
+            {["#c3d0fa", "#c3d0fa", "#30d3a1", "#30d3a1", "#1f2677", "#1f2677"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
           </div>
         </div>
         <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.035em", maxWidth: 1000 }}>{title}</div>
