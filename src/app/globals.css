@@ -22,10 +22,10 @@
   --color-accent-tint: #e4edf8;
   /* Sky: week 1 and 2. Pistachio green: week 3 and 4, and the work AI does.
      Always put ink on sky and green, never white. */
-  --color-sky: #cbddf3;
-  --color-green: #b2d78f;
-  --color-sky-tint: #eaf2fb;
-  --color-green-tint: #edf6e1;
+  --color-sky: #c8dcf4;
+  --color-green: #9fcb86;
+  --color-sky-tint: #e2edfa;
+  --color-green-tint: #e5f3dc;
   --color-error: #b3261e;
 
   /* On dark (ink) sections */
@@ -154,7 +154,7 @@
   }
 
   /* The one gradient on the site: a panel, never a page background. */
-  .wash { background: linear-gradient(115deg, #d9e7f8 20%, #e4eff0 60%, #e4f2d3); }
+  .wash { background: linear-gradient(115deg, #d9e7f8 20%, #e4eff0 60%, #dff0d5); }
 
   /* The headline sits in the empty corner above the low blocks. */
   .hero-copy { position: relative; z-index: 1; padding-top: clamp(2rem, 5vw, 3.5rem); }
@@ -183,7 +183,7 @@
   .weeks { display: grid; gap: 0.375rem; margin-top: 2.5rem; }
   .week { --field: var(--color-sky-tint); --mark: var(--color-sky); background: var(--field); border-radius: var(--radius-lg); }
   .week[data-phase="2"] { --field: var(--color-green-tint); --mark: var(--color-green); }
-  .week[data-phase="3"] { --field: #dde6f2; --mark: var(--color-accent); }
+  .week[data-phase="3"] { --field: #d5e0f0; --mark: var(--color-accent); }
   /* An open week is a sheet of paper, so its blocks and text carry the color. */
   .week[data-open] { --field: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line); }
   .week-bar {

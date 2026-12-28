@@ -12,11 +12,11 @@ const STEP = 168;
 const heights = [3.5, 5.5, 7.5, 9.5, 11.5, 13.5];
 const GROUND = 74;
 
-const c = { ink: "#1d2b45", white: "#ffffff", mistDark: "#bccbe0", sky: "#e3edf9", skyDark: "#a3bddd", green: "#b2d78f", greenDark: "#87b05f", denim: "#35548a", denimDark: "#253d68", blue: "#a4c3ea", blueDark: "#7b9fce" };
+const c = { ink: "#1d2b45", white: "#ffffff", mistDark: "#bccbe0", sky: "#e3edf9", skyDark: "#a3bddd", green: "#9fcb86", greenDark: "#76a45d", denim: "#35548a", denimDark: "#253d68", blue: "#a4c3ea", blueDark: "#7b9fce" };
 
 export const phaseColors: Record<Phase, { top: string; left: string; right: string; text: string }> = {
-  1: { top: "#e8f1fc", left: "#cbddf3", right: "#afc8e6", text: c.ink },
-  2: { top: "#d9edc4", left: "#b2d78f", right: "#93bd6d", text: c.ink },
+  1: { top: "#e4eefb", left: "#c8dcf4", right: "#a9c5e7", text: c.ink },
+  2: { top: "#cbe6ba", left: "#9fcb86", right: "#80ae67", text: c.ink },
   3: { top: "#6787bb", left: "#35548a", right: "#253d68", text: "#ffffff" },
 };
 
