@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deliver } from "@/lib/contact/delivery";
+import { inquiryEmail, zaloLink } from "@/lib/contact/email";
 import { contactSchema, emailKind, toFieldErrors, type ContactInput } from "@/lib/contact/schema";
 import { createRateLimiter, HONEYPOT, looksLikeSpam } from "@/lib/contact/spam";
 
@@ -96,6 +97,15 @@ describe("delivery", () => {
     expect(mail.reply_to).toBe(valid.email);
     await deliver({ ...valid, email: "" }, { RESEND_API_KEY: "k", CONTACT_TO_EMAIL: "to@test.vn", CONTACT_FROM_EMAIL: "from@test.vn" });
     expect(JSON.parse(f.mock.calls[1][1]!.body as string)).not.toHaveProperty("reply_to");
+  });
+  it("writes an email a person can read, with a Zalo link and no empty rows", () => {
+    const { subject, text } = inquiryEmail({ ...valid, inquiryType: "public-workshop", contactMethod: "zalo", company: "", email: "", phone: "0900 000 000" }, new Date("2027-01-05T02:30:00Z"));
+    expect(subject).toBe("Giữ chỗ workshop: Nguyễn Văn A");
+    expect(text).toContain("https://zalo.me/84900000000");
+    expect(text).toContain(valid.goal);
+    expect(text).toContain("09:30");
+    expect(text).not.toMatch(/Email|Công ty|Ngân sách|undecided/);
+    expect(zaloLink("+84 900 000 000")).toBe("https://zalo.me/84900000000");
   });
   it("succeeds if one destination works and fails if none do", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

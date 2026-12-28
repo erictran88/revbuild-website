@@ -124,7 +124,7 @@ Nội dung Markdown.
 |---|---|---|
 | `CONTACT_WEBHOOK_URL` | Một trong hai cách nhận form | URL nhận JSON qua POST: CRM, n8n, Make, Zapier... |
 | `CONTACT_WEBHOOK_SECRET` | Không | Gửi kèm dạng `Authorization: Bearer ...` |
-| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Một trong hai cách nhận form, cần đủ cả ba | Gửi email qua Resend. `TO` nhận nhiều địa chỉ, cách nhau dấu phẩy. Domain của `FROM` phải được xác minh ở Resend |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Một trong hai cách nhận form, cần đủ cả ba | Gửi email qua Resend. `TO` nhận nhiều địa chỉ, cách nhau dấu phẩy. Domain của `FROM` phải được xác minh ở Resend. Khi chưa có domain, đặt `FROM` là `onboarding@resend.dev`: chỉ gửi được tới email đã đăng ký tài khoản Resend |
 | `CONTACT_DEV_LOG` | Không | `true` để in ra terminal. Chỉ có tác dụng với `npm run dev` |
 | `NEXT_PUBLIC_SITE_URL` | Không | Mặc định `https://revbuild.vn`. Dùng cho canonical, sitemap, ảnh chia sẻ |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` | Không | Hiện công khai trên web. Để trống thì ẩn |
