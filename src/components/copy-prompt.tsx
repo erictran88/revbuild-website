@@ -6,7 +6,10 @@ import { buttonClass } from "@/components/button";
 import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n";
 
-/** A prompt with its copy button. The parts to fill in, in [brackets], stand out. With a `heading` the button sits beside it, so it is seen first. */
+/**
+ * A prompt to open in Claude, already typed into the chat box, or to copy. The parts to fill in, in [brackets], stand out.
+ * With a `heading` the buttons come first, so they are seen without scrolling.
+ */
 export function CopyPrompt({ id, text, locale, heading }: { id: string; text: string; locale: Locale; heading?: ReactNode }) {
   const t = libraryUi[locale];
   const [message, setMessage] = useState("");
@@ -24,17 +27,24 @@ export function CopyPrompt({ id, text, locale, heading }: { id: string; text: st
     }
   }
 
-  const button = <button type="button" onClick={copy} className={buttonClass("primary", "shrink-0 cursor-pointer")}>{t.copy}</button>;
+  const buttons = (
+    <div className="flex flex-wrap gap-3">
+      <a href={`https://claude.ai/new?q=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => trackEvent("prompt_open", { prompt: id })} className={buttonClass()}>
+        {t.open}<span className="sr-only"> ({t.newTab})</span>
+      </a>
+      <button type="button" onClick={copy} className={buttonClass("outline", "cursor-pointer")}>{t.copy}</button>
+    </div>
+  );
 
   return (
     <>
-      {heading && <div className="mb-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">{heading}{button}</div>}
+      {heading && <div className="mb-5">{heading}<div className="mt-3">{buttons}</div></div>}
       <div ref={body} className="space-y-2">
         {text.split("\n").map((line) => (
           <p key={line}>{line.split(/(\[[^\]]+\])/).map((part, i) => (i % 2 ? <span key={i} className="font-semibold text-accent">{part}</span> : part))}</p>
         ))}
       </div>
-      {!heading && <div className="mt-5">{button}</div>}
+      {!heading && <div className="mt-5">{buttons}</div>}
       <p role="status" className="mt-3 text-sm text-muted empty:hidden">{message}</p>
     </>
   );

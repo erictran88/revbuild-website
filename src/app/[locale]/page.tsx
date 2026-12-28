@@ -43,7 +43,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section id="thu-vien" className="bg-white">
         <div className="wrap section-y">
           <h2 className="wide mb-7 text-section">{t.library.title}</h2>
-          <Library items={getLibrary(locale)} locale={locale} limit={6} />
+          <Library items={getLibrary(locale)} locale={locale} short />
           <ButtonLink href={localePath(locale, "/learn")} variant="line" className="mt-7">{t.library.all}</ButtonLink>
         </div>
       </section>

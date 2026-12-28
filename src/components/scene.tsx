@@ -41,6 +41,18 @@ const Shadow = ({ x, y, w, d }: { x: number; y: number; w: number; d: number }) 
   <polygon points={points([at(x, y), at(x + w, y), at(x + w, y + d), at(x, y + d)])} fill={c.ink} opacity="0.16" />
 );
 
+/** A plain box standing on a block. */
+function Box({ x, y, w, d, h, z = 0, tone }: { x: number; y: number; w: number; d: number; h: number; z?: number; tone: keyof typeof tones }) {
+  const [t, l, r] = [tones[tone].top, tones[tone].left, tones[tone].right];
+  return (
+    <>
+      <polygon points={points([at(x, y + d, z + h), at(x + w, y + d, z + h), at(x + w, y + d, z), at(x, y + d, z)])} fill={l} />
+      <polygon points={points([at(x + w, y, z + h), at(x + w, y + d, z + h), at(x + w, y + d, z), at(x + w, y, z)])} fill={r} />
+      <polygon points={points([at(x, y, z + h), at(x + w, y, z + h), at(x + w, y + d, z + h), at(x, y + d, z + h)])} fill={t} />
+    </>
+  );
+}
+
 const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 const rect = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
@@ -87,9 +99,65 @@ const objects = {
       </g>
     </>
   ),
+  lock: (
+    <>
+      <Shadow x={0.7} y={1.5} w={3} d={1.1} />
+      <Solid x={0.7} y={2.3} depth={0.4} face={c.white} side={c.mistDark} d="M12 -46v-16a20 20 0 0 1 40 0v16h-10v-16a10 10 0 0 0 -20 0v16Z" />
+      <Solid x={0.7} y={2.6} depth={1} face={c.green} side={c.greenDark} d={rect(0, -52, 64, 52, 9)}><path d={`${circle(32, -30, 7)}M29 -28h6v16h-6Z`} fill={c.denimDark} /></Solid>
+    </>
+  ),
+  calendar: (
+    <>
+      <Shadow x={0.5} y={1.4} w={3.4} d={1} />
+      <Solid x={0.4} y={2.4} depth={0.6} face={c.white} side={c.mistDark} d={rect(0, -72, 74, 70, 7)}>
+        <path d="M0 -54v-11a7 7 0 0 1 7 -7h60a7 7 0 0 1 7 7v11Z" fill={c.denim} />
+        <path d="M11 -40h10v10h-10ZM32 -40h10v10h-10ZM11 -20h10v10h-10ZM53 -20h10v10h-10Z" fill={c.mistDark} /><path d="M53 -40h10v10h-10ZM32 -20h10v10h-10Z" fill={c.green} />
+      </Solid>
+      <Solid x={0.4} y={2.2} depth={0.2} face={c.blue} side={c.blueDark} d={`${rect(15, -80, 7, 16, 3)}${rect(52, -80, 7, 16, 3)}`} />
+    </>
+  ),
+  search: (
+    <>
+      <Shadow x={0.7} y={1.4} w={2.9} d={1} />
+      <Solid x={0.8} y={2.5} depth={0.6} face={c.denim} side={c.denimDark} d="M38 -30 47 -39 73 -9 64 0Z" />
+      <Solid x={0.8} y={2.5} depth={0.6} face={c.denim} side={c.denimDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill={c.white} opacity="0.75" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke={c.white} strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
+    </>
+  ),
+  mail: (
+    <>
+      <Shadow x={0.4} y={1.6} w={3.4} d={1} />
+      <Solid x={0.3} y={2.6} face={c.white} side={c.mistDark} d={rect(0, -56, 76, 52, 6)}>
+        <path d="M5 -50 38 -24 71 -50" fill="none" stroke={c.denim} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+      </Solid>
+    </>
+  ),
+  /** Records piled up, and one that does not line up. */
+  records: (
+    <>
+      <Box x={0.7} y={0.7} w={2.6} d={2.6} h={0.7} tone="denim" />
+      <Box x={1.2} y={0.4} w={2.6} d={2.6} h={0.7} z={0.85} tone="white" />
+      <Box x={0.7} y={0.7} w={2.6} d={2.6} h={0.7} z={1.7} tone="sky" />
+    </>
+  ),
+  /** Four stages, each smaller than the one before. */
+  stages: (
+    <>
+      <Box x={0.3} y={0.5} w={0.75} d={3} h={3.4} tone="sky" />
+      <Box x={1.2} y={0.5} w={0.75} d={3} h={2.4} tone="white" />
+      <Box x={2.1} y={0.5} w={0.75} d={3} h={1.5} tone="green" />
+      <Box x={3} y={0.5} w={0.75} d={3} h={0.7} tone="denim" />
+    </>
+  ),
+  flag: (
+    <>
+      <Shadow x={1.4} y={1.6} w={2.2} d={0.8} />
+      <Solid x={1.5} y={2.2} depth={0.25} face={c.white} side={c.mistDark} d="M0 0V-92h6V0Z" />
+      <Solid x={1.5} y={2.2} depth={0.25} face={c.denim} side={c.denimDark} d="M6 -92 50 -78 6 -62Z" />
+    </>
+  ),
 };
 
-type Item = { at: [number, number]; height: number; tone: keyof typeof tones; object: keyof typeof objects };
+type Item = { at: [number, number]; height: number; tone: keyof typeof tones; object?: keyof typeof objects };
 
 /** Listed back to front, so nearer blocks cover the ones behind. */
 const scenes = {
@@ -114,6 +182,38 @@ const scenes = {
   "giao-vien": [{ at: [0, 0], height: 0, tone: "green", object: "board" }],
   "van-phong": [{ at: [0, 0], height: 0, tone: "sky", object: "pen" }],
   "chuyen-gia": [{ at: [0, 0], height: 0, tone: "white", object: "chat" }],
+
+  /** Article covers, keyed by the folder name in content/articles. An article without one gets `article`. */
+  article: [{ at: [0, 0], height: 0.4, tone: "sky", object: "pen" }],
+  "what-not-to-share": [
+    { at: [0, 0], height: 1.6, tone: "denim", object: "lock" },
+    { at: [0, 1], height: 0.4, tone: "white", object: "pen" },
+  ],
+  "four-parts-of-a-prompt": [
+    { at: [0, 0], height: 1.8, tone: "green" },
+    { at: [1, 0], height: 1.2, tone: "denim" },
+    { at: [0, 1], height: 1.2, tone: "sky" },
+    { at: [1, 1], height: 0.6, tone: "white", object: "chat" },
+  ],
+  "what-to-automate-first": [
+    { at: [0, 0], height: 0.4, tone: "white" },
+    { at: [0, 1], height: 2.2, tone: "green", object: "flag" },
+    { at: [0, 2], height: 0.4, tone: "white" },
+  ],
+  "ai-agents-where-to-start": [
+    { at: [0, 0], height: 1.8, tone: "denim", object: "robot" },
+    { at: [0, 1], height: 0.6, tone: "sky", object: "mail" },
+  ],
+  "content-week-with-ai": [
+    { at: [0, 0], height: 1.4, tone: "green", object: "calendar" },
+    { at: [0, 1], height: 0.6, tone: "sky", object: "pen" },
+  ],
+  "crm-unclear-process": [{ at: [0, 0], height: 0.4, tone: "green", object: "records" }],
+  "pipeline-stage-definitions": [{ at: [0, 0], height: 0.4, tone: "white", object: "stages" }],
+  "sales-call-prep-with-claude": [
+    { at: [0, 0], height: 1.4, tone: "green", object: "search" },
+    { at: [0, 1], height: 0.6, tone: "white", object: "chat" },
+  ],
 } satisfies Record<string, Item[]>;
 
 export type SceneName = keyof typeof scenes;
@@ -137,16 +237,16 @@ export function Scene({ name, className }: { name: SceneName; className?: string
     const [x, y] = at(b.at[0] * (SIZE + 1), b.at[1] * (SIZE + 1));
     return { ...b, x, y: y - b.height * U, ground: y };
   });
-  // The tallest object stands 100px above its block, and a block is 160px wide.
+  // An object stands up to 88px above its block, and a block is 160px wide.
   const left = Math.min(...placed.map((b) => b.x)) - 82;
   const right = Math.max(...placed.map((b) => b.x)) + 82;
-  const top = Math.min(...placed.map((b) => b.y)) - 88;
+  const top = Math.min(...placed.map((b) => b.y - (b.object ? 88 : 2)));
   const bottom = Math.max(...placed.map((b) => b.ground)) + 124;
   return (
     <svg viewBox={[left, top, right - left, bottom - top].map(f).join(" ")} aria-hidden="true" className={className}>
       {placed.map((b, i) => (
-        <g key={b.object} transform={`translate(${f(b.x)} ${f(b.y)})`}>
-          <g className="scene-block" style={{ animationDelay: `${i * 90}ms` }}><Block height={b.height} tone={b.tone} />{objects[b.object]}</g>
+        <g key={i} transform={`translate(${f(b.x)} ${f(b.y)})`}>
+          <g className="scene-block" style={{ animationDelay: `${i * 90}ms` }}><Block height={b.height} tone={b.tone} />{b.object && objects[b.object]}</g>
         </g>
       ))}
     </svg>

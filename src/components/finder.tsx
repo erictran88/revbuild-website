@@ -71,10 +71,11 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
             heading={
               <div>
                 <h2 className="font-semibold">{t.prompt}</h2>
-                <p className="text-sm text-muted">{t.pasteInto} <a href="https://claude.ai" rel="noopener" className="link-line text-ink">{t.signUp}</a></p>
+                <p className="text-sm text-muted">{t.fillIn}</p>
               </div>
             }
           />
+          <p className="mt-4 text-sm text-muted">{t.noAccount} <a href="https://claude.ai" target="_blank" rel="noopener" className="link-line text-ink">{t.signUp}</a></p>
         </section>
         <section>
           <h2 className="mb-3 font-semibold">{t.split}</h2>

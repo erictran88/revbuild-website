@@ -16,6 +16,7 @@ export type LibraryItem = {
   text: string;
   href?: string;
   prompt?: string;
+  cover?: string;
 };
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -32,6 +33,7 @@ export function getLibrary(locale: Locale): LibraryItem[] {
       topic: `${articleCategories[a.category][locale]}, ${ui[locale].readMin(a.minutes)}`,
       title: a.title,
       text: a.description,
+      cover: a.cover,
       href: localePath(locale, `/learn/${a.slug}`),
     })),
     ...ebooks.map((e) => ({ ...e, kind: "ebook" as const, href: `${contact}?ebook=${e.id}` })),

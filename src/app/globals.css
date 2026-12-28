@@ -200,6 +200,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .scene-block { animation: land 0.7s var(--ease-snap) both; }
+    .cover .scene-block { animation: none; }
     .finder-answer { animation: settle 0.3s var(--ease-snap); }
   }
 }

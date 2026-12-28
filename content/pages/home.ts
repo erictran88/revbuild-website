@@ -11,7 +11,8 @@ export type HomeContent = {
     roleLabel: string;
     taskLabel: string;
     prompt: string;
-    pasteInto: string;
+    fillIn: string;
+    noAccount: string;
     signUp: string;
     split: string;
     you: string;
@@ -37,8 +38,9 @@ const vi: HomeContent = {
     sentence: ["Tôi là", "tuần nào cũng đau đầu\u00a0vì"],
     roleLabel: "Nghề của bạn",
     taskLabel: "Việc đang vướng",
-    prompt: "Chép mẫu này cho Claude",
-    pasteInto: "Chưa có tài khoản?",
+    prompt: "Đưa mẫu này cho Claude",
+    fillIn: "Điền phần trong [ngoặc] rồi mới gửi.",
+    noAccount: "Chưa có tài khoản Claude?",
     signUp: "Tạo miễn phí",
     split: "Ai làm phần nào",
     you: "Bạn",

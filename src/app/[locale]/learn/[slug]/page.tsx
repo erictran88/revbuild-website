@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { articleCategories, audienceOf } from "@content/articles/categories";
 import { mainNav } from "@content/navigation";
 import { site } from "@content/site";
+import { tasks } from "@content/tasks";
 import { ui } from "@content/ui";
 import { ReadMarker } from "@/components/article-tools";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Cover } from "@/components/cover";
 import { FinalCta } from "@/components/final-cta";
 import { JsonLd } from "@/components/json-ld";
-import { LibraryRow } from "@/components/library";
+import { Mark } from "@/components/logo";
 import { SampleNotice } from "@/components/sample-tag";
 import { findBySlugInAnyLocale, getAllSlugs, getArticle, getTranslation } from "@/lib/articles";
 import { siteUrl } from "@/lib/env";
@@ -65,24 +67,27 @@ export default async function ArticlePage({ params }: Props) {
   const t = ui[locale];
   const url = `${siteUrl}${localePath(locale, `/learn/${article.slug}`)}`;
   const audience = audienceOf(article.category);
-  const next = getLibrary(locale).filter((i) => i.kind === "article" && i.audience === audience && i.id !== article.key).slice(0, 4);
+  const next = getLibrary(locale).filter((i) => i.kind === "article" && i.audience === audience && i.id !== article.key).slice(0, 3);
+  // Tasks are written in Vietnamese only.
+  const tryOut = locale === "vi" ? tasks.filter((x) => x.article === article.key) : [];
   return (
     <>
       <article>
-        <header className="wrap pt-10 pb-14">
-          <Breadcrumbs locale={locale} parent={{ href: "/learn", label: learnNav.label[locale] }} current={article.title} />
-          <h1 className="wide mt-6 max-w-[24ch] text-title">{article.title}</h1>
-          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-muted">
-            <span className="font-medium text-ink">{articleCategories[article.category][locale]}</span>
-            <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
-            <span>{t.readMin(article.minutes)}</span>
-            {!article.placeholder && <span>{t.by} {article.author}</span>}
-          </p>
+        <header className="wrap grid items-center gap-x-16 gap-y-8 pt-10 pb-14 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <Breadcrumbs locale={locale} parent={{ href: "/learn", label: learnNav.label[locale] }} current={article.title} />
+            <h1 className="wide mt-6 max-w-[24ch] text-title">{article.title}</h1>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-muted">
+              <span className="font-medium text-ink">{articleCategories[article.category][locale]}</span>
+              <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
+              <span>{t.readMin(article.minutes)}</span>
+            </p>
+          </div>
+          <Cover id={article.key} audience={audience} image={article.cover} />
         </header>
         <div className="border-y border-line bg-white">
-          <div className="wrap grid gap-x-16 py-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-[1fr_42rem_1fr]">
-            <div className="lg:col-start-2">
-              {article.cover && <Image src={article.cover} alt="" width={1200} height={675} priority className="mb-10 rounded-sm" />}
+          <div className="wrap grid justify-between gap-x-16 gap-y-14 py-[clamp(3rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,42rem)_21rem]">
+            <div>
               {article.placeholder && <div className="mb-10 text-muted"><SampleNotice>{t.placeholderArticle}</SampleNotice></div>}
               <p className="mb-10 text-item font-semibold">{article.description}</p>
               <div className="prose"><Markdown remarkPlugins={[remarkGfm]}>{article.body}</Markdown></div>
@@ -98,15 +103,38 @@ export default async function ArticlePage({ params }: Props) {
                 </p>
               </div>
             </div>
+            <aside className="space-y-10 self-start lg:sticky lg:top-28">
+              {!article.placeholder && (
+                <div className="flex items-center gap-4">
+                  <span className="grid size-13 shrink-0 place-items-center rounded-sm bg-paper"><Mark className="size-7" /></span>
+                  <p className="leading-snug"><span className="font-semibold">{t.by} {article.author}</span><br /><span className="text-base text-muted">{t.authorNote}</span></p>
+                </div>
+              )}
+              {tryOut.length > 0 && (
+                <div className="rounded-lg bg-green-tint p-6">
+                  <h2 className="wide text-item">{t.tryNow}</h2>
+                  <ul className="mt-3">
+                    {tryOut.map((x) => <li key={x.id} className="border-t border-ink/15"><Link href={localePath(locale, `/#${x.id}`)} className="flex min-h-12 items-center py-2.5 font-medium decoration-accent decoration-2 underline-offset-4 hover:underline">{x.title}</Link></li>)}
+                  </ul>
+                </div>
+              )}
+              {next.length > 0 && (
+                <div>
+                  <h2 className="wide text-item">{t.readNext}</h2>
+                  <ul className="mt-4 space-y-5">
+                    {next.map((i) => (
+                      <li key={i.id} className="group relative grid grid-cols-[6.5rem_1fr] items-center gap-4">
+                        <Cover id={i.id} audience={i.audience} image={i.cover} className="rounded-sm" />
+                        <Link href={i.href!} className="leading-snug font-medium decoration-accent decoration-2 underline-offset-4 before:absolute before:inset-0 group-hover:underline">{i.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </aside>
           </div>
         </div>
       </article>
-      {next.length > 0 && (
-        <section className="wrap section-y">
-          <h2 className="wide mb-8 text-section">{t.readNext}</h2>
-          <ul className="grid gap-x-14 lg:grid-cols-2">{next.map((i) => <LibraryRow key={i.id} item={i} locale={locale} />)}</ul>
-        </section>
-      )}
       <FinalCta locale={locale} kind={audience === "business" ? "business" : "personal"} />
       {!article.placeholder && (
         <JsonLd

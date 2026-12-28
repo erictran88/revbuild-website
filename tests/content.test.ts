@@ -14,6 +14,7 @@ import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
 import { locales, localePath, switchLocalePath } from "@/lib/i18n";
+import { isScene } from "@/components/scene";
 import { getLibrary } from "@/lib/library";
 import { isLivePage } from "@/lib/live";
 import { formatVnd } from "@/lib/money";
@@ -92,6 +93,9 @@ describe("homepage tasks and library", () => {
   });
   it("gives every prompt enough to act on", () => {
     for (const i of getLibrary("vi")) if (i.prompt) expect(i.prompt.split("\n").length, i.id).toBeGreaterThanOrEqual(4);
+  });
+  it("draws a cover for every article that has no image", () => {
+    for (const i of getLibrary("vi")) if (i.kind === "article" && !i.cover) expect(isScene(i.id), i.id).toBe(true);
   });
 });
 

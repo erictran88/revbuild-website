@@ -33,6 +33,8 @@ export const libraryUi: Localized<{
   clear: string;
   salesTopic: string;
   play: string;
+  open: string;
+  newTab: string;
   copy: string;
   copied: string;
   selected: string;
@@ -47,6 +49,8 @@ export const libraryUi: Localized<{
     clear: "Xóa bộ lọc",
     salesTopic: "Người bán hàng",
     play: "Phát video",
+    open: "Mở trong Claude",
+    newTab: "tab mới",
     copy: "Chép mẫu",
     copied: "Đã chép. Dán vào ô chat của Claude.",
     selected: "Đã chọn sẵn, bấm Ctrl+C hoặc ⌘+C để chép.",
@@ -61,6 +65,8 @@ export const libraryUi: Localized<{
     clear: "Clear filters",
     salesTopic: "Salespeople",
     play: "Play video",
+    open: "Open in Claude",
+    newTab: "new tab",
     copy: "Copy prompt",
     copied: "Copied. Paste it into Claude.",
     selected: "Selected. Press Ctrl+C or ⌘+C to copy.",

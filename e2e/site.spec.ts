@@ -70,6 +70,9 @@ test("the sentence on the homepage answers each job and each pain", async ({ pag
   await expect(finder.locator("ol > li")).toHaveCount(5);
   // The copy button is worth more than anything else on this page: no scrolling to reach it.
   if (viewport!.width >= 1024) await expect(finder.getByRole("button", { name: "Chép mẫu" })).toBeInViewport({ ratio: 1 });
+  const open = await finder.getByRole("link", { name: /Mở trong Claude/ }).getAttribute("href");
+  expect(new URL(open!).searchParams.get("q")).toContain("Soạn nháp giáo án 45 phút");
+  expect(open!.length, "very long links are refused by some browsers and servers").toBeLessThan(4000);
   await page.getByLabel("Nghề của bạn").selectOption("nhân viên văn phòng");
   await expect(finder).toContainText("Viết báo cáo tuần gửi");
   await page.getByLabel("Việc đang vướng").selectOption("gộp bảng tính");
@@ -125,7 +128,7 @@ test("the library is split by audience, filtered by type, and searched without a
 test("the homepage shows a few pieces of each audience", async ({ page }) => {
   await page.goto("/vi");
   const shelf = page.locator("#thu-vien");
-  await expect(shelf.getByRole("listitem")).toHaveCount(6);
+  await expect(shelf.getByRole("listitem")).toHaveCount(7);
   await shelf.getByRole("button", { name: "Cho doanh nghiệp" }).click();
   await expect(shelf.getByRole("link", { name: "CRM không cứu được một quy trình chưa rõ" })).toBeVisible();
   await shelf.getByRole("link", { name: "Xem cả thư viện" }).click();

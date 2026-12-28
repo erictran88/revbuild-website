@@ -117,7 +117,7 @@ date: 2027-01-15
 Nội dung Markdown.
 ```
 
-`category` là một trong: `fundamentals`, `claude`, `sales`, `marketing`, `productivity`, `business`, `build`. Bài `sales`, `marketing`, `business` nằm ở phần Doanh nghiệp của thư viện, còn lại ở phần Cá nhân. Mỗi ngôn ngữ có slug riêng; nút đổi ngôn ngữ tự tìm đúng bản dịch. Trường tùy chọn: `cover` (ảnh 16:9 trong `public/`), `author`, `updated`, `placeholder`. Thời gian đọc được tính tự động.
+`category` là một trong: `fundamentals`, `claude`, `sales`, `marketing`, `productivity`, `business`, `build`. Bài `sales`, `marketing`, `business` nằm ở phần Doanh nghiệp của thư viện, còn lại ở phần Cá nhân. Mỗi ngôn ngữ có slug riêng; nút đổi ngôn ngữ tự tìm đúng bản dịch. **Hình bìa:** điền `cover`, hoặc vẽ thêm một hình cùng tên thư mục bài trong `scenes` của `src/components/scene.tsx`. Trường tùy chọn: `cover` (ảnh 16:9 trong `public/`), `author`, `updated`, `placeholder`. Thời gian đọc được tính tự động.
 
 **Thêm tình huống ứng dụng:** thêm một mục vào `content/use-cases.ts`.
 
@@ -181,7 +181,7 @@ Khi có ID của GA4 hoặc Meta Pixel, khách thấy một ô hỏi đồng ý.
 | `consult_cta_click` | Bấm nút nhận tư vấn |
 | `task_pick` | Chọn một việc ở trang chủ, kèm `task`. Cho biết khách đang vướng ở đâu nhiều nhất |
 | `video_play` | Bấm phát video |
-| `prompt_copy` | Chép một mẫu yêu cầu AI |
+| `prompt_open`, `prompt_copy` | Mở một mẫu trong Claude, hoặc chép mẫu, kèm `prompt` |
 | `article_read` | Đọc đến cuối bài |
 | `language_switch`, `outbound_click` | Đổi ngôn ngữ, bấm liên kết ra ngoài |
 
