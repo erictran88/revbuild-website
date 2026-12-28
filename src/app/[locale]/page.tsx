@@ -5,7 +5,9 @@ import { founder } from "@content/founder";
 import { Accented } from "@/components/accented";
 import { buttonClass, ButtonLink } from "@/components/button";
 import { Finder } from "@/components/finder";
+import { ClosingBand } from "@/components/final-cta";
 import { Library } from "@/components/library";
+import { Questions } from "@/components/questions";
 import { Scene } from "@/components/scene";
 import { getArticles } from "@/lib/articles";
 import { homeFor } from "@/lib/home";
@@ -34,8 +36,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="wrap pb-[clamp(3rem,5vw,4.5rem)]">
           <div className="hero">
             <div>
+              <p lang="en" className="mb-2 font-semibold text-muted">{t.hero.eyebrow}</p>
               <h1 className="wide text-display"><Accented text={t.hero.title} part={t.hero.accent} /></h1>
-              <p className="mt-5 max-w-[31rem] text-lead">{t.hero.text}</p>
+              <p className="mt-5 max-w-[33rem] text-lead">{t.hero.text}</p>
+              <p className="mt-3 text-muted">{t.hero.note}</p>
             </div>
             <Scene name="home" className="scene" />
           </div>
@@ -46,12 +50,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section id="dich-vu" className="bg-white">
         <div className="wrap section-y">
           <h2 className="wide text-section">{t.work.title}</h2>
-          <ol className="mt-9 grid gap-5 md:grid-cols-3">
+          <p className="mt-4 max-w-[42rem] text-lead text-muted">{t.work.text}</p>
+          <ol className="mt-9 grid gap-5 lg:grid-cols-3">
             {t.work.parts.map((p, i) => (
-              <li key={p.title} className={`card p-6 sm:p-8 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 ${["tone-orange", "tone-blue", ""][i]}`}>
+              <li key={p.title} className={`card p-6 sm:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 ${["tone-orange", "tone-blue", ""][i]}`}>
                 <h3 className="wide text-2xl">{i + 1}. {p.title}</h3>
-                <p className="mt-2">{p.text}</p>
-                <p className="mt-6 border-t border-line pt-4 font-medium"><span className="block text-sm font-semibold text-muted">{t.work.when}</span>{p.pain}</p>
+                {(["pain", "work", "get"] as const).map((k) => (
+                  <p key={k} className="mt-4 border-t border-line pt-4"><span className="block text-sm font-semibold text-muted">{t.work.labels[k]}</span>{p[k]}</p>
+                ))}
               </li>
             ))}
           </ol>
@@ -59,26 +65,38 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="thu-vien">
+      <section id="eric">
+        <div className="wrap section-y grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            {founder.photo && <Image src={founder.photo} alt={founder.name} width={240} height={240} className="mb-6 size-28 rounded-sm object-cover" />}
+            <h2 className="wide text-section">{t.founder.title}</h2>
+            <div className="mt-5 max-w-[36rem] space-y-4 text-lead">{t.founder.text.map((p) => <p key={p}>{p}</p>)}</div>
+          </div>
+          <div className="card p-6 sm:p-9">
+            <h3 className="wide text-2xl">{t.founder.callTitle}</h3>
+            <ol className="steps mt-6 gap-y-5">
+              {t.founder.steps.map((x) => <li key={x.title} className="flex gap-4"><p><strong className="block font-semibold">{x.title}</strong>{x.text}</p></li>)}
+            </ol>
+            <Link href={localePath(locale, "/contact")} data-event="consult_cta_click" className={buttonClass("primary", "mt-7")}>{t.founder.button}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="thu-vien" className="bg-white">
         <div className="wrap section-y">
-          <h2 className="wide mb-7 text-section">{t.library.title}</h2>
+          <h2 className="wide text-section">{t.library.title}</h2>
+          <p className="mt-4 mb-7 max-w-[42rem] text-lead text-muted">{t.library.text}</p>
           <Library items={library} locale={locale} short />
           <ButtonLink href={localePath(locale, "/learn")} variant="line" className="mt-7">{t.library.all}</ButtonLink>
         </div>
       </section>
 
-      <section id="eric" className="bg-white">
-        <div className="wrap section-y grid items-center gap-x-16 gap-y-7 lg:grid-cols-2">
-          <h2 className="wide text-section">{t.founder.title}</h2>
-          <div className="flex flex-wrap items-start gap-6">
-            {founder.photo && <Image src={founder.photo} alt={founder.name} width={240} height={240} className="size-28 shrink-0 rounded-sm object-cover" />}
-            <div className="min-w-[16rem] flex-1">
-              <p className="text-lead">{t.founder.text}</p>
-              <Link href={localePath(locale, "/contact")} data-event="consult_cta_click" className={buttonClass("primary", "mt-6")}>{t.founder.button}</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Questions {...t.questions} />
+
+      <ClosingBand title={t.closing.title} text={t.closing.text}>
+        <ButtonLink href={localePath(locale, "/contact")} data-event="consult_cta_click" variant="light">{t.closing.button}</ButtonLink>
+        <a href="#chon-van-de" className={buttonClass("ghost")}>{t.closing.tryFirst}</a>
+      </ClosingBand>
     </div>
   );
 }

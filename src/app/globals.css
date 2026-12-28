@@ -193,12 +193,11 @@
   @media (min-width: 48rem) { .finder-answer { grid-template-columns: 1.3fr 1fr; } .finder-answer > :last-child { grid-column: 1 / -1; } }
   @media (min-width: 64rem) { .finder-answer { grid-template-columns: 1.45fr 1.1fr 0.9fr; } .finder-answer > :last-child { grid-column: auto; align-self: start; } }
 
-  /* Two halves of the library, or two kinds of visitor. */
-
   /* Numbered steps on one line */
   .steps { display: grid; gap: 2rem 2.5rem; counter-reset: step; }
   .steps > li { counter-increment: step; }
   .steps > li::before { content: counter(step); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--color-accent-tint); color: var(--color-accent); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+  .steps > li.flex::before { flex: none; margin-bottom: 0; }
 
   /* Three parts, each standing a step higher than the last */
   .rise { display: grid; gap: 0.75rem; }

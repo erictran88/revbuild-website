@@ -78,6 +78,7 @@ describe("homepage tasks and library", () => {
       expect(t.id, "ids are used in links").toMatch(/^[a-z]+(-[a-z]+)*$/);
       expect(t.steps.map((s) => s.who), t.id).toEqual(["you", "ai", "you", "ai", "you"]);
       expect(t.prompt, t.id).toMatch(/\[[^\]]+\]/);
+      expect(t.next.title && t.next.text, t.id).toBeTruthy();
       const article = getArticles("vi").find((a) => a.key === t.article);
       if (t.article) expect(article?.placeholder, `${t.id} → ${t.article}`).toBe(false);
     }

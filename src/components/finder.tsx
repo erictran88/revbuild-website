@@ -52,7 +52,7 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
   }
 
   return (
-    <div ref={panel} className="finder">
+    <div ref={panel} id="chon-van-de" className="finder">
       <p className="finder-sentence">
         {t.sentence[0]}{" "}
         <span className="whitespace-nowrap">
@@ -90,14 +90,14 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
         </section>
         <section className={task.youtube ? "" : "soft rounded-sm p-5 sm:p-6"}>
           {task.youtube && <div className="mb-5"><Video id={task.youtube} title={task.title} play={libraryUi[locale].play} /></div>}
-          <h2 className="wide text-item">{t.next.title}</h2>
-          <p className="mt-2">{t.next.text}</p>
+          <h2 className="wide text-item">{task.next.title}</h2>
+          <p className="mt-2">{task.next.text}</p>
           <Link
             href={`${localePath(locale, "/contact")}?viec=${id}`}
             data-event="consult_cta_click"
             className={buttonClass("line", "mt-5")}
           >
-            {t.next.button}
+            {t.button}
           </Link>
         </section>
       </div>

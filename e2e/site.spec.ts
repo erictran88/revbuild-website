@@ -85,6 +85,31 @@ test("the sentence on the homepage answers each job and each pain", async ({ pag
   await expect(page.getByLabel("Chỗ đội bạn đang vướng")).toHaveValue("Công ty tôi đang gặp: sales chê lead kém.");
 });
 
+test("the card beside the answer follows the problem, for all nine", async ({ page }) => {
+  await page.goto("/vi");
+  const card = page.locator(".finder-answer > :last-child");
+  const seen = new Set<string>();
+  for (const role of await page.getByLabel("Vai trò của bạn").locator("option").allInnerTexts()) {
+    await page.getByLabel("Vai trò của bạn").selectOption(role);
+    for (const task of await page.getByLabel("Chỗ đang vướng").locator("option").all()) {
+      const id = (await task.getAttribute("value"))!;
+      await page.getByLabel("Chỗ đang vướng").selectOption(id);
+      await expect(card.getByRole("link", { name: "Trao đổi 30 phút" })).toHaveAttribute("href", `/vi/contact?viec=${id}`);
+      seen.add(await card.getByRole("heading").innerText());
+    }
+  }
+  expect(seen.size).toBe(9);
+});
+
+test("the homepage closes with an invitation, and a way back to the prompts", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vi");
+  await page.getByLabel("Vai trò của bạn").selectOption("người làm marketing");
+  await page.getByRole("link", { name: "Thử một mẫu trước" }).click();
+  await expect(page.locator(".finder-sentence")).toBeInViewport();
+  await expect(page.getByLabel("Chỗ đang vướng")).toHaveValue("noi-dung");
+});
+
 test("a task can be shared by link, and every answer fits the screen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vi/learn/pipeline-day-ma-du-bao-van-lech");

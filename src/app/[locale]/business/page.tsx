@@ -3,6 +3,7 @@ import { businessPage as t } from "@content/pages/consulting";
 import { AskPanel } from "@/components/ask-panel";
 import { buttonClass } from "@/components/button";
 import { PageHeader } from "@/components/page-header";
+import { Questions } from "@/components/questions";
 import { Scene } from "@/components/scene";
 import { pageMetadata } from "@/lib/metadata";
 import { getLocale } from "@/lib/page";
@@ -59,14 +60,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
         </div>
       </section>
 
-      <section>
-        <div className="wrap section-y grid gap-x-16 gap-y-7 lg:grid-cols-[1fr_2fr]">
-          <h2 className="wide text-section">{t.questions.title}</h2>
-          <div className="border-b border-line">
-            {t.questions.items.map((q) => <div key={q.title} className="border-t border-line py-5"><h3 className="font-semibold">{q.title}</h3><p className="mt-1.5 text-muted">{q.text}</p></div>)}
-          </div>
-        </div>
-      </section>
+      <Questions {...t.questions} />
 
       <AskPanel locale={locale} {...t.form} />
     </div>
