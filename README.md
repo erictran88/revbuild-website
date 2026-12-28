@@ -34,7 +34,6 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 - [ ] Duyệt tiểu sử trong `content/founder.ts`, thêm ảnh và liên kết.
 - [ ] Thay bài viết và ý tưởng mẫu. Tìm `placeholder: true` trong thư mục `content/` để thấy tất cả.
 - [ ] Xin Anthropic xác nhận cách nhắc tên Claude: trang Về RevBuild (`content/pages/about.ts`), chủ đề "Claude thực hành" và bài viết về Claude. Không dùng logo của họ.
-- [ ] Thay logo tạm: `src/components/logo.tsx` và `src/app/icon.svg`.
 - [ ] Thêm trang chính sách quyền riêng tư. Form đã có ô đồng ý liên hệ; cả hai cần người có chuyên môn pháp lý xem lại.
 - [ ] Khi nội dung đã duyệt, đặt `ALLOW_INDEXING=true` rồi deploy lại. **Chưa đặt thì Google không index trang nào.**
 - [ ] Đặt ID cho GA4 và Meta Pixel nếu dùng, xác minh Search Console rồi gửi `https://revbuild.vn/sitemap.xml`.
@@ -188,7 +187,8 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 - **Ba màu, ba giai đoạn:** xanh trời nhạt (tuần 1, 2), xanh lá non (tuần 3, 4), xanh denim (tuần 5, 6). Logo dùng denim và xanh lá non. Màu tươi chỉ nằm ở các khối; các thanh tuần đang đóng dùng bản nhạt của ba màu đó.
 - **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho một khung duy nhất: phần giữ chỗ.
 - Không đổ bóng, không tiêu đề hai màu.
-- **Hình vẽ** là khối 3D dựng bằng code: `src/components/climb.tsx` (trang chủ) và `src/components/iso.tsx` (logo, trang con).
+- **Logo** là chữ R ghép từ ba khối: `src/components/logo.tsx`, `src/app/icon.svg`. File để dùng ngoài web nằm trong `brand/`. Chỗ nhỏ hơn 100px chiều ngang thì chỉ dùng biểu tượng.
+- **Hình vẽ** là khối 3D dựng bằng code: `src/components/climb.tsx` (trang chủ) và `src/components/iso.tsx` (trang con).
 
 Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng màu mặc định của Tailwind đã bị gỡ, nên chỉ dùng được màu của thương hiệu.
 

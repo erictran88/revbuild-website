@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@content/site";
+import { Mark } from "@/components/logo";
 import { isLocale, locales } from "@/lib/i18n";
 import { ogTitles } from "@/lib/og";
 
@@ -22,7 +23,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f6f8fb", color: "#1d2b45", padding: "64px 72px", fontFamily: "Body" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 150 }}>
-          <span style={{ fontFamily: "Heading", fontSize: 40, alignSelf: "flex-start" }}>{site.name}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, alignSelf: "flex-start" }}>
+            <Mark width={44} height={46} />
+            <span style={{ fontFamily: "Heading", fontSize: 42 }}>{site.name}</span>
+          </div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
             {["#c8dcf4", "#c8dcf4", "#9fcb86", "#9fcb86", "#35548a", "#35548a"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
           </div>

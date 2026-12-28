@@ -1,6 +1,6 @@
 /** Isometric block drawings: the one illustration language used across the site. */
 
-type Tone = "block" | "light" | "accent" | "sky";
+type Tone = "block" | "light" | "accent";
 type Box = { at: [number, number, number]; size: [number, number, number]; tone: Tone };
 type Point = [number, number];
 
@@ -8,7 +8,6 @@ const tones: Record<Tone, { top: string; left: string; right: string }> = {
   block: { top: "#6787bb", left: "#35548a", right: "#253d68" },
   light: { top: "#ffffff", left: "#e0e9f4", right: "#bfcee2" },
   accent: { top: "#cbe6ba", left: "#9fcb86", right: "#80ae67" },
-  sky: { top: "#e4eefb", left: "#c8dcf4", right: "#a9c5e7" },
 };
 
 const U = 24;
@@ -28,8 +27,6 @@ const box = (tone: Tone, at: Box["at"], size: Box["size"] = [1, 1, 1]): Box => (
 
 /** Boxes are drawn in order, back to front. */
 const scenes = {
-  mark: [box("block", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
-  markOnDark: [box("sky", [1, 0, 0], [1, 1, 2]), box("accent", [0, 1, 0], [1, 1, 1])],
   system: [
     box("block", [0, 0, 0], [5, 5, 0.35]),
     box("light", [0.5, 0.5, 0.35], [1.5, 1.5, 2.6]),
