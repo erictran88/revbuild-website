@@ -1,254 +1,181 @@
 import type { ReactNode } from "react";
 
 /**
- * The brand picture: four blocks fitted together, each carrying one thing from a working day. Drawn in code, isometric.
- * Things standing on the blocks are flat shapes given thickness: the same outline is repeated backwards
- * in a darker shade, then drawn once more in front with its details.
+ * The brand picture: one thin line, and one green block in every drawing, the piece of work being solved.
+ * Flat, no shadow, no second accent. Covers are 320 by 180.
  */
-const U = 23;
-const SIZE = 4;
+const line = "#1d2b45";
+const green = "#9fcb86";
 
-const c = { ink: "#1d2b45", white: "#ffffff", mistDark: "#bccbe0", sky: "#e3edf9", skyDark: "#a3bddd", green: "#9fcb86", greenDark: "#76a45d", denim: "#35548a", denimTop: "#6787bb", denimDark: "#253d68", blue: "#a4c3ea", blueDark: "#7b9fce" };
-
-const tones = {
-  sky: { top: "#e4eefb", left: "#c8dcf4", right: "#a9c5e7" },
-  green: { top: "#cbe6ba", left: "#9fcb86", right: "#80ae67" },
-  denim: { top: "#6787bb", left: "#35548a", right: "#253d68" },
-  white: { top: "#ffffff", left: "#e4eefb", right: "#cddbee" },
-};
-
-const at = (x: number, y: number, z = 0) => [(x - y) * 0.866 * U, (x + y) * 0.5 * U - z * U] as const;
-const f = (n: number) => +n.toFixed(2);
-const points = (list: (readonly [number, number])[]) => list.map(([x, y]) => `${f(x)},${f(y)}`).join(" ");
-
-/** A plane facing the viewer's left. Inside it, x runs along the block and y runs down, both in pixels. */
-const facing = (x: number, y: number, z = 0) => {
-  const [X, Y] = at(x, y, z);
-  return `matrix(.866 .5 0 1 ${f(X)} ${f(Y)})`;
-};
-
-function Solid({ x = 0, y, d, depth = 0.9, face, side, children }: { x?: number; y: number; d: string; depth?: number; face: string; side: string; children?: ReactNode }) {
-  const layers = Math.ceil(depth * 22);
-  return (
-    <>
-      {Array.from({ length: layers }, (_, i) => <path key={i} d={d} fill={side} fillRule="evenodd" transform={facing(x, y - depth + (depth * i) / layers)} />)}
-      <g transform={facing(x, y)}><path d={d} fill={face} fillRule="evenodd" />{children}</g>
-    </>
-  );
-}
-
-const Shadow = ({ x, y, w, d }: { x: number; y: number; w: number; d: number }) => (
-  <polygon points={points([at(x, y), at(x + w, y), at(x + w, y + d), at(x, y + d)])} fill={c.ink} opacity="0.16" />
+const Sq = ({ x, y, s, solid, ...rest }: { x: number; y: number; s: number; solid?: boolean; strokeDasharray?: string; fill?: string }) => (
+  <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} fill={solid ? green : undefined} {...rest} />
 );
+const Dot = ({ x, y, r = 3 }: { x: number; y: number; r?: number }) => <circle cx={x} cy={y} r={r} fill={line} stroke="none" />;
 
-/** A plain box standing on a block. */
-function Box({ x, y, w, d, h, z = 0, tone }: { x: number; y: number; w: number; d: number; h: number; z?: number; tone: keyof typeof tones }) {
-  const [t, l, r] = [tones[tone].top, tones[tone].left, tones[tone].right];
-  return (
-    <>
-      <polygon points={points([at(x, y + d, z + h), at(x + w, y + d, z + h), at(x + w, y + d, z), at(x, y + d, z)])} fill={l} />
-      <polygon points={points([at(x + w, y, z + h), at(x + w, y + d, z + h), at(x + w, y + d, z), at(x + w, y, z)])} fill={r} />
-      <polygon points={points([at(x, y, z + h), at(x + w, y, z + h), at(x + w, y + d, z + h), at(x, y + d, z + h)])} fill={t} />
-    </>
-  );
-}
+/** A ball of yarn that runs out into one straight line. */
+const homeLine = "M236.6 128Q231.6 160.2 220.7 173.6Q209.8 187 192.2 194.3Q174.6 201.5 153.9 200.3Q133.2 199.1 113.8 189.2Q94.5 179.4 80.5 163Q66.6 146.6 60.6 127.2Q54.6 107.8 57 89.6Q59.3 71.3 68.6 57.5Q77.9 43.7 91.5 36.5Q105.1 29.3 120.1 29.3Q135 29.3 148.5 36.2Q162.1 43.1 171.9 55.7Q181.7 68.2 185.8 84.8Q190 101.4 187.2 119.7Q184.5 137.9 174.4 154.9Q164.4 171.9 148.2 184.4Q131.9 197 112.2 202.2Q92.5 207.5 73.2 204.2Q53.9 201 39.4 189.9Q24.9 178.7 18.5 162.6Q12.1 146.4 15.2 129.2Q18.3 111.9 29.9 97.8Q41.6 83.7 59 75.8Q76.5 67.8 96.1 67.4Q115.6 66.9 133.7 73.7Q151.9 80.4 165.8 92.8Q179.8 105.2 188 121Q196.1 136.9 197.6 153.8Q199.2 170.8 194.1 186.2Q189 201.7 178 213.1Q167.1 224.5 152.1 229.3Q137.1 234.1 121.1 230.7Q105 227.3 91.5 215.5Q78 203.7 70.4 185.4Q62.9 167 63.7 145.7Q64.4 124.4 73.7 104.6Q82.9 84.8 98.6 70.5Q114.4 56.3 133 50.3Q151.6 44.2 169.1 46.7Q186.7 49.2 199.6 58.8Q212.6 68.4 218.9 82.4Q225.2 96.4 224.3 111.7Q223.4 127 215.7 140.9Q207.9 154.7 194.6 164.8Q181.2 174.8 164 179.2Q146.8 183.7 128.1 181.3Q109.3 178.9 92 169.4Q74.6 159.9 61.9 144.3Q49.1 128.8 43.7 109.9Q38.3 91 41.5 72.7Q44.8 54.3 56 40.7Q67.3 27.1 83.8 21.6Q100.3 16 118 19.9Q135.7 23.8 150.4 36.2Q165.1 48.6 173.7 66.6Q182.3 84.7 183.3 104.6Q184.3 124.6 178.2 143Q172 161.3 160.2 175.3Q148.4 189.4 133.2 197.4Q118 205.4 101.8 206.7Q85.7 208 71.1 202.7Q56.5 197.4 46.1 186.2Q35.6 175.1 31.8 159.9Q27.9 144.7 32.1 128.4Q36.4 112.1 48.9 98.2Q61.4 84.3 80.3 76.2Q99.2 68.2 120.9 68.3Q142.5 68.4 162.6 76.9Q182.6 85.4 196.7 100.3Q210.9 115.3 216.8 133.2Q222.6 151.1 219.6 167.9Q216.6 184.7 206.4 196.9Q196.2 209.2 181.6 214.8Q166.9 220.4 151 218.8Q135.1 217.1 120.7 208.7Q106.3 200.3 95.8 186.4Q85.3 172.5 80.4 154.9Q75.5 137.3 77.3 118.3Q79.2 99.3 88 81.9Q96.9 64.5 111.6 51.8Q126.3 39.1 144.3 33.9Q162.3 28.6 179.8 32.2Q197.3 35.7 210 47.4Q222.8 59.1 227.7 76.2Q232.5 93.3 228 111.7Q223.6 130.1 210.7 145.6Q197.9 161.1 179.6 170.4Q161.2 179.7 141.1 181.4Q121 183.1 102.7 177.6Q84.4 172 70.7 160.8Q57 149.6 49.4 135Q41.8 120.4 40.9 104.9Q40.1 89.5 46 75.7Q51.8 61.9 63.5 52.3Q75.1 42.7 90.8 39.6Q106.4 36.6 123.2 41.5Q140.1 46.4 154.6 59.3Q169.1 72.3 177.8 91.5Q186.5 110.6 187.2 132.4Q187.8 154.1 180.1 174Q172.4 193.9 158.1 207.7Q143.8 221.6 126.5 226.9Q109.2 232.1 93 228.4Q76.8 224.8 65 213.7Q53.3 202.7 48.1 187.2Q43 171.7 45.1 155Q47.2 138.3 56 123.2Q64.9 108.1 79 97Q93.2 85.9 110.9 80.5Q128.7 75.1 147.6 76.3Q166.5 77.6 183.6 85.7Q200.8 93.9 225.4 121.7C258.8 183.3 190 388.5 250 388.5H309";
+const crmLine = "M147.5 90Q145.2 105.2 140.1 111.6Q134.9 117.9 126.6 121.4Q118.3 124.9 108.5 124.3Q98.8 123.8 89.6 119.2Q80.4 114.7 73.8 106.9Q67.1 99.2 64.2 90.1Q61.2 80.9 62.2 72.3Q63.2 63.6 67.5 57Q71.8 50.4 78.2 46.8Q84.6 43.3 91.7 43.2Q98.7 43 105.2 46.1Q111.6 49.3 116.4 55.1Q121.1 60.9 123.2 68.7Q125.4 76.4 124.3 85.1Q123.1 93.7 118.6 101.8Q114.1 109.9 106.6 116Q99 122.1 89.8 124.9Q80.5 127.6 71.3 126.4Q62.1 125.1 55 120.1Q47.9 115.1 44.5 107.6Q41.2 100.1 42.2 91.9Q43.3 83.7 48.5 76.9Q53.7 70 61.8 65.9Q69.8 61.9 79.1 61.3Q88.3 60.7 97 63.6Q105.7 66.5 112.6 72.1Q119.4 77.7 123.6 85.1Q127.8 92.5 128.9 100.5Q129.9 108.5 127.9 115.9Q125.8 123.4 120.9 129.1Q116.1 134.7 109.2 137.5Q102.3 140.2 94.6 139.1Q87 138 80.4 132.9Q73.7 127.9 69.7 119.5Q65.7 111.2 65.4 101.2Q65.2 91.2 69 81.6Q72.9 72 79.9 64.8Q87 57.6 95.7 54.1Q104.5 50.6 112.9 51.2Q121.4 51.7 128 55.8Q134.5 59.9 138.1 66.3Q141.6 72.6 141.8 79.9Q141.9 87.1 138.8 93.8Q135.6 100.6 129.7 105.7Q123.8 110.9 116 113.5Q108.1 116.1 99.3 115.6Q90.4 115.1 82 111.2Q73.6 107.3 67 100.5Q60.4 93.6 57.1 84.8Q53.8 76.1 54.5 67.2Q55.2 58.3 59.8 51.3Q64.5 44.2 71.9 40.7Q79.3 37.2 87.8 38.1Q96.2 39 103.6 44.1Q111 49.2 115.8 57.3Q120.5 65.3 121.8 74.7Q123.1 84.1 121 93.1Q118.8 102.1 113.7 109.3Q108.7 116.5 101.8 121Q94.9 125.5 87.2 126.9Q79.6 128.3 72.4 126.5Q65.2 124.7 59.7 120.1Q54.1 115.4 51.4 108.6Q48.7 101.8 49.7 94.1Q50.7 86.4 55.7 79.3Q60.6 72.3 68.9 67.6Q77.1 62.9 87.2 61.9Q97.3 60.9 107.2 63.8Q117.1 66.8 124.7 73.2Q132.4 79.6 136.3 87.9Q140.2 96.1 139.9 104.4Q139.7 112.7 135.7 119.2Q131.7 125.8 125.3 129.4Q118.8 133 111.3 133.2Q103.8 133.5 96.7 130.4Q89.5 127.3 83.9 121.5Q78.3 115.6 75.1 107.7Q71.9 99.8 71.7 90.9Q71.6 82 74.7 73.4Q77.9 64.8 84.1 57.9Q90.2 51 98.4 47.3Q106.6 43.6 123.7 44.2C148.6 51.8 168 90 188 90H286";
 
-const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const rect = (x: number, y: number, w: number, h: number, r: number) =>
-  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+/** The blocks on the homepage stand on the card below: column, row, what is on it. */
+const stack: [number, number, string?][] = [
+  [0, 0, "M-16 -9H16M-16 1H16M-16 11H2"],
+  [1, 0, "M-14 13V2M0 13V-13M14 13V-5"],
+  [2, 0, "M-16 -10h32v21h-18l-8 8v-8h-6Z"],
+  [1, 1, "M-14 1l9 9 19 -20"],
+  [2, 1, "M0 -14a14 14 0 1 0 .1 0M0 -7V0h6"],
+  [2, 2],
+];
 
-const objects = {
-  board: (
-    <>
-      <Shadow x={0.4} y={1.5} w={3.4} d={1} />
-      <Solid x={0.75} y={2.3} depth={0.3} face={c.denimTop} side={c.denim} d="M0 0 14 -34h7L8 0Z" />
-      <Solid x={0.75} y={2.3} depth={0.3} face={c.denimTop} side={c.denim} d="M58 0 44 -34h-7L50 0Z" />
-      <Solid x={0.3} y={2.5} depth={0.45} face={c.white} side={c.mistDark} d={rect(0, -94, 80, 62, 6)}>
-        <path d="M14 -42v-14h11v14ZM34 -42v-24h11v24Z" fill={c.green} /><path d="M54 -42v-38h11v38Z" fill={c.denim} />
-        <path d="M13 -82h24" stroke={c.mistDark} strokeWidth="5" strokeLinecap="round" />
-      </Solid>
-    </>
-  ),
-  chat: (
-    <>
-      <Shadow x={0.5} y={0.7} w={3} d={0.9} />
-      <Solid x={1.3} y={1.6} face={c.blue} side={c.blueDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
-      <Solid x={0.35} y={2.9} face={c.green} side={c.greenDark} d={`${rect(0, -62, 66, 44, 11)}M12 -20v18l18 -18Z`}>
-        <path d="M14 -48h38M14 -34h24" stroke={c.denimDark} strokeWidth="5.5" strokeLinecap="round" />
-      </Solid>
-    </>
-  ),
-  pen: (
-    <>
-      <Shadow x={0.6} y={1.4} w={3} d={1} />
-      <Solid x={0.6} y={2.3} depth={0.6} face={c.white} side={c.mistDark} d={rect(0, -80, 56, 80, 6)}>
-        <path d="M11 -66h34" stroke={c.green} strokeWidth="7" strokeLinecap="round" /><path d="M11 -50h34M11 -38h34M11 -26h18" stroke={c.mistDark} strokeWidth="5" strokeLinecap="round" />
-      </Solid>
-      <Solid x={1.9} y={3} depth={0.55} face={c.green} side={c.greenDark} d="M0 -2 3 -18 39 -60 52 -49 16 -7Z"><path d="M0 -2 3 -18 16 -7Z" fill={c.white} /><path d="M33 -53 39 -60 52 -49 46 -42Z" fill={c.blue} /></Solid>
-    </>
-  ),
-  robot: (
-    <>
-      <Shadow x={0.7} y={1.2} w={3} d={1.5} />
-      <g transform="translate(0 46) scale(1.3) translate(0 -46)">
-        <Solid x={0.95} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.green} /></Solid>
-        <Solid x={0.95} y={2.1} depth={0.2} face={c.blue} side={c.blueDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
-        <Solid x={0.95} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={rect(0, -74, 50, 36, 9)}>
-          <path d={rect(7, -66, 36, 20, 7)} fill={c.ink} /><path d={`${circle(18, -56, 4)}${circle(32, -56, 4)}`} fill={c.green} />
-        </Solid>
-      </g>
-    </>
-  ),
-  lock: (
-    <>
-      <Shadow x={0.7} y={1.5} w={3} d={1.1} />
-      <Solid x={0.7} y={2.3} depth={0.4} face={c.white} side={c.mistDark} d="M12 -46v-16a20 20 0 0 1 40 0v16h-10v-16a10 10 0 0 0 -20 0v16Z" />
-      <Solid x={0.7} y={2.6} depth={1} face={c.green} side={c.greenDark} d={rect(0, -52, 64, 52, 9)}><path d={`${circle(32, -30, 7)}M29 -28h6v16h-6Z`} fill={c.denimDark} /></Solid>
-    </>
-  ),
-  calendar: (
-    <>
-      <Shadow x={0.5} y={1.4} w={3.4} d={1} />
-      <Solid x={0.4} y={2.4} depth={0.6} face={c.white} side={c.mistDark} d={rect(0, -72, 74, 70, 7)}>
-        <path d="M0 -54v-11a7 7 0 0 1 7 -7h60a7 7 0 0 1 7 7v11Z" fill={c.denim} />
-        <path d="M11 -40h10v10h-10ZM32 -40h10v10h-10ZM11 -20h10v10h-10ZM53 -20h10v10h-10Z" fill={c.mistDark} /><path d="M53 -40h10v10h-10ZM32 -20h10v10h-10Z" fill={c.green} />
-      </Solid>
-      <Solid x={0.4} y={2.2} depth={0.2} face={c.blue} side={c.blueDark} d={`${rect(15, -80, 7, 16, 3)}${rect(52, -80, 7, 16, 3)}`} />
-    </>
-  ),
-  search: (
-    <>
-      <Shadow x={0.7} y={1.4} w={2.9} d={1} />
-      <Solid x={0.8} y={2.5} depth={0.6} face={c.denim} side={c.denimDark} d="M38 -30 47 -39 73 -9 64 0Z" />
-      <Solid x={0.8} y={2.5} depth={0.6} face={c.denim} side={c.denimDark} d={`${circle(27, -52, 26)}${circle(27, -52, 17)}`}><path d={circle(27, -52, 17)} fill={c.white} opacity="0.75" /><path d="M17 -56a11 11 0 0 1 8 -7" stroke={c.white} strokeWidth="4" fill="none" strokeLinecap="round" /></Solid>
-    </>
-  ),
-  mail: (
-    <>
-      <Shadow x={0.4} y={1.6} w={3.4} d={1} />
-      <Solid x={0.3} y={2.6} face={c.white} side={c.mistDark} d={rect(0, -56, 76, 52, 6)}>
-        <path d="M5 -50 38 -24 71 -50" fill="none" stroke={c.denim} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
-      </Solid>
-    </>
-  ),
-  /** Records piled up, and one that does not line up. */
-  records: (
-    <>
-      <Box x={0.7} y={0.7} w={2.6} d={2.6} h={0.7} tone="denim" />
-      <Box x={1.2} y={0.4} w={2.6} d={2.6} h={0.7} z={0.85} tone="white" />
-      <Box x={0.7} y={0.7} w={2.6} d={2.6} h={0.7} z={1.7} tone="sky" />
-    </>
-  ),
-  /** Four stages, each smaller than the one before. */
-  stages: (
-    <>
-      <Box x={0.3} y={0.5} w={0.75} d={3} h={3.4} tone="sky" />
-      <Box x={1.2} y={0.5} w={0.75} d={3} h={2.4} tone="white" />
-      <Box x={2.1} y={0.5} w={0.75} d={3} h={1.5} tone="green" />
-      <Box x={3} y={0.5} w={0.75} d={3} h={0.7} tone="denim" />
-    </>
-  ),
-  flag: (
-    <>
-      <Shadow x={1.4} y={1.6} w={2.2} d={0.8} />
-      <Solid x={1.5} y={2.2} depth={0.25} face={c.white} side={c.mistDark} d="M0 0V-92h6V0Z" />
-      <Solid x={1.5} y={2.2} depth={0.25} face={c.denim} side={c.denimDark} d="M6 -92 50 -78 6 -62Z" />
-    </>
-  ),
-};
+type Drawing = { box: string; art: ReactNode };
+const cover = (art: ReactNode): Drawing => ({ box: "0 0 320 180", art });
 
-type Item = { at: [number, number]; height: number; tone: keyof typeof tones; object?: keyof typeof objects };
-
-/** Listed back to front, so nearer blocks cover the ones behind. */
 const scenes = {
-  home: [
-    { at: [0, 0], height: 4.6, tone: "green", object: "board" },
-    { at: [1, 0], height: 2.6, tone: "denim", object: "robot" },
-    { at: [0, 1], height: 2.6, tone: "sky", object: "pen" },
-    { at: [1, 1], height: 0.6, tone: "white", object: "chat" },
-  ],
-  /** Your work and Claude, side by side. */
-  personal: [
-    { at: [0, 0], height: 1.4, tone: "green", object: "robot" },
-    { at: [0, 1], height: 1.4, tone: "sky", object: "pen" },
-  ],
-  /** Process, CRM, AI: the same order and colors as the three parts on the page. */
-  business: [
-    { at: [0, 0], height: 4.2, tone: "denim", object: "robot" },
-    { at: [0, 1], height: 2.4, tone: "green", object: "board" },
-    { at: [0, 2], height: 0.6, tone: "sky", object: "pen" },
-  ],
-  /** One small block per job, keyed by the role ids in content/tasks.ts */
-  "giao-vien": [{ at: [0, 0], height: 0, tone: "green", object: "board" }],
-  "van-phong": [{ at: [0, 0], height: 0, tone: "sky", object: "pen" }],
-  "chuyen-gia": [{ at: [0, 0], height: 0, tone: "white", object: "chat" }],
+  home: {
+    box: "0 0 548 390",
+    art: (
+      <>
+        <path className="scene-line" pathLength={1} d={homeLine} />
+        {stack.map(([col, row, mark], i) => (
+          <g key={i} transform={`translate(${340 + col * 68} ${357.5 - row * 68})`}>
+            <g className="scene-block" style={{ animationDelay: `${700 + i * 110}ms` }}>
+              <Sq x={0} y={0} s={62} solid={!mark} />
+              <path d={mark ?? "M0 -46v-20M-40 -38l-12 -14M40 -38l12 -14"} />
+            </g>
+          </g>
+        ))}
+      </>
+    ),
+  },
+  /** Things on the desk of someone who does not work in tech. */
+  personal: {
+    box: "0 0 400 290",
+    art: (
+      <>
+        <g transform="rotate(-7 105 160)">
+          <rect x="34" y="52" width="142" height="196" rx="14" />
+          <path d="M58 86h58M58 116h94M58 138h94M58 160h70M58 196l9 9 17 -19M58 224h94M98 198h54" />
+        </g>
+        <g transform="rotate(4 285 190)">
+          <rect x="188" y="122" width="194" height="136" rx="14" fill="var(--color-paper)" />
+          <path d="M188 156H382M188 190H382M188 224H382M236.5 122V258M285 122V258M333.5 122V258" />
+          <rect x="285" y="190" width="48.5" height="34" fill={green} />
+        </g>
+        <g transform="rotate(6 262 62)">
+          <path d="M224 18h76a10 10 0 0 1 10 10v50l-24 24h-62a10 10 0 0 1 -10 -10V28a10 10 0 0 1 10 -10ZM310 78h-14a10 10 0 0 0 -10 10v14" fill="var(--color-paper)" />
+          <path d="M232 42h58M232 60h40" />
+        </g>
+      </>
+    ),
+  },
+  /** Leads from three places join one process, and every step can be counted. */
+  business: {
+    box: "0 0 440 320",
+    art: (
+      <>
+        <path d="M38 34C110 34 100 100 172 100M38 100H176M38 166C110 166 100 100 172 100M232 100H252M308 100H328M384 100H424M416 92l8 8 -8 8" />
+        <circle cx="26" cy="34" r="12" /><circle cx="26" cy="100" r="12" /><circle cx="26" cy="166" r="12" />
+        <Sq x={204} y={100} s={56} /><Sq x={280} y={100} s={56} /><Sq x={356} y={100} s={56} solid />
+        <path d="M192 100h24M192 90h24M192 110h14M269 101l8 8 15 -17" />
+        <path d="M204 140V252M280 140V222M356 140V188" strokeDasharray="1 8" />
+        <path d="M160 306H424M182 306V272a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306M258 306V242a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306M334 306V208a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306" />
+      </>
+    ),
+  },
+
+  /** One for each job, keyed by the id in content/tasks.ts. */
+  "giao-vien": {
+    box: "0 0 190 144",
+    art: (
+      <>
+        <rect x="8" y="10" width="174" height="98" rx="12" />
+        <path d="M58 108L44 138M132 108L146 138M30 84L54 38 78 84ZM98 40h58M98 58h36" />
+        <Sq x={144} y={83} s={24} solid />
+      </>
+    ),
+  },
+  "van-phong": {
+    box: "0 0 190 144",
+    art: (
+      <>
+        <rect x="28" y="12" width="134" height="96" rx="12" />
+        <path d="M6 126H184M14 126a10 10 0 0 0 10 10H166a10 10 0 0 0 10 -10M28 44H162M28 76H162M72.5 12V108M117.5 12V108" />
+        <rect x="72.5" y="44" width="45" height="32" fill={green} />
+      </>
+    ),
+  },
+  "chuyen-gia": {
+    box: "0 0 190 144",
+    art: (
+      <>
+        <rect x="16" y="8" width="102" height="128" rx="12" />
+        <path d="M36 34h36M36 54h62M36 70h62M36 86h40M36 114c8 -14 14 -12 11 -3s7 6 11 0 6 4 14 0M142 52h28a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-12l-14 14v-14h-2a12 12 0 0 1 -12 -12V64a12 12 0 0 1 12 -12Z" />
+        <Sq x={156} y={76} s={22} solid />
+      </>
+    ),
+  },
 
   /** Article covers, keyed by the folder name in content/articles. An article without one gets `article`. */
-  article: [{ at: [0, 0], height: 0.4, tone: "sky", object: "pen" }],
-  "what-not-to-share": [
-    { at: [0, 0], height: 1.6, tone: "denim", object: "lock" },
-    { at: [0, 1], height: 0.4, tone: "white", object: "pen" },
-  ],
-  "four-parts-of-a-prompt": [
-    { at: [0, 0], height: 1.8, tone: "green" },
-    { at: [1, 0], height: 1.2, tone: "denim" },
-    { at: [0, 1], height: 1.2, tone: "sky" },
-    { at: [1, 1], height: 0.6, tone: "white", object: "chat" },
-  ],
-  "what-to-automate-first": [
-    { at: [0, 0], height: 0.4, tone: "white" },
-    { at: [0, 1], height: 2.2, tone: "green", object: "flag" },
-    { at: [0, 2], height: 0.4, tone: "white" },
-  ],
-  "ai-agents-where-to-start": [
-    { at: [0, 0], height: 1.8, tone: "denim", object: "robot" },
-    { at: [0, 1], height: 0.6, tone: "sky", object: "mail" },
-  ],
-  "content-week-with-ai": [
-    { at: [0, 0], height: 1.4, tone: "green", object: "calendar" },
-    { at: [0, 1], height: 0.6, tone: "sky", object: "pen" },
-  ],
-  "crm-unclear-process": [{ at: [0, 0], height: 0.4, tone: "green", object: "records" }],
-  "pipeline-stage-definitions": [{ at: [0, 0], height: 0.4, tone: "white", object: "stages" }],
-  "sales-call-prep-with-claude": [
-    { at: [0, 0], height: 1.4, tone: "green", object: "search" },
-    { at: [0, 1], height: 0.6, tone: "white", object: "chat" },
-  ],
-} satisfies Record<string, Item[]>;
+  article: cover(<><rect x="104" y="28" width="112" height="124" rx="14" /><Sq x={140} y={62} s={34} solid /><path d="M170 54h26M170 68h16M124 98h72M124 114h72M124 130h44" /></>),
+  /** What is inside the rings stays inside. */
+  "what-not-to-share": cover(
+    <>
+      <path d="M54 52H122M40 71H122M62 90H122M46 109H122M58 128H122" />
+      {[52, 71, 90, 109, 128].map((y) => <Dot key={y} x={122} y={y} />)}
+      <Sq x={196} y={90} s={118} /><Sq x={196} y={90} s={84} /><Sq x={196} y={90} s={52} /><Sq x={196} y={90} s={22} solid />
+    </>,
+  ),
+  "four-parts-of-a-prompt": cover(
+    <>
+      <Sq x={133} y={63} s={48} /><Sq x={187} y={63} s={48} /><Sq x={133} y={117} s={48} /><Sq x={195} y={125} s={48} solid />
+      <path d="M121 55h24M121 63h24M121 71h14M175 57h24M175 69h16M123 117l7 7 14 -14" />
+    </>,
+  ),
+  "what-to-automate-first": cover(
+    <>
+      <path d="M50 90H110C150 90 150 40 196 40H229M110 90C150 90 150 140 196 140H229M110 90H224" />
+      <Dot x={50} y={90} r={5} />
+      <Sq x={241} y={40} s={24} /><Sq x={241} y={140} s={24} /><Sq x={241} y={90} s={34} solid />
+    </>,
+  ),
+  /** One piece of work leaves the pile and runs in its own loop. */
+  "ai-agents-where-to-start": cover(
+    <>
+      {[0, 1, 2].flatMap((r) => [0, 1, 2].map((col) => <Sq key={`${r}${col}`} x={56 + col * 28} y={62 + r * 28} s={20} strokeDasharray={r === 1 && col === 2 ? "2 5" : undefined} />))}
+      <path d="M126 90H164M157 83l7 7 -7 7M252 84l8 8 8 -8" />
+      <circle cx="216" cy="90" r="44" />
+      <Sq x={216} y={90} s={30} solid />
+    </>,
+  ),
+  /** Seven days. */
+  "content-week-with-ai": cover(
+    <>
+      <path d="M40 90C40 90 40 90 40 90S66 124 80 124S106 108.7 120 90S146 56 160 56S186 71.3 200 90S226 124 240 124S266 108.7 280 90" />
+      {[90, 124, 90, 56, 90, 124, 90].map((y, i) => <Sq key={i} x={40 + i * 40} y={y} s={i === 3 ? 28 : 18} solid={i === 3} {...(i === 3 ? {} : { fill: "var(--cover)" })} />)}
+    </>,
+  ),
+  "crm-unclear-process": cover(<><path d={crmLine} /><path d="M278 82l8 8 -8 8" /><Sq x={212} y={90} s={30} solid /></>),
+  "pipeline-stage-definitions": cover(
+    <>
+      <path d="M48 46H104V76H160V106H216V136H276" />
+      <Sq x={76} y={33} s={20} /><Sq x={132} y={63} s={20} /><Sq x={188} y={93} s={20} /><Sq x={246} y={121} s={26} solid />
+    </>,
+  ),
+  "sales-call-prep-with-claude": cover(
+    <>
+      <path d="M76 34H176a16 16 0 0 1 16 16V94a16 16 0 0 1 -16 16H108L88 128V110H76a16 16 0 0 1 -16 -16V50a16 16 0 0 1 16 -16ZM152 64H244a16 16 0 0 1 16 16V122a16 16 0 0 1 -16 16H236V154L216 138H152a16 16 0 0 1 -16 -16V80a16 16 0 0 1 16 -16Z" />
+      <path d="M78 56H116M78 72H104M212 100H238M206 116H238" />
+      <Sq x={164} y={87} s={26} solid />
+    </>,
+  ),
+} satisfies Record<string, Drawing>;
 
 export type SceneName = keyof typeof scenes;
 export const isScene = (name: string): name is SceneName => name in scenes;
 
-function Block({ height, tone }: { height: number; tone: keyof typeof tones }) {
-  const color = tones[tone];
-  const [l, b, r, t] = [at(0, SIZE), at(SIZE, SIZE), at(SIZE, 0), at(0, 0)];
-  const drop = ([x, y]: readonly [number, number]) => [x, y + height * U + 30] as const;
+export function Scene({ name, className = "" }: { name: SceneName; className?: string }) {
   return (
-    <>
-      <polygon points={points([l, b, drop(b), drop(l)])} fill={color.left} />
-      <polygon points={points([b, r, drop(r), drop(b)])} fill={color.right} />
-      <polygon points={points([t, r, b, l])} fill={color.top} />
-    </>
-  );
-}
-
-export function Scene({ name, className }: { name: SceneName; className?: string }) {
-  const placed = (scenes[name] as Item[]).map((b) => {
-    const [x, y] = at(b.at[0] * (SIZE + 1), b.at[1] * (SIZE + 1));
-    return { ...b, x, y: y - b.height * U, ground: y };
-  });
-  // An object stands up to 88px above its block, and a block is 160px wide.
-  const left = Math.min(...placed.map((b) => b.x)) - 82;
-  const right = Math.max(...placed.map((b) => b.x)) + 82;
-  const top = Math.min(...placed.map((b) => b.y - (b.object ? 88 : 2)));
-  const bottom = Math.max(...placed.map((b) => b.ground)) + 124;
-  return (
-    <svg viewBox={[left, top, right - left, bottom - top].map(f).join(" ")} aria-hidden="true" className={className}>
-      {placed.map((b, i) => (
-        <g key={i} transform={`translate(${f(b.x)} ${f(b.y)})`}>
-          <g className="scene-block" style={{ animationDelay: `${i * 90}ms` }}><Block height={b.height} tone={b.tone} />{b.object && objects[b.object]}</g>
-        </g>
-      ))}
+    <svg viewBox={scenes[name].box} aria-hidden="true" fill="none" stroke={line} strokeLinecap="round" strokeLinejoin="round" className={`line-art ${className}`}>
+      {scenes[name].art}
     </svg>
   );
 }

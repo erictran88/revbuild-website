@@ -17,7 +17,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
   const locale = await getLocale(params);
   return (
     <div lang="vi">
-      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="business" className="mr-6 h-80 w-auto" />}>
+      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="business" className="h-80 w-auto" />}>
         <a href="#gui" className={buttonClass("primary", "mt-8")}>{t.button}</a>
       </PageHeader>
 

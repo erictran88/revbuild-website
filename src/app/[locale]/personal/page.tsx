@@ -18,7 +18,7 @@ export default async function PersonalPage({ params }: PageProps<"/[locale]/pers
   const locale = await getLocale(params);
   return (
     <div lang="vi">
-      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="personal" className="mr-10 h-72 w-auto" />}>
+      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="personal" className="h-72 w-auto" />}>
         <a href="#gui" className={buttonClass("primary", "mt-8")}>{t.button}</a>
       </PageHeader>
 
@@ -29,7 +29,7 @@ export default async function PersonalPage({ params }: PageProps<"/[locale]/pers
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {roles.filter((r) => r.audience === "individual").map((r) => (
               <div key={r.id} className="rounded-lg bg-paper p-6 sm:p-8">
-                {isScene(r.id) && <Scene name={r.id} className="-ml-2 h-36 w-auto" />}
+                {isScene(r.id) && <Scene name={r.id} className="h-32 w-auto" />}
                 <h3 className="wide mt-5 text-2xl first-letter:uppercase">{r.label}</h3>
                 <ul className="mt-3">
                   {r.tasks.map((x) => (

@@ -29,10 +29,10 @@ export function CopyPrompt({ id, text, locale, heading }: { id: string; text: st
 
   const buttons = (
     <div className="flex flex-wrap gap-3">
-      <a href={`https://claude.ai/new?q=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => trackEvent("prompt_open", { prompt: id })} className={buttonClass()}>
+      <a href={`https://claude.ai/new?q=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => trackEvent("prompt_open", { prompt: id })} className={buttonClass("primary", "max-sm:px-4")}>
         {t.open}<span className="sr-only"> ({t.newTab})</span>
       </a>
-      <button type="button" onClick={copy} className={buttonClass("outline", "cursor-pointer")}>{t.copy}</button>
+      <button type="button" onClick={copy} className={buttonClass("outline", "cursor-pointer max-sm:px-4")}>{t.copy}</button>
     </div>
   );
 

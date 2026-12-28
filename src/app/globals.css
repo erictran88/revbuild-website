@@ -160,13 +160,18 @@
   .wash { background: linear-gradient(115deg, #d9e7f8 20%, #e4eff0 60%, #dff0d5); }
 
   .hero { display: grid; padding-top: clamp(1.5rem, 2vw, 1.75rem); }
-  .scene { width: min(100%, 15.5rem); margin: 1.25rem auto -2.25rem; }
+  /* Lines keep the same weight at every size. The homepage line is drawn on, which needs a scaling stroke. */
+  .line-art { stroke-width: 2.25; }
+  .line-art:not(.scene) * { vector-effect: non-scaling-stroke; }
+  /* The drawing stands on the card below it. */
+  .scene { width: min(100%, 17rem); margin: 1.5rem 0 0 auto; stroke-width: 3.5; }
   @media (min-width: 48rem) {
     .hero { grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center; }
-    .scene { width: min(100%, 20.5rem); margin: 0 auto -2.25rem; }
+    .hero > div { padding-bottom: 1.75rem; }
+    .scene { width: min(100%, 32rem); margin: 0 1.5rem 0 auto; align-self: end; stroke-width: 2.5; }
   }
 
-  /* One sentence with two choices, and its answer. It covers the foot of the drawing. */
+  /* One sentence with two choices, and its answer. */
   .finder { position: relative; padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.375rem, 3vw, 2.25rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
   .finder-sentence { font-size: clamp(1.4375rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.75; text-wrap: wrap; }
   .choice { position: relative; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.125em 0.5em 0.2em; border-radius: var(--radius-sm); background: var(--color-sky-tint); color: var(--color-accent); line-height: 1.3; white-space: nowrap; transition: background 0.15s; }
@@ -199,13 +204,14 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .scene-block { animation: land 0.7s var(--ease-snap) both; }
-    .cover .scene-block { animation: none; }
+    .scene-line { stroke-dasharray: 1; animation: draw 1.1s ease-in-out both; }
+    .scene-block { animation: land 0.5s var(--ease-snap) both; }
     .finder-answer { animation: settle 0.3s var(--ease-snap); }
   }
 }
 
 @keyframes land { from { opacity: 0; transform: translateY(-3rem); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes header-line { from { border-color: transparent; } }
 @keyframes settle { from { opacity: 0; transform: translateY(0.75rem); } }
 

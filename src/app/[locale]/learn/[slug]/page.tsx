@@ -124,7 +124,7 @@ export default async function ArticlePage({ params }: Props) {
                   <ul className="mt-4 space-y-5">
                     {next.map((i) => (
                       <li key={i.id} className="group relative grid grid-cols-[6.5rem_1fr] items-center gap-4">
-                        <Cover id={i.id} audience={i.audience} image={i.cover} className="rounded-sm" />
+                        <Cover id={i.id} audience={i.audience} image={i.cover} className="rounded-sm [&_.line-art]:[stroke-width:1.25]" />
                         <Link href={i.href!} className="leading-snug font-medium decoration-accent decoration-2 underline-offset-4 before:absolute before:inset-0 group-hover:underline">{i.title}</Link>
                       </li>
                     ))}
