@@ -37,7 +37,7 @@ export function getLibrary(locale: Locale): LibraryItem[] {
     ...ebooks.map((e) => ({ ...e, kind: "ebook" as const, href: `${contact}?ebook=${e.id}` })),
     // Prompts are written in Vietnamese only.
     ...(locale !== "vi" ? [] : [
-      ...tasks.map((t) => ({ id: t.id, kind: "prompt" as const, audience: t.role.audience, topic: capital(t.role.label), title: t.title, text: "", prompt: t.prompt })),
+      ...tasks.map((t) => ({ id: t.id, kind: "prompt" as const, audience: t.role.audience, topic: capital(t.role.label), title: t.title, text: t.use, prompt: t.prompt })),
       ...salesPrompts.map((p) => ({ id: p.id, kind: "prompt" as const, audience: "business" as const, topic: libraryUi[locale].salesTopic, title: p.title, text: p.use, prompt: p.text })),
     ]),
   ];

@@ -33,7 +33,7 @@ export const businessPage = {
     title: "Tư vấn quy trình bán hàng, CRM và AI cho doanh nghiệp SME",
     description: "Xây quy trình Sales và Marketing rõ ràng trước, rồi đưa CRM và AI vào đúng chỗ. Buổi trao đổi đầu dài 30 phút, miễn phí.",
   },
-  headline: "Quy trình bán hàng rõ trước, CRM và AI theo\u00a0sau",
+  headline: "Quy trình bán hàng rõ\u00a0trước, CRM và AI theo\u00a0sau",
   intro: "Dành cho doanh nghiệp SME muốn đội bán hàng làm cùng một cách, và người quản lý thấy rõ việc gì đang diễn ra.",
   button: "Trao đổi 30 phút, miễn phí",
   pains: {

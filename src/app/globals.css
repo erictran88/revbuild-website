@@ -159,22 +159,22 @@
   /* The one gradient on the site: a panel, never a page background. */
   .wash { background: linear-gradient(115deg, #d9e7f8 20%, #e4eff0 60%, #dff0d5); }
 
-  .hero { display: grid; padding-top: clamp(2.25rem, 4vw, 3rem); }
+  .hero { display: grid; padding-top: clamp(1.5rem, 2vw, 1.75rem); }
   .scene { width: min(100%, 15.5rem); margin: 1.25rem auto -2.25rem; }
   @media (min-width: 48rem) {
     .hero { grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center; }
-    .scene { width: min(100%, 25rem); margin: 0 auto -2.75rem; }
+    .scene { width: min(100%, 20.5rem); margin: 0 auto -2.25rem; }
   }
 
   /* One sentence with two choices, and its answer. It covers the foot of the drawing. */
-  .finder { position: relative; padding: clamp(1.375rem, 3vw, 2.375rem) clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
+  .finder { position: relative; padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.375rem, 3vw, 2.25rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
   .finder-sentence { font-size: clamp(1.4375rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.75; text-wrap: wrap; }
   .choice { position: relative; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.125em 0.5em 0.2em; border-radius: var(--radius-sm); background: var(--color-sky-tint); color: var(--color-accent); line-height: 1.3; white-space: nowrap; transition: background 0.15s; }
   .choice:hover { background: var(--color-sky); }
   .choice:has(:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
   .choice svg { width: 0.6em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .choice select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; color: var(--color-ink); }
-  .finder-answer { display: grid; gap: 2.25rem; margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--color-line); }
+  .finder-answer { display: grid; gap: 2.25rem; margin-top: 1.125rem; padding-top: 1.625rem; border-top: 1px solid var(--color-line); }
   @media (min-width: 48rem) { .finder-answer { grid-template-columns: 1.3fr 1fr; } .finder-answer > :last-child { grid-column: 1 / -1; } }
   @media (min-width: 64rem) { .finder-answer { grid-template-columns: 1.45fr 1.1fr 0.9fr; } .finder-answer > :last-child { grid-column: auto; align-self: start; } }
 

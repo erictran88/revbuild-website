@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { businessPage as t } from "@content/pages/consulting";
 import { AskPanel } from "@/components/ask-panel";
 import { buttonClass } from "@/components/button";
-import { IsoScene } from "@/components/iso";
 import { PageHeader } from "@/components/page-header";
+import { Scene } from "@/components/scene";
 import { pageMetadata } from "@/lib/metadata";
 import { getLocale } from "@/lib/page";
 
@@ -17,7 +17,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
   const locale = await getLocale(params);
   return (
     <div lang="vi">
-      <PageHeader title={t.headline} intro={t.intro} picture={<IsoScene name="system" className="mr-6 h-60 w-auto" />}>
+      <PageHeader title={t.headline} intro={t.intro} picture={<Scene name="business" className="mr-6 h-80 w-auto" />}>
         <a href="#gui" className={buttonClass("primary", "mt-8")}>{t.button}</a>
       </PageHeader>
 

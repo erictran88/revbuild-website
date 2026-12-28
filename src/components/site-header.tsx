@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { contactNav, cta, mainNav } from "@content/navigation";
+import { cta, mainNav } from "@content/navigation";
 import { ui } from "@content/ui";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
@@ -35,7 +35,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [open]);
 
-  const links = [...pages, contactNav].map((item) => {
+  const links = pages.map((item) => {
     const href = localePath(locale, item.href);
     return { href, label: item.label[locale], active: pathname === href || pathname.startsWith(`${href}/`) };
   });

@@ -63,11 +63,13 @@ test("the header leads to each part of the site", async ({ page, viewport }) => 
   await expect(page).toHaveURL(/\/vi\/contact$/);
 });
 
-test("the sentence on the homepage answers each job and each pain", async ({ page, context }) => {
+test("the sentence on the homepage answers each job and each pain", async ({ page, context, viewport }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/vi");
   const finder = page.locator(".finder");
   await expect(finder.locator("ol > li")).toHaveCount(5);
+  // The copy button is worth more than anything else on this page: no scrolling to reach it.
+  if (viewport!.width >= 1024) await expect(finder.getByRole("button", { name: "Chép mẫu" })).toBeInViewport({ ratio: 1 });
   await page.getByLabel("Nghề của bạn").selectOption("nhân viên văn phòng");
   await expect(finder).toContainText("Viết báo cáo tuần gửi");
   await page.getByLabel("Việc đang vướng").selectOption("gộp bảng tính");

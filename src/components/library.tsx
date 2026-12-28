@@ -91,7 +91,7 @@ export function LibraryRow({ item, locale }: { item: LibraryItem; locale: Locale
   const title = "text-left before:absolute before:inset-0 decoration-accent decoration-2 underline-offset-[0.25em] group-hover:underline";
   return (
     <li className="border-t border-line py-5">
-      <div className="group relative grid grid-cols-[4rem_1fr] items-center gap-5">
+      <div className="group relative grid grid-cols-[4rem_1fr_1.25rem] items-center gap-x-5">
         <span className={`grid size-16 place-items-center rounded-sm ${tiles[item.kind]}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-none stroke-ink" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={icons[item.kind]} /></svg>
         </span>
@@ -106,6 +106,8 @@ export function LibraryRow({ item, locale }: { item: LibraryItem; locale: Locale
           </h3>
           {item.text && <p className="mt-1 text-base leading-snug text-muted">{item.text}</p>}
         </div>
+        {/* An arrow leads to a page, a plus opens in place. */}
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-accent" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={item.prompt ? (open ? "M5 12h14" : "M12 5v14M5 12h14") : "M5 12h14M13 6l6 6-6 6"} /></svg>
       </div>
       {item.prompt && <div hidden={!open} className="mt-5 rounded-sm bg-paper p-5 sm:ml-[5.25rem]"><CopyPrompt id={item.id} text={item.prompt} locale={locale} /></div>}
     </li>

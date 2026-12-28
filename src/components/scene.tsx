@@ -45,16 +45,6 @@ const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 
 const rect = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
 
-/** A person: round head, simple body. */
-function Person({ x, y, face, side }: { x: number; y: number; face: string; side: string }) {
-  return (
-    <>
-      <Solid x={x} y={y} depth={0.75} face={face} side={side} d="M0 0V-26a13 13 0 0 1 26 0V0Z" />
-      <Solid x={x} y={y - 0.05} depth={0.65} face={face} side={side} d={circle(13, -51, 11)} />
-    </>
-  );
-}
-
 const objects = {
   board: (
     <>
@@ -70,7 +60,7 @@ const objects = {
   chat: (
     <>
       <Shadow x={0.5} y={0.7} w={3} d={0.9} />
-      <Solid x={1.3} y={1.6} face={c.denim} side={c.denimDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
+      <Solid x={1.3} y={1.6} face={c.blue} side={c.blueDark} d={`${rect(0, -88, 56, 38, 10)}M36 -52l12 14v-16Z`} />
       <Solid x={0.35} y={2.9} face={c.green} side={c.greenDark} d={`${rect(0, -62, 66, 44, 11)}M12 -20v18l18 -18Z`}>
         <path d="M14 -48h38M14 -34h24" stroke={c.denimDark} strokeWidth="5.5" strokeLinecap="round" />
       </Solid>
@@ -85,28 +75,49 @@ const objects = {
       <Solid x={1.9} y={3} depth={0.55} face={c.green} side={c.greenDark} d="M0 -2 3 -18 39 -60 52 -49 16 -7Z"><path d="M0 -2 3 -18 16 -7Z" fill={c.white} /><path d="M33 -53 39 -60 52 -49 46 -42Z" fill={c.blue} /></Solid>
     </>
   ),
-  chip: (
+  robot: (
     <>
-      <Shadow x={0.3} y={1.4} w={3.5} d={1.1} />
-      <Solid x={2.75} y={1.4} depth={0.25} face={c.white} side={c.mistDark} d="M12 0V-108h5V0Z" />
-      <Solid x={2.75} y={1.4} depth={0.25} face={c.green} side={c.greenDark} d="M17 -108 54 -97 17 -82Z" />
-      <Person x={2.55} y={2.6} face={c.blue} side={c.blueDark} />
-      <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.green} /></Solid>
-      <Solid x={0.2} y={2.1} depth={0.2} face={c.green} side={c.greenDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
-      <Solid x={0.2} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={rect(0, -74, 50, 36, 9)}>
-        <path d={rect(7, -66, 36, 20, 7)} fill={c.ink} /><path d={`${circle(18, -56, 4)}${circle(32, -56, 4)}`} fill={c.green} />
-      </Solid>
+      <Shadow x={0.7} y={1.2} w={3} d={1.5} />
+      <g transform="translate(0 46) scale(1.3) translate(0 -46)">
+        <Solid x={0.95} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={`${rect(8, -34, 34, 30, 6)}M12 -6h9v6h-9ZM29 -6h9v6h-9Z`}><path d={circle(25, -20, 5)} fill={c.green} /></Solid>
+        <Solid x={0.95} y={2.1} depth={0.2} face={c.blue} side={c.blueDark} d={`M23 -86h4v14h-4Z${circle(25, -88, 5.5)}`} />
+        <Solid x={0.95} y={2.6} depth={1.1} face={c.white} side={c.mistDark} d={rect(0, -74, 50, 36, 9)}>
+          <path d={rect(7, -66, 36, 20, 7)} fill={c.ink} /><path d={`${circle(18, -56, 4)}${circle(32, -56, 4)}`} fill={c.green} />
+        </Solid>
+      </g>
     </>
   ),
 };
 
-/** Back to front, so nearer blocks cover the ones behind. */
-const blocks = [
-  { at: [0, 0], height: 4.6, tone: "green", object: "board" },
-  { at: [1, 0], height: 2.6, tone: "denim", object: "chip" },
-  { at: [0, 1], height: 2.6, tone: "sky", object: "pen" },
-  { at: [1, 1], height: 0.6, tone: "white", object: "chat" },
-] as const;
+type Item = { at: [number, number]; height: number; tone: keyof typeof tones; object: keyof typeof objects };
+
+/** Listed back to front, so nearer blocks cover the ones behind. */
+const scenes = {
+  home: [
+    { at: [0, 0], height: 4.6, tone: "green", object: "board" },
+    { at: [1, 0], height: 2.6, tone: "denim", object: "robot" },
+    { at: [0, 1], height: 2.6, tone: "sky", object: "pen" },
+    { at: [1, 1], height: 0.6, tone: "white", object: "chat" },
+  ],
+  /** Your work and Claude, side by side. */
+  personal: [
+    { at: [0, 0], height: 1.4, tone: "green", object: "robot" },
+    { at: [0, 1], height: 1.4, tone: "sky", object: "pen" },
+  ],
+  /** Process, CRM, AI: the same order and colors as the three parts on the page. */
+  business: [
+    { at: [0, 0], height: 4.2, tone: "denim", object: "robot" },
+    { at: [0, 1], height: 2.4, tone: "green", object: "board" },
+    { at: [0, 2], height: 0.6, tone: "sky", object: "pen" },
+  ],
+  /** One small block per job, keyed by the role ids in content/tasks.ts */
+  "giao-vien": [{ at: [0, 0], height: 0, tone: "green", object: "board" }],
+  "van-phong": [{ at: [0, 0], height: 0, tone: "sky", object: "pen" }],
+  "chuyen-gia": [{ at: [0, 0], height: 0, tone: "white", object: "chat" }],
+} satisfies Record<string, Item[]>;
+
+export type SceneName = keyof typeof scenes;
+export const isScene = (name: string): name is SceneName => name in scenes;
 
 function Block({ height, tone }: { height: number; tone: keyof typeof tones }) {
   const color = tones[tone];
@@ -121,17 +132,23 @@ function Block({ height, tone }: { height: number; tone: keyof typeof tones }) {
   );
 }
 
-export function Scene({ className }: { className?: string }) {
+export function Scene({ name, className }: { name: SceneName; className?: string }) {
+  const placed = (scenes[name] as Item[]).map((b) => {
+    const [x, y] = at(b.at[0] * (SIZE + 1), b.at[1] * (SIZE + 1));
+    return { ...b, x, y: y - b.height * U, ground: y };
+  });
+  // The tallest object stands 100px above its block, and a block is 160px wide.
+  const left = Math.min(...placed.map((b) => b.x)) - 82;
+  const right = Math.max(...placed.map((b) => b.x)) + 82;
+  const top = Math.min(...placed.map((b) => b.y)) - 88;
+  const bottom = Math.max(...placed.map((b) => b.ground)) + 124;
   return (
-    <svg viewBox="-190 -205 380 428" aria-hidden="true" className={className}>
-      {blocks.map((b, i) => {
-        const [x, y] = at(b.at[0] * (SIZE + 1), b.at[1] * (SIZE + 1));
-        return (
-          <g key={b.object} transform={`translate(${f(x)} ${f(y - b.height * U)})`}>
-            <g className="scene-block" style={{ animationDelay: `${i * 90}ms` }}><Block height={b.height} tone={b.tone} />{objects[b.object]}</g>
-          </g>
-        );
-      })}
+    <svg viewBox={[left, top, right - left, bottom - top].map(f).join(" ")} aria-hidden="true" className={className}>
+      {placed.map((b, i) => (
+        <g key={b.object} transform={`translate(${f(b.x)} ${f(b.y)})`}>
+          <g className="scene-block" style={{ animationDelay: `${i * 90}ms` }}><Block height={b.height} tone={b.tone} />{objects[b.object]}</g>
+        </g>
+      ))}
     </svg>
   );
 }

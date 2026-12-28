@@ -38,7 +38,7 @@ const vi: HomeContent = {
     roleLabel: "Nghề của bạn",
     taskLabel: "Việc đang vướng",
     prompt: "Chép mẫu này cho Claude",
-    pasteInto: "Dán vào ô chat của Claude. Chưa có tài khoản?",
+    pasteInto: "Chưa có tài khoản?",
     signUp: "Tạo miễn phí",
     split: "Ai làm phần nào",
     you: "Bạn",

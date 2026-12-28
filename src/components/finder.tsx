@@ -64,9 +64,17 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
       </p>
       <div key={id} className="finder-answer">
         <section>
-          <h2 className="font-semibold">{t.prompt}</h2>
-          <p className="mb-4 text-sm text-muted">{t.pasteInto} <a href="https://claude.ai" rel="noopener" className="link-line text-ink">{t.signUp}</a></p>
-          <CopyPrompt id={id} text={task.prompt} locale={locale} />
+          <CopyPrompt
+            id={id}
+            text={task.prompt}
+            locale={locale}
+            heading={
+              <div>
+                <h2 className="font-semibold">{t.prompt}</h2>
+                <p className="text-sm text-muted">{t.pasteInto} <a href="https://claude.ai" rel="noopener" className="link-line text-ink">{t.signUp}</a></p>
+              </div>
+            }
+          />
         </section>
         <section>
           <h2 className="mb-3 font-semibold">{t.split}</h2>

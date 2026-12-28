@@ -203,7 +203,7 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 - **Khung nội dung** rộng tối đa 1280px (`wrap`), lề hai bên khoảng 80px trên màn hình 1440.
 - Không đổ bóng, không tiêu đề hai màu.
 - **Logo** là chữ R ghép từ ba khối: `src/components/logo.tsx`, `src/app/icon.svg`. File để dùng ngoài web nằm trong `brand/`. Chỗ nhỏ hơn 100px chiều ngang thì chỉ dùng biểu tượng.
-- **Hình vẽ** là khối 3D dựng bằng code: `src/components/scene.tsx` (trang chủ) và `src/components/iso.tsx` (trang con).
+- **Hình vẽ** là khối 3D dựng bằng code: `src/components/scene.tsx` (trang đang mở; mỗi khối mang một vật: bảng, tài liệu, robot, bong bóng chat) và `src/components/iso.tsx` (trang đang ẩn).
 
 Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng màu mặc định của Tailwind đã bị gỡ, nên chỉ dùng được màu của thương hiệu.
 

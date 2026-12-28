@@ -34,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <h1 className="wide text-display">{t.hero.title}</h1>
               <p className="mt-5 max-w-[31rem] text-lead">{t.hero.text}</p>
             </div>
-            <Scene className="scene" />
+            <Scene name="home" className="scene" />
           </div>
           <Finder locale={locale} articles={articles} />
         </div>
