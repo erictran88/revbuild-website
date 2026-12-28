@@ -1,11 +1,11 @@
 ---
 title: "Tự động hóa việc gì trước? Ba câu hỏi để chọn"
 slug: tu-dong-hoa-viec-gi-truoc
-description: "Cách xếp thứ tự ưu tiên khi doanh nghiệp có quá nhiều việc muốn tự động hóa."
+description: "Cách chọn việc đầu tiên khi bạn có quá nhiều việc lặp lại mỗi tuần."
 category: productivity
 tags: [tự động hóa, quy trình]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Danh sách việc muốn tự động hóa thường dài. Ba câu hỏi dưới đây giúp rút ngắn nó.
@@ -24,4 +24,4 @@ Mỗi luồng tự động cần một người chịu trách nhiệm. Nếu kh�
 
 ## Xếp hạng nhanh
 
-Chấm mỗi việc theo tần suất, mức ổn định và rủi ro. Chọn việc diễn ra nhiều, ít thay đổi và rủi ro thấp để làm trước. Kết quả đầu tiên không cần lớn, chỉ cần đội ngũ thấy nó chạy và tin vào nó.
+Chấm mỗi việc theo tần suất, mức ổn định và rủi ro. Chọn việc diễn ra nhiều, ít thay đổi và rủi ro thấp để làm trước. Kết quả đầu tiên không cần lớn, chỉ cần bạn thấy nó chạy và tin được nó.

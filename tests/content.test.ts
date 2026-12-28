@@ -8,11 +8,13 @@ import { contactForm } from "@content/contact-form";
 import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
 import { liveLocales } from "@content/launch";
-import { weeks } from "@content/roadmap";
+import { audiences } from "@content/library";
+import { roles, tasks } from "@content/tasks";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
 import { getArticles, getTranslation } from "@/lib/articles";
 import { locales, localePath, switchLocalePath } from "@/lib/i18n";
+import { getLibrary } from "@/lib/library";
 import { isLivePage } from "@/lib/live";
 import { formatVnd } from "@/lib/money";
 import { matches } from "@/lib/search";
@@ -69,15 +71,27 @@ describe("bilingual content", () => {
   });
 });
 
-describe("roadmap", () => {
-  it("has the six weeks and twelve prompts the homepage promises", () => {
-    expect(weeks.map((w) => w.phase)).toEqual([1, 1, 2, 2, 3, 3]);
-    for (const w of weeks) expect([w.sessions.length, w.prompts.length], w.tab).toEqual([2, 2]);
+describe("homepage tasks and library", () => {
+  it("lets every visitor finish the sentence and get a complete answer", () => {
+    expect(new Set(roles.map((r) => r.audience))).toEqual(new Set(["individual", "business"]));
+    for (const t of tasks) {
+      expect(t.id, "ids are used in links").toMatch(/^[a-z]+(-[a-z]+)*$/);
+      expect(t.steps.map((s) => s.who), t.id).toEqual(["you", "ai", "you", "ai", "you"]);
+      expect(t.prompt, t.id).toMatch(/\[[^\]]+\]/);
+      const article = getArticles("vi").find((a) => a.key === t.article);
+      if (t.article) expect(article?.placeholder, `${t.id} → ${t.article}`).toBe(false);
+    }
   });
-  it("gives every prompt its own id and something to fill in or act on", () => {
-    const prompts = weeks.flatMap((w) => w.prompts);
-    expect(new Set(prompts.map((p) => p.id)).size).toBe(prompts.length);
-    for (const p of prompts) expect(p.text.split("\n").length, p.id).toBeGreaterThanOrEqual(4);
+  it("has something for both audiences, and no id twice", () => {
+    const items = getLibrary("vi");
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    for (const audience of audiences)
+      for (const kind of ["article", "prompt"]) expect(items.filter((i) => i.audience === audience && i.kind === kind).length, `${audience} ${kind}`).toBeGreaterThanOrEqual(3);
+    for (const i of items) expect(i.href || i.prompt || i.kind === "video", i.id).toBeTruthy();
+    expect(getLibrary("en").some((i) => i.kind === "prompt")).toBe(false);
+  });
+  it("gives every prompt enough to act on", () => {
+    for (const i of getLibrary("vi")) if (i.prompt) expect(i.prompt.split("\n").length, i.id).toBeGreaterThanOrEqual(4);
   });
 });
 

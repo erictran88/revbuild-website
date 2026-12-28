@@ -72,7 +72,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         {label("inquiryType")}
         <select {...props("inquiryType")} required defaultValue="" onChange={(e) => setType(e.target.value)}>
           <option value="" disabled>{t.selectPrompt}</option>
-          <optgroup label={t.groups.individual}>{options(["public-workshop"])}</optgroup>
+          <optgroup label={t.groups.individual}>{options(["one-on-one", "public-workshop"])}</optgroup>
           <optgroup label={t.groups.business}>{options(businessInquiries)}</optgroup>
           <optgroup label={t.groups.other}>{options(["other"])}</optgroup>
         </select>

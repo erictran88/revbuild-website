@@ -3,19 +3,20 @@ import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { articleCategories } from "@content/articles/categories";
+import { articleCategories, audienceOf } from "@content/articles/categories";
 import { mainNav } from "@content/navigation";
 import { site } from "@content/site";
 import { ui } from "@content/ui";
-import { ArticleRow } from "@/components/article-row";
 import { ReadMarker } from "@/components/article-tools";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FinalCta } from "@/components/final-cta";
 import { JsonLd } from "@/components/json-ld";
+import { LibraryRow } from "@/components/library";
 import { SampleNotice } from "@/components/sample-tag";
-import { findBySlugInAnyLocale, getAllSlugs, getArticle, getArticles, getTranslation } from "@/lib/articles";
+import { findBySlugInAnyLocale, getAllSlugs, getArticle, getTranslation } from "@/lib/articles";
 import { siteUrl } from "@/lib/env";
 import { formatDate, localePath, locales } from "@/lib/i18n";
+import { getLibrary } from "@/lib/library";
 import { pageMetadata } from "@/lib/metadata";
 import { getLocale } from "@/lib/page";
 
@@ -63,8 +64,8 @@ export default async function ArticlePage({ params }: Props) {
   const { locale, article } = await load(params);
   const t = ui[locale];
   const url = `${siteUrl}${localePath(locale, `/learn/${article.slug}`)}`;
-  const others = getArticles(locale).filter((a) => a.key !== article.key);
-  const next = [...others.filter((a) => a.category === article.category), ...others.filter((a) => a.category !== article.category)].slice(0, 2);
+  const audience = audienceOf(article.category);
+  const next = getLibrary(locale).filter((i) => i.kind === "article" && i.audience === audience && i.id !== article.key).slice(0, 4);
   return (
     <>
       <article>
@@ -103,10 +104,10 @@ export default async function ArticlePage({ params }: Props) {
       {next.length > 0 && (
         <section className="wrap section-y">
           <h2 className="wide mb-8 text-section">{t.readNext}</h2>
-          {next.map((a) => <ArticleRow key={a.key} article={a} locale={locale} />)}
+          <ul className="grid gap-x-14 lg:grid-cols-2">{next.map((i) => <LibraryRow key={i.id} item={i} locale={locale} />)}</ul>
         </section>
       )}
-      <FinalCta locale={locale} kind={article.category === "business" || article.category === "sales" ? "project" : "workshop"} />
+      <FinalCta locale={locale} kind={audience === "business" ? "business" : "personal"} />
       {!article.placeholder && (
         <JsonLd
           data={{
@@ -118,7 +119,7 @@ export default async function ArticlePage({ params }: Props) {
             dateModified: article.updated ?? article.date,
             inLanguage: locale,
             mainEntityOfPage: url,
-            author: { "@type": "Person", name: article.author },
+            author: { "@type": article.author === site.name ? "Organization" : "Person", name: article.author },
             publisher: { "@type": "Organization", name: site.name, url: siteUrl },
           }}
         />

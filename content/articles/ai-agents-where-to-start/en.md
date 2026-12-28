@@ -5,7 +5,7 @@ description: "How to choose the first task to hand to an AI agent without launch
 category: business
 tags: [AI agents, workflow]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 “What can AI do?” has too many answers. A more useful question: what did your team repeat most often last week?

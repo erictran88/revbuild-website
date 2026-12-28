@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { contactNav, cta, homeNav, mainNav } from "@content/navigation";
+import { contactNav, cta, mainNav } from "@content/navigation";
 import { ui } from "@content/ui";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
@@ -35,7 +35,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [open]);
 
-  const links = [...homeNav, ...pages, contactNav].map((item) => {
+  const links = [...pages, contactNav].map((item) => {
     const href = localePath(locale, item.href);
     return { href, label: item.label[locale], active: pathname === href || pathname.startsWith(`${href}/`) };
   });
@@ -65,7 +65,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0">
           <LanguageSwitcher locale={locale} />
-          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-accent px-4 font-medium whitespace-nowrap text-white transition-colors hover:bg-ink sm:px-5"}>{cta.register[locale]}</a>
+          <a href={localePath(locale, "/contact")} data-event="consult_cta_click" className="inline-flex min-h-11 items-center rounded-sm bg-accent px-4 font-medium whitespace-nowrap text-white transition-colors hover:bg-ink sm:px-5">{cta.consult[locale]}</a>
           <button
             ref={toggleRef}
             type="button"

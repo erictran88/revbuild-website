@@ -4,57 +4,71 @@ type Section = { title: string; text: string };
 
 export type HomeContent = {
   seo: { title: string; description: string };
-  hero: Section & { primary: string; secondary: string };
-  weeks: Section & { week: string; session: string; result: string; prompts: string; copy: string; copied: string; selected: string };
-  split: Section & { you: string; ai: string; pick: string };
-  register: Section & {
-    /** Shown while nextPublicWorkshop (content/offers.ts) is empty. */
-    dateLater: string;
-    host: string;
-    labels: { fullName: string; phone: string; goal: string; consent: string };
-    submit: string;
-    success: { title: string; withDate: string; noDate: string };
+  hero: Section;
+  finder: {
+    /** The sentence around the two choices: before role, before task. */
+    sentence: [string, string];
+    roleLabel: string;
+    taskLabel: string;
+    prompt: string;
+    pasteInto: string;
+    split: string;
+    you: string;
+    ai: string;
+    next: Record<"individual" | "business", Section & { button: string }>;
+    read: string;
   };
-  business: Section & { from: string; quoted: string };
+  library: { title: string; all: string };
+  help: { title: string } & Record<"individual" | "business", Section & { points: string[]; button: string }>;
+  founder: Section & { button: string };
 };
 
 const vi: HomeContent = {
   seo: {
-    title: "Sáu tuần đưa AI vào công việc bán hàng",
-    description: "Lộ trình miễn phí cho người làm Sales B2B: mỗi tuần một việc thật, kèm 12 mẫu yêu cầu AI chép về dùng ngay. Có workshop cùng Eric Tran.",
+    title: "Đưa AI vào việc bạn đang làm",
+    description: "Chọn nghề và việc đang vướng, nhận ngay cách làm cùng AI. Tư vấn 1:1 cho người không rành công nghệ, và xây quy trình bán hàng với CRM và AI cho doanh nghiệp SME.",
   },
   hero: {
-    title: "Xây cách bán hàng\u00a0mới, mỗi\u00a0tuần một\u00a0khối",
-    text: "Lộ trình miễn phí giúp người bán hàng B2B đưa AI vào việc đang làm, từng tuần một.",
-    primary: "Bắt đầu từ tuần 1",
-    secondary: "Giữ chỗ workshop",
+    title: "Việc nào đang lấy hết thời gian của\u00a0bạn?",
+    text: "Chọn nghề và việc đang vướng. Bạn nhận ngay cách làm cùng AI, không cần biết công nghệ.",
   },
-  weeks: {
-    title: "Sáu tuần, sáu việc làm\u00a0xong",
-    text: "Mỗi khối là một việc bạn dùng được ngay trong tuần. Mở một khối để xem cách làm và chép mẫu yêu cầu cho AI.",
-    week: "Tuần", session: "Buổi", result: "Xong tuần này bạn có", prompts: "Mẫu yêu cầu cho AI",
-    copy: "Chép mẫu này", copied: "Đã chép. Dán vào trợ lý AI của bạn.", selected: "Đã chọn sẵn, bấm Ctrl+C hoặc ⌘+C để chép.",
+  finder: {
+    sentence: ["Tôi là", "tuần nào cũng đau đầu\u00a0vì"],
+    roleLabel: "Nghề của bạn",
+    taskLabel: "Việc đang vướng",
+    prompt: "Chép mẫu này cho AI",
+    pasteInto: "Dán vào ChatGPT, Claude, Gemini hoặc trợ lý AI bạn đang dùng.",
+    split: "Ai làm phần nào",
+    you: "Bạn",
+    ai: "AI",
+    next: {
+      individual: { title: "Muốn có người làm\u00a0cùng?", text: "Một buổi 1:1 với Eric, làm trên chính việc của bạn.", button: "Nhận tư vấn 1:1" },
+      business: { title: "Muốn cả đội cùng làm\u00a0được?", text: "Eric cùng bạn dựng quy trình, rồi đưa CRM và AI vào.", button: "Trao đổi 30 phút" },
+    },
+    read: "Đọc thêm:",
   },
-  split: {
-    title: "AI lo phần nặng. Bạn giữ phần quyết\u00a0định.",
-    text: "Chọn một việc để xem ai làm bước nào.",
-    you: "Bạn", ai: "AI", pick: "Chọn việc",
+  library: { title: "Xem, đọc, rồi làm\u00a0thử", all: "Xem cả thư viện" },
+  help: {
+    title: "Khi bạn muốn có người làm\u00a0cùng",
+    individual: {
+      title: "Cá nhân: tư vấn 1:1",
+      text: "Mang một việc thật tới, hai bên làm lại việc đó cùng AI.",
+      points: ["Thử AI rồi mà câu trả lời chung chung", "Tối nào cũng mang việc về nhà", "Không biết dữ liệu nào không nên đưa vào AI"],
+      button: "Xem buổi 1:1",
+    },
+    business: {
+      title: "Doanh nghiệp SME: Sales và Marketing",
+      text: "Chốt quy trình trước, rồi đưa CRM và AI vào đúng chỗ.",
+      points: ["Lead về nhưng không ai theo đến cùng", "Mỗi người bán một kiểu, dự báo theo cảm giác", "Đã mua CRM mà đội không nhập liệu"],
+      button: "Xem cách triển khai",
+    },
   },
-  register: {
-    title: "Mang một việc thật tới. Làm lại nó cùng\u00a0AI.",
-    text: "Workshop dành cho người bán hàng B2B. Bạn chọn một việc đang làm hằng tuần, rồi cùng Eric làm lại việc đó với AI ngay trong buổi học.",
-    dateLater: "Ngày học chưa chốt, người giữ chỗ được báo trước.",
-    host: "Eric Tran hướng dẫn, 15 năm bán phần mềm cho doanh nghiệp.",
-    labels: { fullName: "Tên của bạn", phone: "Số Zalo", goal: "Việc bạn muốn làm cùng AI", consent: "RevBuild được liên hệ với tôi qua Zalo về buổi học này" },
-    submit: "Giữ chỗ",
-    success: { title: "Đã giữ chỗ cho bạn.", withDate: "Eric sẽ nhắn Zalo để xác nhận.", noDate: "Eric sẽ nhắn Zalo cho bạn khi chốt ngày." },
-  },
-  business: {
-    title: "Khi cả đội cùng xây",
-    text: "Bắt đầu nhỏ bằng một buổi workshop, hoặc giao cho RevBuild một quy trình. Buổi tư vấn đầu tiên dài 30 phút và miễn phí.",
-    from: "Từ", quoted: "Báo giá sau tư vấn",
+  founder: {
+    title: "Eric Tran trực tiếp tư vấn cho\u00a0bạn",
+    text: "15 năm bán phần mềm cho doanh nghiệp, phần lớn thời gian ngồi với người bán hàng và người quản lý để hiểu công việc của họ đang vướng ở đâu.",
+    button: "Kể việc bạn đang vướng",
   },
 };
 
-/** The homepage and the roadmap exist in Vietnamese only. Add `en` here before opening English in content/launch.ts. */
+/** The homepage exists in Vietnamese only. Add `en` here before opening English in content/launch.ts. */
 export const home: { vi: HomeContent } & Partial<Record<Locale, HomeContent>> = { vi };

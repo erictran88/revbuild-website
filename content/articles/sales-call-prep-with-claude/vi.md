@@ -2,10 +2,10 @@
 title: "Chuẩn bị một cuộc gọi bán hàng cùng Claude"
 slug: chuan-bi-cuoc-goi-ban-hang-cung-claude
 description: "Biến ghi chú rời rạc thành một trang chuẩn bị gọn trước khi gặp khách."
-category: claude
+category: sales
 tags: [Claude, sales, chuẩn bị cuộc gặp]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Mục tiêu là vào cuộc gọi với ba thứ: khách đang quan tâm điều gì, việc gì còn dở và câu hỏi nào đáng hỏi nhất.

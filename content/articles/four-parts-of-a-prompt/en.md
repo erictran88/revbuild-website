@@ -5,7 +5,7 @@ description: "A short frame that helps AI return something usable from the first
 category: fundamentals
 tags: [prompts, basics]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 When AI gives a generic answer, the cause is usually the request. It doesn't know who you are, what the result is for, or what good looks like.

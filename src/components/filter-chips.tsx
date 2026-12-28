@@ -14,7 +14,7 @@ export function FilterChips<T extends string>({ label, options, value, onChange 
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className="min-h-11 rounded-sm border border-control px-4 py-2 text-base leading-tight font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+          className="min-h-11 rounded-sm border border-control px-4 py-2 text-base leading-tight font-medium transition-colors hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
         >
           {o.label}
         </button>

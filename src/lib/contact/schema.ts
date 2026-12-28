@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { businessInquiries, inquiryTypes } from "@content/inquiry-types";
+import { businessInquiries, inquiryTypes, quickInquiries } from "@content/inquiry-types";
 
 export const budgetRanges = ["undecided", "under-20m", "20-50m", "50-100m", "over-100m"] as const;
 export type BudgetRange = (typeof budgetRanges)[number];
@@ -18,8 +18,10 @@ const isEmpty = (v: unknown) => typeof v !== "string" || v.trim() === "";
 export const needsCompany = (type: unknown) => businessInquiries.includes(String(type));
 export const needsPhone = (method: unknown) => method === "phone" || method === "zalo";
 
-/** A workshop sign-up can be answered on Zalo alone. Everyone else leaves an email. */
-export const needsEmail = (type: unknown, method: unknown) => type !== "public-workshop" || !needsPhone(method);
+const isQuick = (type: unknown) => quickInquiries.includes(String(type));
+
+/** The short form is answered on Zalo alone. Everyone else leaves an email. */
+export const needsEmail = (type: unknown, method: unknown) => !isQuick(type) || !needsPhone(method);
 
 /** Shared by the browser and the server. Messages are codes, translated in content/contact-form.ts */
 export const contactSchema = z
@@ -40,8 +42,8 @@ export const contactSchema = z
   // `when` runs these together with the field checks, so the visitor sees every problem at once.
   .refine((d) => !needsCompany(d.inquiryType) || !isEmpty(d.company), { path: ["company"], error: "required", when: () => true })
   .refine((d) => !needsEmail(d.inquiryType, d.contactMethod) || !isEmpty(d.email), { path: ["email"], error: "required", when: () => true })
-  // "Viết báo giá" is enough for a workshop. A project needs a little more to go on.
-  .refine((d) => d.inquiryType === "public-workshop" || isEmpty(d.goal) || d.goal.trim().length >= 10, { path: ["goal"], error: "tooShort", when: () => true })
+  // "Báo giá" is enough on the short form. A project needs a little more to go on.
+  .refine((d) => isQuick(d.inquiryType) || isEmpty(d.goal) || d.goal.trim().length >= 10, { path: ["goal"], error: "tooShort", when: () => true })
   .refine((d) => !needsPhone(d.contactMethod) || !isEmpty(d.phone), { path: ["phone"], error: "required", when: () => true });
 
 export type ContactInput = z.infer<typeof contactSchema>;

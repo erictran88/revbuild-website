@@ -4,9 +4,9 @@ type PageIntro = { seo: { title: string; description: string }; headline: string
 
 export const learnPage: Localized<PageIntro> = {
   vi: {
-    seo: { title: "Học AI thực hành: hướng dẫn và bài viết", description: "Hướng dẫn dùng AI và Claude trong Sales, Marketing, năng suất và vận hành doanh nghiệp, viết từ công việc thật." },
-    headline: "Học AI bằng cách làm.",
-    intro: "Hướng dẫn, ghi chép và quan điểm về cách đưa AI vào công việc. Mỗi bài dừng ở một việc bạn có thể thử ngay.",
+    seo: { title: "Thư viện AI: bài viết và mẫu yêu cầu làm sẵn", description: "Bài viết và mẫu yêu cầu AI chép về dùng ngay, cho giáo viên, nhân viên văn phòng, chuyên gia và đội bán hàng." },
+    headline: "Xem, đọc, rồi làm\u00a0thử",
+    intro: "Chọn phần dành cho bạn. Mỗi nội dung dừng ở một việc bạn thử được ngay hôm nay.",
   },
   en: {
     seo: { title: "Learn Practical AI: Guides and Articles", description: "Guides to using AI and Claude in sales, marketing, productivity, and business operations, written from real work." },
@@ -149,13 +149,13 @@ export const servicesPage: Localized<
 
 export const contactPage: Localized<PageIntro & { nextTitle: string; next: string[]; directTitle: string }> = {
   vi: {
-    seo: { title: "Liên hệ RevBuild: workshop và dự án AI", description: "Đăng ký nhận lịch workshop AI hoặc trao đổi dự án AI. Doanh nghiệp được tư vấn miễn phí 30 phút." },
-    headline: "Bạn muốn làm gì với\u00a0AI?",
+    seo: { title: "Liên hệ RevBuild: tư vấn 1:1 và doanh nghiệp", description: "Kể việc bạn đang vướng. Eric trực tiếp đọc và nhắn lại qua Zalo. Doanh nghiệp được trao đổi 30 phút miễn phí." },
+    headline: "Kể việc bạn đang\u00a0vướng",
     intro: "Mô tả ngắn là đủ. Bạn chưa cần biết giải pháp là gì.",
     nextTitle: "Sau khi bạn gửi",
     next: [
       "Eric trực tiếp đọc yêu cầu của bạn.",
-      "Đăng ký workshop: bạn được báo khi có lịch cụ thể.",
+      "Cá nhân: Eric nhắn Zalo, báo phí rồi hai bên mới chốt lịch.",
       "Doanh nghiệp: hai bên trao đổi 30 phút, miễn phí. Nếu chưa phù hợp, bạn sẽ được nói thẳng.",
     ],
     directTitle: "Liên hệ trực tiếp",

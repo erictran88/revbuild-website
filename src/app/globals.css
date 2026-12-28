@@ -17,15 +17,16 @@
   --color-ink: #1d2b45;
   --color-muted: #55617a;
 
-  /* Denim: buttons, links, week 5 and 6. White text on it. */
+  /* Denim: buttons and links. White text on it. */
   --color-accent: #35548a;
   --color-accent-tint: #e4edf8;
-  /* Sky: week 1 and 2. Pistachio green: week 3 and 4, and the work AI does.
+  /* Sky: individuals, and the work people do. Pistachio green: companies, and the work AI does.
      Always put ink on sky and green, never white. */
   --color-sky: #c8dcf4;
   --color-green: #9fcb86;
   --color-sky-tint: #e2edfa;
   --color-green-tint: #e5f3dc;
+  --color-green-soft: #cbe6ba;
   --color-error: #b3261e;
 
   /* On dark (ink) sections */
@@ -156,70 +157,53 @@
   /* The one gradient on the site: a panel, never a page background. */
   .wash { background: linear-gradient(115deg, #d9e7f8 20%, #e4eff0 60%, #dff0d5); }
 
-  /* The headline sits in the empty corner above the low blocks. */
-  .hero-copy { position: relative; z-index: 1; padding-top: clamp(2rem, 5vw, 3.5rem); }
-  .climb { margin-top: 1.5rem; }
-  .climb-number { font-size: 46px; font-weight: 700; letter-spacing: -0.02em; }
-  .climb-name { font-size: 15px; font-weight: 600; }
-  .climb-link { outline-offset: -2px; }
-  .climb-object { transition: transform 0.25s var(--ease-snap); }
-  .climb-link:hover .climb-object, .climb-link:focus-visible .climb-object { transform: translateY(-9px); }
-  @media (max-width: 39.99rem) {
-    .climb { width: calc(100% + 1.5rem); margin-inline: -0.75rem; }
-    .climb-name { display: none; }
-    .climb-number { font-size: 60px; transform: translateY(12px); }
+  .hero { display: grid; padding-top: clamp(2.25rem, 4vw, 3rem); }
+  .scene { width: min(100%, 15.5rem); margin: 1.25rem auto -2.25rem; }
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center; }
+    .scene { width: min(100%, 24rem); margin: 0 auto -2.75rem; }
   }
-  @media (min-width: 48rem) and (max-width: 74.99rem) { .climb { margin-top: -5.5rem; } .hero-copy { width: 60%; } }
-  @media (min-width: 75rem) {
-    .hero .wrap { padding-top: 6.25rem; }
-    .hero-copy { position: absolute; top: 0; width: 43rem; }
-    .climb { margin-top: 0; }
+
+  /* One sentence with two choices, and its answer. It covers the foot of the drawing. */
+  .finder { position: relative; padding: clamp(1.375rem, 3vw, 2.375rem) clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
+  .finder-sentence { font-size: clamp(1.4375rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.75; text-wrap: wrap; }
+  .choice { position: relative; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.125em 0.5em 0.2em; border-radius: var(--radius-sm); background: var(--color-sky-tint); color: var(--color-accent); line-height: 1.3; white-space: nowrap; transition: background 0.15s; }
+  .choice:hover { background: var(--color-sky); }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .choice svg { width: 0.6em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .choice select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; color: var(--color-ink); }
+  .finder-answer { display: grid; gap: 2.25rem; margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--color-line); }
+  @media (min-width: 48rem) { .finder-answer { grid-template-columns: 1.3fr 1fr; } .finder-answer > :last-child { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) { .finder-answer { grid-template-columns: 1.45fr 1.1fr 0.9fr; } .finder-answer > :last-child { grid-column: auto; align-self: start; } }
+
+  /* Two halves of the library, or two kinds of visitor. */
+  .switch { display: inline-flex; padding: 0.25rem; border-radius: calc(var(--radius-sm) + 0.25rem); background: var(--color-band); }
+  .switch button { min-height: 2.75rem; padding: 0.375rem 1.125rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-weight: 600; line-height: 1.25; color: var(--color-muted); cursor: pointer; }
+  .switch button:hover { color: var(--color-ink); }
+  .switch button[aria-pressed="true"] { border-color: var(--color-control); background: var(--color-white); color: var(--color-ink); }
+
+  /* Numbered steps on one line */
+  .steps { display: grid; gap: 2rem 2.5rem; counter-reset: step; }
+  .steps > li { counter-increment: step; }
+  .steps > li::before { content: counter(step); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--color-sky); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+
+  /* Three parts, each standing a step higher than the last */
+  .rise { display: grid; gap: 0.75rem; }
+  @media (min-width: 64rem) {
+    .rise { grid-template-columns: repeat(3, 1fr); align-items: end; }
+    .rise > li { min-height: 20rem; }
+    .rise > li:nth-child(2) { min-height: 23rem; }
+    .rise > li:nth-child(3) { min-height: 26rem; }
   }
+
   @media (prefers-reduced-motion: no-preference) {
-    .climb-block { animation: climb-up 0.8s var(--ease-snap) both; }
-    .split > li { animation: settle 0.35s var(--ease-snap) both; animation-delay: calc(var(--i) * 50ms); }
-  }
-
-  .weeks { display: grid; gap: 0.375rem; margin-top: 2.5rem; }
-  .week { --field: var(--color-sky-tint); --mark: var(--color-sky); background: var(--field); border-radius: var(--radius-lg); }
-  .week[data-phase="2"] { --field: var(--color-green-tint); --mark: var(--color-green); }
-  .week[data-phase="3"] { --field: #d5e0f0; --mark: var(--color-accent); }
-  /* An open week is a sheet of paper, so its blocks and text carry the color. */
-  .week[data-open] { --field: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line); }
-  .week-bar {
-    display: flex; align-items: center; gap: clamp(0.875rem, 2vw, 1.5rem); width: 100%; min-height: 4.75rem;
-    padding: 0.75rem clamp(1rem, 2.5vw, 2rem); text-align: left; cursor: pointer;
-    font-size: clamp(1.125rem, 2.2vw, 1.625rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25;
-  }
-  .week-number { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-sm); background: var(--mark); font-size: 1.4375rem; font-weight: 700; letter-spacing: 0; line-height: 1; }
-  .week[data-phase="3"] .week-number { color: var(--color-white); }
-  .week-sign { width: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; }
-  .week[data-open] .week-sign path:last-child { display: none; }
-  .week-body { padding: 0.5rem clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.25rem); }
-  @media (min-width: 64rem) {
-    .week { width: calc(62% + var(--i) * 7.6%); transition: width 0.35s var(--ease-snap); }
-    .week[data-open] { width: 100%; }
-    .week-body { padding-left: calc(clamp(1rem, 2.5vw, 2rem) + 2.75rem + 1.5rem); }
-  }
-  @media (prefers-reduced-motion: reduce) { .week { transition: none; } }
-
-  .sheet-tab { min-height: 3.25rem; cursor: pointer; padding: 0.625rem 1.25rem; text-align: left; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; color: var(--color-muted); border-bottom: 1px solid var(--color-line); }
-  .sheet-tab + .sheet-tab { border-left: 1px solid var(--color-line); }
-  .sheet-tab:hover { color: var(--color-ink); }
-  .sheet-tab[aria-pressed="true"] { color: var(--color-ink); box-shadow: inset 0 2px 0 var(--color-ink); }
-
-  .split { display: grid; gap: 0.375rem; }
-  .split > li { padding: 1.125rem 1.25rem 1.375rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-white); width: 86%; }
-  .split > li[data-who="ai"] { background: var(--color-green); border-color: var(--color-green); justify-self: end; }
-  @media (min-width: 64rem) {
-    .split { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 4.5rem minmax(7.5rem, auto) 4.5rem; gap: 0; column-gap: 0.375rem; }
-    .split > li { width: auto; grid-row: 1 / 3; }
-    .split > li[data-who="ai"] { grid-row: 2 / 4; justify-self: stretch; }
+    .scene-block { animation: land 0.7s var(--ease-snap) both; }
+    .finder-answer { animation: settle 0.3s var(--ease-snap); }
   }
 }
 
+@keyframes land { from { opacity: 0; transform: translateY(-3rem); } }
 @keyframes header-line { from { border-color: transparent; } }
-@keyframes climb-up { from { transform: translateY(26rem); } }
 @keyframes settle { from { opacity: 0; transform: translateY(0.75rem); } }
 
 /* ---------- Article body ---------- */

@@ -2,10 +2,10 @@
 title: "Preparing for a Sales Call with Claude"
 slug: preparing-for-a-sales-call-with-claude
 description: "Turn scattered notes into a one-page brief before you meet the customer."
-category: claude
+category: sales
 tags: [Claude, sales, meeting preparation]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 The goal is to enter the call knowing three things: what the customer cares about, what is still open, and which question is most worth asking.

@@ -5,7 +5,7 @@ description: "Dự báo doanh số sai thường bắt nguồn từ cách đội
 category: sales
 tags: [pipeline, dự báo]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Khi dự báo lệch, phản xạ thường gặp là yêu cầu nhân viên cập nhật kỹ hơn. Nhưng nếu “Đang đàm phán” có nghĩa khác nhau với từng người, cập nhật kỹ hơn cũng không giúp con số đúng hơn.

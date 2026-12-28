@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { founder } from "@content/founder";
-import { cta } from "@content/navigation";
-import { nextPublicWorkshop, showPrices, visibleOffers } from "@content/offers";
-import { weeks } from "@content/roadmap";
-import { useCases } from "@content/use-cases";
-import { buttonClass } from "@/components/button";
-import { Climb, WeekBlock } from "@/components/climb";
-import { ProjectLink } from "@/components/cta-links";
-import { Split } from "@/components/split";
-import { Weeks } from "@/components/weeks";
-import { WorkshopForm } from "@/components/workshop-form";
+import { audiences } from "@content/library";
+import { ButtonLink } from "@/components/button";
+import { Finder } from "@/components/finder";
+import { Library } from "@/components/library";
+import { Scene } from "@/components/scene";
+import { getArticles } from "@/lib/articles";
 import { homeFor } from "@/lib/home";
-import { formatDate, type Locale } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n";
+import { getLibrary } from "@/lib/library";
 import { pageMetadata } from "@/lib/metadata";
-import { formatVnd } from "@/lib/money";
 import { getLocale } from "@/lib/page";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -22,93 +19,61 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata({ locale, ...homeFor(locale).seo, path: "/", ogKey: "home" });
 }
 
-/** Amount and unit of an offer, or null when its price is hidden in content/offers.ts */
-function priceOf(id: string, locale: Locale) {
-  const price = visibleOffers.find((o) => o.id === id)?.price;
-  return showPrices && price ? { amount: formatVnd(price.from, locale), unit: price.unit[locale] } : null;
-}
-
-const jobs = useCases.map((u) => ({ title: u.title.vi, steps: u.workflow.vi }));
-
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await getLocale(params);
   const t = homeFor(locale);
-  const price = priceOf("public-workshop", locale);
-  const date = nextPublicWorkshop ? `${formatDate(nextPublicWorkshop.date, locale)}, ${nextPublicWorkshop.detail[locale]}` : t.register.dateLater;
+  const articles = Object.fromEntries(getArticles(locale).map((a) => [a.key, { title: a.title, href: localePath(locale, `/learn/${a.slug}`) }]));
 
   return (
     // The homepage is written in Vietnamese only, see content/pages/home.ts
     <div lang="vi">
-      <section className="hero overflow-hidden border-b border-line">
-        <div className="wrap relative">
-          <div className="hero-copy">
-            <h1 className="wide text-display">{t.hero.title}</h1>
-            <p className="mt-5 max-w-[30rem] text-lead">{t.hero.text}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#tuan-1" className={buttonClass("primary")}>{t.hero.primary}</a>
-              <a href="#giu-cho" data-event="workshop_cta_click" className={buttonClass("line")}>{t.hero.secondary}</a>
-            </div>
-          </div>
-          <Climb weekLabel={t.weeks.week} />
-        </div>
-      </section>
-
-      <section id="lo-trinh" className="bg-white">
-        <div className="wrap section-y">
-          <div className="grid items-end gap-x-16 gap-y-4 lg:grid-cols-2">
-            <h2 className="wide text-section">{t.weeks.title}</h2>
-            <p className="max-w-[34rem] text-lead text-muted">{t.weeks.text}</p>
-          </div>
-          <Weeks pictures={weeks.map((w, i) => <WeekBlock key={w.tab} week={i} className="w-full" />)} />
-        </div>
-      </section>
-
-      <section id="nguoi-va-ai">
-        <div className="wrap section-y">
-          <h2 className="wide max-w-[18ch] text-section">{t.split.title}</h2>
-          <p className="mt-4 text-lead text-muted">{t.split.text}</p>
-          <Split jobs={jobs} />
-        </div>
-      </section>
-
-      <section id="giu-cho">
-        <div className="wrap pb-[clamp(3.75rem,6.5vw,5.75rem)]">
-          <div className="wash grid items-center gap-x-14 gap-y-10 rounded-lg p-5 pt-9 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:p-14">
+      <section className="overflow-hidden">
+        <div className="wrap pb-[clamp(3rem,5vw,4.5rem)]">
+          <div className="hero">
             <div>
-              <h2 className="wide text-section">{t.register.title}</h2>
-              <p className="mt-5 max-w-[34rem] text-lead">{t.register.text}</p>
-              {price && <p className="mt-9 flex flex-wrap items-baseline gap-x-3 text-lead"><span className="wide text-[clamp(3rem,7vw,5.5rem)] leading-none tabular-nums">{price.amount}</span> / {price.unit}</p>}
-              <div className="mt-8 flex max-w-[34rem] items-center gap-4 border-t border-ink/30 pt-5">
-                {founder.photo && <Image src={founder.photo} alt="" width={160} height={160} className="size-20 shrink-0 rounded-sm object-cover" />}
-                <div><p className="font-semibold">{t.register.host}</p><p>{date}</p></div>
+              <h1 className="wide text-display">{t.hero.title}</h1>
+              <p className="mt-5 max-w-[31rem] text-lead">{t.hero.text}</p>
+            </div>
+            <Scene className="scene" />
+          </div>
+          <Finder locale={locale} articles={articles} />
+        </div>
+      </section>
+
+      <section id="thu-vien" className="bg-white">
+        <div className="wrap section-y">
+          <h2 className="wide mb-7 text-section">{t.library.title}</h2>
+          <Library items={getLibrary(locale)} locale={locale} limit={6} />
+          <ButtonLink href={localePath(locale, "/learn")} variant="line" className="mt-7">{t.library.all}</ButtonLink>
+        </div>
+      </section>
+
+      <section id="lam-cung">
+        <div className="wrap section-y">
+          <h2 className="wide text-section">{t.help.title}</h2>
+          <div className="mt-9 grid gap-5 lg:grid-cols-2">
+            {audiences.map((a) => (
+              <div key={a} className={`grid content-start rounded-lg p-6 sm:p-9 lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0 ${a === "business" ? "bg-green-soft" : "bg-sky"}`}>
+                <h3 className="wide text-2xl leading-snug">{t.help[a].title}</h3>
+                <p className="mt-2">{t.help[a].text}</p>
+                <ul className="mt-5">{t.help[a].points.map((p) => <li key={p} className="border-t border-ink/20 py-3 font-medium">{p}</li>)}</ul>
+                <ButtonLink href={localePath(locale, a === "business" ? "/business" : "/personal")} className="mt-3 justify-self-start">{t.help[a].button}</ButtonLink>
               </div>
-            </div>
-            <div className="rounded-lg bg-white p-5 sm:p-8"><WorkshopForm locale={locale} hasDate={Boolean(nextPublicWorkshop)} /></div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="doanh-nghiep" className="bg-white">
-        <div className="wrap section-y">
-          <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1fr_auto]">
-            <div>
-              <h2 className="wide text-section">{t.business.title}</h2>
-              <p className="mt-4 max-w-[38rem] text-lead text-muted">{t.business.text}</p>
+      <section id="eric" className="bg-white">
+        <div className="wrap section-y grid items-center gap-x-16 gap-y-7 lg:grid-cols-2">
+          <h2 className="wide text-section">{t.founder.title}</h2>
+          <div className="flex flex-wrap items-start gap-6">
+            {founder.photo && <Image src={founder.photo} alt={founder.name} width={240} height={240} className="size-28 shrink-0 rounded-sm object-cover" />}
+            <div className="min-w-[16rem] flex-1">
+              <p className="text-lead">{t.founder.text}</p>
+              <Link href={localePath(locale, "/contact")} data-event="consult_cta_click" className="mt-6 inline-flex min-h-12 items-center rounded-sm bg-accent px-6 font-medium text-white transition-colors hover:bg-ink">{t.founder.button}</Link>
             </div>
-            <ProjectLink locale={locale} type="corporate-workshop">{cta.project[locale]}</ProjectLink>
           </div>
-          <ul className="mt-10 border-t border-ink/30">
-            {visibleOffers.filter((o) => o.audience === "business").map((o) => {
-              const p = priceOf(o.id, locale);
-              return (
-                <li key={o.id} className="grid gap-x-10 gap-y-2 border-b border-line py-6 md:grid-cols-[1fr_1.7fr_auto] md:items-baseline">
-                  <h3 className="wide text-item leading-tight">{o.name[locale]}</h3>
-                  <p className="text-muted">{o.description[locale]}</p>
-                  <p className="font-medium md:w-44 md:text-right">{p ? `${t.business.from} ${p.amount} / ${p.unit}` : t.business.quoted}</p>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </section>
     </div>

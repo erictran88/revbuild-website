@@ -9,7 +9,7 @@ export const site = {
   model: "One Human. One AI. One Business.",
   support: "Human-led. AI-powered.",
   description: {
-    vi: "RevBuild là nơi học, ứng dụng và xây dựng cùng AI, bắt đầu từ Sales, Marketing và vận hành doanh nghiệp.",
-    en: "RevBuild is a place to learn, apply, and build with AI, starting with sales, marketing, and business operations.",
+    vi: "RevBuild giúp người không rành công nghệ dùng AI vào việc đang làm, và giúp doanh nghiệp SME xây quy trình bán hàng với CRM và AI.",
+    en: "RevBuild helps people without a technical background use AI in the work they already do, and helps small businesses build a sales process with CRM and AI.",
   } satisfies Localized,
 };

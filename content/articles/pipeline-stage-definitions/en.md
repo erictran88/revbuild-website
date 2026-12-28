@@ -5,7 +5,7 @@ description: "Forecast errors often begin with how each salesperson understands 
 category: sales
 tags: [pipeline, forecasting]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 When the forecast is off, the usual reflex is to ask reps to update more carefully. But if “Negotiation” means something different to each person, careful updates won't make the number right.

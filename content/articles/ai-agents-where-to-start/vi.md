@@ -5,7 +5,7 @@ description: "Cách chọn công việc đầu tiên để giao cho AI Agent mà
 category: business
 tags: [AI Agent, quy trình]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Câu hỏi “AI làm được gì?” có quá nhiều câu trả lời. Câu hỏi hữu ích hơn là: trong tuần vừa rồi, đội ngũ của bạn lặp lại việc gì nhiều nhất?

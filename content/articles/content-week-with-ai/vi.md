@@ -5,7 +5,7 @@ description: "Cách chia việc giữa người viết và AI để đăng đề
 category: marketing
 tags: [nội dung, quy trình]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Nội dung do AI viết toàn bộ thường đúng nhưng nhạt. Nội dung tự viết toàn bộ thường hay nhưng thất thường. Chia việc theo ngày giúp giữ được cả hai.

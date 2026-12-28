@@ -1,5 +1,5 @@
 import { contactInfo } from "@content/contact";
-import { contactNav, homeNav, mainNav } from "@content/navigation";
+import { contactNav, mainNav } from "@content/navigation";
 import { site } from "@content/site";
 import { ui } from "@content/ui";
 import { Logo } from "@/components/logo";
@@ -7,7 +7,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { isLivePage } from "@/lib/live";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const links = [...homeNav, ...mainNav.filter((n) => isLivePage(n.href)), contactNav];
+  const links = [...mainNav.filter((n) => isLivePage(n.href)), contactNav];
   return (
     <footer className="on-dark bg-ink text-white">
       <div className="wrap flex flex-wrap items-start justify-between gap-x-16 gap-y-10 py-14">

@@ -5,7 +5,7 @@ description: "Trước khi chọn phần mềm, hãy trả lời được ba câ
 category: sales
 tags: [CRM, quy trình]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Phần mềm ghi lại cách bạn làm việc. Nếu mỗi người làm một kiểu, CRM sẽ lưu đủ từng ấy kiểu.

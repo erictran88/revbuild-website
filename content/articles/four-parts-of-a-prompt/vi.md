@@ -5,7 +5,7 @@ description: "Một khung ngắn để AI trả về kết quả dùng được 
 category: fundamentals
 tags: [prompt, căn bản]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Khi AI trả lời chung chung, nguyên nhân thường nằm ở yêu cầu. AI chưa biết bạn là ai, kết quả dùng vào việc gì và thế nào là đạt.

@@ -5,7 +5,7 @@ description: "Before choosing software, answer three questions about how your sa
 category: sales
 tags: [CRM, workflow]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Software records how you work. If everyone works differently, a CRM will faithfully store every version.

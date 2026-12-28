@@ -5,7 +5,7 @@ description: "How to divide work between writer and AI so you publish steadily a
 category: marketing
 tags: [content, workflow]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 Content written entirely by AI tends to be correct but flat. Content written entirely by hand tends to be good but irregular. Splitting the work by day keeps both.

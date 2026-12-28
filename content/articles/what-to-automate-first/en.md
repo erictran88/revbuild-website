@@ -5,7 +5,7 @@ description: "How to prioritize when there are too many processes you want to au
 category: productivity
 tags: [automation, workflow]
 date: 2026-12-27
-placeholder: true
+author: RevBuild
 ---
 
 The list of things to automate is usually long. Three questions help shorten it.
