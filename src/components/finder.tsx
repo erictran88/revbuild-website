@@ -82,14 +82,14 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
           <ol className="grid gap-2.5">
             {task.steps.map((s) => (
               <li key={s.text} data-who={s.who} className="flex items-baseline gap-3">
-                <span className={`w-16 shrink-0 rounded-[0.5rem] py-0.5 text-center text-sm font-semibold ${s.who === "ai" ? "bg-green" : "bg-sky-tint"}`}>{t[s.who]}</span>
+                <span className={`w-16 shrink-0 rounded-[0.5rem] py-0.5 text-center text-sm font-semibold ${s.who === "ai" ? "bg-green" : "bg-apricot-tint"}`}>{t[s.who]}</span>
                 <span>{s.text}</span>
               </li>
             ))}
           </ol>
           {article && <p className="mt-6 text-base text-muted">{t.read} <Link href={article.href} className="link-line text-ink">{article.title}</Link></p>}
         </section>
-        <section className={task.youtube ? "" : `rounded-sm p-5 sm:p-6 ${task.role.audience === "business" ? "bg-green-tint" : "bg-sky-tint"}`}>
+        <section className={task.youtube ? "" : `rounded-sm p-5 sm:p-6 ${task.role.audience === "business" ? "bg-green-tint" : "bg-apricot-tint"}`}>
           {task.youtube && <div className="mb-5"><Video id={task.youtube} title={task.title} play={libraryUi[locale].play} /></div>}
           <h2 className="wide text-item">{next.title}</h2>
           <p className="mt-2">{next.text}</p>

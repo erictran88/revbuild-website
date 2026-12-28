@@ -53,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <h2 className="wide text-section">{t.help.title}</h2>
           <div className="mt-9 grid gap-5 lg:grid-cols-2">
             {audiences.map((a) => (
-              <div key={a} className={`grid content-start rounded-lg p-6 sm:p-9 lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0 ${a === "business" ? "bg-green-soft" : "bg-sky"}`}>
+              <div key={a} className={`grid content-start rounded-lg p-6 sm:p-9 lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0 ${a === "business" ? "bg-green-soft" : "bg-apricot"}`}>
                 <h3 className="wide text-2xl leading-snug">{t.help[a].title}</h3>
                 <p className="mt-2">{t.help[a].text}</p>
                 <ul className="mt-5">{t.help[a].points.map((p) => <li key={p} className="border-t border-ink/20 py-3 font-medium">{p}</li>)}</ul>

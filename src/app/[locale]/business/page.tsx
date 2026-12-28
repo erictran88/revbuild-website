@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/business
   return pageMetadata({ locale: await getLocale(params), ...t.seo, path: "/business", ogKey: "business" });
 }
 
-const tones = ["bg-sky", "bg-green", "bg-accent text-white"];
+const tones = ["bg-apricot", "bg-green", "bg-accent text-white"];
 
 export default async function BusinessPage({ params }: PageProps<"/[locale]/business">) {
   const locale = await getLocale(params);

@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
  * The brand picture: one thin line, and one green block in every drawing, the piece of work being solved.
  * Flat, no shadow, no second accent. Covers are 320 by 180.
  */
-const line = "#1d2b45";
-const green = "#9fcb86";
+const line = "#15241d";
+const green = "#86cba4";
 
 const Sq = ({ x, y, s, solid, ...rest }: { x: number; y: number; s: number; solid?: boolean; strokeDasharray?: string; fill?: string }) => (
   <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} fill={solid ? green : undefined} {...rest} />

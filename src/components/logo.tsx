@@ -1,8 +1,8 @@
 import { site } from "@content/site";
 
 const tones = {
-  color: ["#35548a", "#6787bb", "#9fcb86"],
-  onDark: ["#c8dcf4", "#e4eefb", "#9fcb86"],
+  color: ["#1b7551", "#55a980", "#f2a066"],
+  onDark: ["#c5e6d2", "#ffffff", "#f2a066"],
 } as const;
 
 /** The letter R built from three blocks. The same drawing is in src/app/icon.svg and the files in brand/. */

@@ -197,8 +197,8 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 
 **Ý tưởng:** RevBuild là Rev (doanh thu) và Build (xây). Hình chính là bốn khối ghép khít, mỗi khối mang một việc trong ngày làm. Logo là chữ R ghép từ các khối đó.
 
-- **Nền sáng, một màu chữ:** nền trắng ngả xanh, mọi chữ dùng một màu xanh đá. Tiêu đề nét 600, bo tròn.
-- **Ba màu, có nghĩa cố định:** xanh trời là cá nhân và việc người làm, xanh lá non là doanh nghiệp và việc AI làm, xanh denim là nút và liên kết.
+- **Nền sáng, một màu chữ:** nền trắng ấm, mọi chữ dùng một màu xanh đen. Tiêu đề nét 600, bo tròn.
+- **Ba màu, có nghĩa cố định:** cam đào là cá nhân và việc người làm, xanh bạc hà là doanh nghiệp và việc AI làm, xanh rừng là nút và liên kết.
 - **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho khung chứa form và nền chờ của video.
 - **Khung nội dung** rộng tối đa 1280px (`wrap`), lề hai bên khoảng 80px trên màn hình 1440.
 - Không đổ bóng, không tiêu đề hai màu.
@@ -209,11 +209,11 @@ Tất cả token nằm trong khối `@theme` của `src/app/globals.css`. Bảng
 
 | Token | Dùng cho |
 |---|---|
-| `paper`, `white`, `band` | Nền trắng ngả xanh, nền trắng, nền xanh rất nhạt |
+| `paper`, `white`, `band` | Nền trắng ấm, nền trắng, nền xanh rất nhạt |
 | `ink`, `muted` | Chữ chính (cũng là nền chân trang), chữ phụ |
 | `line`, `control` | Đường kẻ, viền ô nhập |
-| `sky`, `green` | Xanh nhạt và xanh lá (cũng là màu của bước AI làm). Chữ trên hai màu này luôn là `ink`, không dùng chữ trắng. Bản nhạt: `sky-tint`, `green-tint`, `green-soft` |
-| `accent`, `accent-tint` | Xanh denim: nút, liên kết; và bản nhạt |
+| `apricot`, `green` | Cam đào và xanh bạc hà (cũng là màu của bước AI làm). Chữ trên hai màu này luôn là `ink`, không dùng chữ trắng. Bản nhạt: `apricot-tint`, `green-tint`, `green-soft` |
+| `accent`, `accent-tint` | Xanh rừng: nút, liên kết; và bản nhạt |
 | `ink-raised`, `ink-line`, `ink-muted` | Dùng trên nền tối |
 
 Chữ: Nunito (giấy phép OFL, tự host), một file biến thiên từ 400 tới 700. Tiêu đề 600. Sơ đồ chia việc ở các trang con nằm trong `src/components/work-lanes.tsx`.
