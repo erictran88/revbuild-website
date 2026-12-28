@@ -65,7 +65,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0">
           <LanguageSwitcher locale={locale} />
-          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-ink px-4 font-medium whitespace-nowrap text-white transition-colors hover:bg-accent sm:px-5"}>{cta.register[locale]}</a>
+          <a href={localePath(locale, "/#giu-cho")} data-event="workshop_cta_click" className={"inline-flex min-h-11 items-center rounded-sm bg-accent px-4 font-medium whitespace-nowrap text-white transition-colors hover:bg-ink sm:px-5"}>{cta.register[locale]}</a>
           <button
             ref={toggleRef}
             type="button"

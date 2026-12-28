@@ -5,10 +5,10 @@ type Box = { at: [number, number, number]; size: [number, number, number]; tone:
 type Point = [number, number];
 
 const tones: Record<Tone, { top: string; left: string; right: string }> = {
-  block: { top: "#434cb4", left: "#1f2677", right: "#13184f" },
-  light: { top: "#ffffff", left: "#dde0f7", right: "#bcc2ea" },
-  accent: { top: "#86ebcb", left: "#30d3a1", right: "#1fb68a" },
-  sky: { top: "#e6ecff", left: "#c3d0fa", right: "#a5b5ef" },
+  block: { top: "#6787bb", left: "#35548a", right: "#253d68" },
+  light: { top: "#ffffff", left: "#e0e9f4", right: "#bfcee2" },
+  accent: { top: "#d9edc4", left: "#b2d78f", right: "#93bd6d" },
+  sky: { top: "#e8f1fc", left: "#cbddf3", right: "#afc8e6" },
 };
 
 const U = 24;
@@ -104,9 +104,9 @@ export function StageDrawing({ stage, className }: { stage: 1 | 2 | 3 | 4; class
     <svg viewBox="-46 -76 92 140" className={className} aria-hidden="true" focusable="false">
       {stage === 2 &&
         [f.top, f.left, f.right].map((p, i) => (
-          <polygon key={i} points={toPoints(p)} fill="none" stroke="#14194f" strokeWidth="1.25" strokeDasharray="4 3.5" />
+          <polygon key={i} points={toPoints(p)} fill="none" stroke="#1d2b45" strokeWidth="1.25" strokeDasharray="4 3.5" />
         ))}
-      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#30d3a1" />)}
+      {stage <= 2 && corners.map(([x, y], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.75" fill="#93bd6d" />)}
       {stage >= 3 && solid(f, "light", "main")}
       {stage === 4 && [solid(small, "accent", "top"), solid(side, "accent", "side")]}
     </svg>

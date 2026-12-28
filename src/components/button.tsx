@@ -5,7 +5,7 @@ const base =
   "inline-flex min-h-12 items-center justify-center rounded-sm px-6 py-3 text-center font-medium leading-tight transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
 
 const variants = {
-  primary: "bg-ink text-white hover:bg-accent",
+  primary: "bg-accent text-white hover:bg-ink",
   outline: "border border-ink text-ink hover:bg-ink hover:text-white",
   /** For washed fields */
   line: "border border-ink text-ink hover:bg-white",

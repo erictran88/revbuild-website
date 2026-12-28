@@ -12,13 +12,10 @@ import { googleSiteVerification, siteUrl } from "@/lib/env";
 import { isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
-/** Be Vietnam Pro, drawn for Vietnamese by Vietnamese designers. */
+/** Nunito: rounded like the drawings, with full Vietnamese. */
 const body = localFont({
-  src: [
-    { path: "../../assets/fonts/be-vietnam-Regular.woff2", weight: "400" },
-    { path: "../../assets/fonts/be-vietnam-Medium.woff2", weight: "500" },
-    { path: "../../assets/fonts/be-vietnam-SemiBold.woff2", weight: "600" },
-  ],
+  src: "../../assets/fonts/nunito-var.woff2",
+  weight: "400 700",
   variable: "--font-body",
   display: "swap",
 });
@@ -30,7 +27,7 @@ export const metadata: Metadata = {
   title: site.name,
   verification: { google: googleSiteVerification },
 };
-export const viewport: Viewport = { themeColor: "#fbfaf7", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f6f8fb", colorScheme: "light" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;

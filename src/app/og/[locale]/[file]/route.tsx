@@ -16,21 +16,21 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const { locale, file } = await params;
   const title = isLocale(locale) ? ogTitles(locale)[file.replace(/\.png$/, "")] : undefined;
   if (!title) return new Response("Not found", { status: 404 });
-  const [bold, medium] = await Promise.all([font("be-vietnam-Medium.ttf"), font("be-vietnam-Medium.ttf")]);
+  const [bold, medium] = await Promise.all([font("nunito-Bold.ttf"), font("nunito-SemiBold.ttf")]);
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#fbfaf7", color: "#14194f", padding: "64px 72px", fontFamily: "Body" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f6f8fb", color: "#1d2b45", padding: "64px 72px", fontFamily: "Body" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 150 }}>
           <span style={{ fontFamily: "Heading", fontSize: 40, alignSelf: "flex-start" }}>{site.name}</span>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
-            {["#c3d0fa", "#c3d0fa", "#30d3a1", "#30d3a1", "#1f2677", "#1f2677"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
+            {["#cbddf3", "#cbddf3", "#b2d78f", "#b2d78f", "#35548a", "#35548a"].map((color, i) => <div key={i} style={{ width: 44, height: 30 + i * 24, background: color }} />)}
           </div>
         </div>
-        <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.035em", maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#4e5379" }}>
+        <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.015em", maxWidth: 1000 }}>{title}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#55617a" }}>
           <span>{site.tagline}</span>
-          <span style={{ background: "#14194f", color: "#ffffff", padding: "10px 24px", borderRadius: 8 }}>{site.domain}</span>
+          <span style={{ background: "#1d2b45", color: "#ffffff", padding: "10px 24px", borderRadius: 8 }}>{site.domain}</span>
         </div>
       </div>
     ),

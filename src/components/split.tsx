@@ -13,7 +13,7 @@ export function Split({ jobs }: { jobs: { title: string; steps: WorkStep[] }[] }
     <>
       <div role="group" aria-label={t.pick} className="mt-8 flex flex-wrap gap-2">
         {jobs.map((j, i) => (
-          <button key={j.title} type="button" aria-pressed={job === i} onClick={() => setJob(i)} className="min-h-11 cursor-pointer rounded-sm border border-control px-4 py-2 font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{j.title}</button>
+          <button key={j.title} type="button" aria-pressed={job === i} onClick={() => setJob(i)} className="min-h-11 cursor-pointer rounded-sm border border-control px-4 py-2 font-medium transition-colors hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white">{j.title}</button>
         ))}
       </div>
       <ol key={job} className="split mt-10">
