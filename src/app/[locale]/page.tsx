@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { founder } from "@content/founder";
-import { audiences } from "@content/library";
 import { Accented } from "@/components/accented";
 import { buttonClass, ButtonLink } from "@/components/button";
 import { Finder } from "@/components/finder";
@@ -25,6 +24,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = homeFor(locale);
   const articles = Object.fromEntries(getArticles(locale).map((a) => [a.key, { title: a.title, href: localePath(locale, `/learn/${a.slug}`) }]));
 
+  const place = (id: string) => (t.library.first.includes(id) ? t.library.first.indexOf(id) : t.library.first.length);
+  const library = getLibrary(locale).sort((a, b) => place(a.id) - place(b.id));
+
   return (
     // The homepage is written in Vietnamese only, see content/pages/home.ts
     <div lang="vi">
@@ -41,27 +43,27 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section id="thu-vien" className="bg-white">
+      <section id="dich-vu" className="bg-white">
         <div className="wrap section-y">
-          <h2 className="wide mb-7 text-section">{t.library.title}</h2>
-          <Library items={getLibrary(locale)} locale={locale} short />
-          <ButtonLink href={localePath(locale, "/learn")} variant="line" className="mt-7">{t.library.all}</ButtonLink>
+          <h2 className="wide text-section">{t.work.title}</h2>
+          <ol className="mt-9 grid gap-5 md:grid-cols-3">
+            {t.work.parts.map((p, i) => (
+              <li key={p.title} className={`card p-6 sm:p-8 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 ${["tone-orange", "tone-blue", ""][i]}`}>
+                <h3 className="wide text-2xl">{i + 1}. {p.title}</h3>
+                <p className="mt-2">{p.text}</p>
+                <p className="mt-6 border-t border-line pt-4 font-medium"><span className="block text-sm font-semibold text-muted">{t.work.when}</span>{p.pain}</p>
+              </li>
+            ))}
+          </ol>
+          <ButtonLink href={localePath(locale, "/business")} className="mt-8">{t.work.button}</ButtonLink>
         </div>
       </section>
 
-      <section id="lam-cung">
+      <section id="thu-vien">
         <div className="wrap section-y">
-          <h2 className="wide text-section">{t.help.title}</h2>
-          <div className="mt-9 grid gap-5 lg:grid-cols-2">
-            {audiences.map((a) => (
-              <div key={a} className={`card grid content-start p-6 sm:p-9 lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0 ${a === "business" ? "" : "tone-orange"}`}>
-                <h3 className="wide text-2xl leading-snug">{t.help[a].title}</h3>
-                <p className="mt-2">{t.help[a].text}</p>
-                <ul className="mt-5">{t.help[a].points.map((p) => <li key={p} className="border-t border-line py-3 font-medium">{p}</li>)}</ul>
-                <ButtonLink href={localePath(locale, a === "business" ? "/business" : "/personal")} className="mt-3 justify-self-start">{t.help[a].button}</ButtonLink>
-              </div>
-            ))}
-          </div>
+          <h2 className="wide mb-7 text-section">{t.library.title}</h2>
+          <Library items={library} locale={locale} short />
+          <ButtonLink href={localePath(locale, "/learn")} variant="line" className="mt-7">{t.library.all}</ButtonLink>
         </div>
       </section>
 

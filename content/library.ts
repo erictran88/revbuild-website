@@ -1,31 +1,27 @@
 import type { Localized } from "@/lib/i18n";
 
 /**
- * THE LIBRARY: videos, articles, ebooks and prompts, split between individuals and companies.
+ * THE LIBRARY: videos, articles, ebooks and prompts about Sales and Marketing in small companies.
  *
  * - Videos and ebooks are added here. Articles live in content/articles, prompts in tasks.ts and sales-prompts.ts.
  * - A type with nothing in it is not shown, so empty lists are fine.
  */
-export const audiences = ["individual", "business"] as const;
-export type Audience = (typeof audiences)[number];
 
 /**
  * The newest video goes first and is shown largest. YouTube is only contacted after a visitor presses play.
- * Example: { youtube: "dQw4w9WgXcQ", audience: "individual", title: "Soạn bài cùng AI", text: "Làm từ đầu đến cuối một tiết.", topic: "Giáo viên" }
+ * Example: { youtube: "dQw4w9WgXcQ", title: "Soi lại dự báo doanh số", text: "Làm từ đầu đến cuối trên một bảng mẫu.", topic: "Quản lý bán hàng" }
  */
-export const videos: { youtube: string; audience: Audience; title: string; text: string; topic: string }[] = [];
+export const videos: { youtube: string; title: string; text: string; topic: string }[] = [];
 
 /**
  * A visitor asks for an ebook through the contact form and receives it on Zalo.
- * Example: { id: "mau-ai-van-phong", audience: "individual", title: "Mẫu AI cho người đi làm", text: "24 trang, PDF.", topic: "Văn phòng" }
+ * Example: { id: "quy-trinh-ban-hang", title: "Quy trình bán hàng một trang", text: "24 trang, PDF.", topic: "Quản lý bán hàng" }
  */
-export const ebooks: { id: string; audience: Audience; title: string; text: string; topic: string }[] = [];
+export const ebooks: { id: string; title: string; text: string; topic: string }[] = [];
 
 export type LibraryKind = "video" | "article" | "ebook" | "prompt";
 
 export const libraryUi: Localized<{
-  audience: string;
-  audiences: Record<Audience, string>;
   kind: string;
   kinds: Record<LibraryKind | "all", string>;
   search: string;
@@ -40,8 +36,6 @@ export const libraryUi: Localized<{
   selected: string;
 }> = {
   vi: {
-    audience: "Nội dung dành cho",
-    audiences: { individual: "Cho cá nhân", business: "Cho doanh nghiệp" },
     kind: "Loại nội dung",
     kinds: { all: "Tất cả", video: "Video", article: "Bài viết", ebook: "Ebook", prompt: "Mẫu cho Claude" },
     search: "Tìm trong thư viện",
@@ -56,8 +50,6 @@ export const libraryUi: Localized<{
     selected: "Đã chọn sẵn, bấm Ctrl+C hoặc ⌘+C để chép.",
   },
   en: {
-    audience: "Content for",
-    audiences: { individual: "For individuals", business: "For companies" },
     kind: "Type of content",
     kinds: { all: "All", video: "Videos", article: "Articles", ebook: "Ebooks", prompt: "Claude prompts" },
     search: "Search the library",

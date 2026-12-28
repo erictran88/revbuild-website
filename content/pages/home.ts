@@ -17,29 +17,30 @@ export type HomeContent = {
     split: string;
     you: string;
     ai: string;
-    next: Record<"individual" | "business", Section & { button: string }>;
+    next: Section & { button: string };
     read: string;
   };
-  library: { title: string; all: string };
-  help: { title: string } & Record<"individual" | "business", Section & { points: string[]; button: string }>;
+  work: { title: string; when: string; parts: (Section & { pain: string })[]; button: string };
+  /** `first`: folder names in content/articles, shown before the others. */
+  library: { title: string; all: string; first: string[] };
   founder: Section & { button: string };
 };
 
 const vi: HomeContent = {
   seo: {
-    title: "Đưa AI vào việc bạn đang làm",
-    description: "Chọn nghề và việc đang vướng, nhận ngay cách làm cùng AI. Tư vấn 1:1 cho người không rành công nghệ, và xây quy trình bán hàng với CRM và AI cho doanh nghiệp SME.",
+    title: "Tư vấn Sales và Marketing cho doanh nghiệp SME",
+    description: "Làm rõ quy trình bán hàng và marketing trước, rồi đưa CRM và AI vào đúng chỗ. Chọn chỗ đang vướng để nhận ngay cách làm.",
   },
   hero: {
-    title: "Việc nào đang lấy hết thời\u00a0gian của\u00a0bạn?",
+    title: "Sales và\u00a0Marketing đang vướng ở\u00a0đâu?",
     /** The part of the title in green. */
-    accent: "thời\u00a0gian của\u00a0bạn?",
-    text: "Chọn nghề và việc đang vướng. Bạn nhận ngay cách làm cùng Claude, không cần biết công nghệ.",
+    accent: "đang vướng ở\u00a0đâu?",
+    text: "RevBuild giúp doanh nghiệp SME làm rõ quy trình trước, rồi đưa CRM và AI vào. Chọn chỗ đang vướng để nhận ngay cách làm.",
   },
   finder: {
     sentence: ["Tôi là", "tuần nào cũng đau đầu\u00a0vì"],
-    roleLabel: "Nghề của bạn",
-    taskLabel: "Việc đang vướng",
+    roleLabel: "Vai trò của bạn",
+    taskLabel: "Chỗ đang vướng",
     prompt: "Đưa mẫu này cho Claude",
     fillIn: "Điền phần trong [ngoặc] rồi mới gửi.",
     noAccount: "Chưa có tài khoản Claude?",
@@ -47,32 +48,24 @@ const vi: HomeContent = {
     split: "Ai làm phần nào",
     you: "Bạn",
     ai: "Claude",
-    next: {
-      individual: { title: "Muốn có người làm\u00a0cùng?", text: "Một buổi 1:1 với Eric, làm trên chính việc của bạn.", button: "Nhận tư vấn 1:1" },
-      business: { title: "Muốn cả đội cùng làm\u00a0được?", text: "Eric cùng bạn dựng quy trình, rồi đưa CRM và AI vào.", button: "Trao đổi 30 phút" },
-    },
+    next: { title: "Muốn cả đội cùng làm\u00a0được?", text: "Eric cùng bạn dựng quy trình, rồi đưa CRM và AI vào.", button: "Trao đổi 30 phút" },
     read: "Đọc thêm:",
   },
-  library: { title: "Xem, đọc, rồi làm\u00a0thử", all: "Xem cả thư viện" },
-  help: {
-    title: "Khi bạn muốn có người làm\u00a0cùng",
-    individual: {
-      title: "Cá nhân: tư vấn 1:1",
-      text: "Mang một việc thật tới, hai bên làm lại việc đó cùng Claude.",
-      points: ["Thử AI rồi mà câu trả lời chung chung", "Tối nào cũng mang việc về nhà", "Không biết dữ liệu nào không nên đưa vào AI"],
-      button: "Xem buổi 1:1",
-    },
-    business: {
-      title: "Doanh nghiệp SME: Sales và Marketing",
-      text: "Chốt quy trình trước, rồi đưa CRM và AI vào đúng chỗ.",
-      points: ["Lead về nhưng không ai theo đến cùng", "Mỗi người bán một kiểu, dự báo theo cảm giác", "Đã mua CRM mà đội không nhập liệu"],
-      button: "Xem cách triển khai",
-    },
+  work: {
+    title: "Ba việc RevBuild làm cùng đội\u00a0bạn",
+    when: "Khi bạn gặp",
+    parts: [
+      { title: "Quy trình", text: "Thống nhất các bước bán hàng, và ai chịu trách nhiệm ở từng bước.", pain: "Mỗi người bán một kiểu, lead không ai theo đến cùng." },
+      { title: "CRM", text: "Thiết lập theo quy trình đã chốt, chỉ giữ dữ liệu có người dùng đến.", pain: "Đã mua CRM mà đội không nhập, sếp vẫn phải hỏi từng người." },
+      { title: "AI", text: "Claude tìm hiểu, soạn nháp và nhắc việc. Người của bạn duyệt trước khi gửi.", pain: "Đội mất nhiều giờ tìm hiểu khách, viết bài và soạn email." },
+    ],
+    button: "Xem cách triển khai",
   },
+  library: { title: "Xem, đọc, rồi làm\u00a0thử", all: "Xem cả thư viện", first: ["crm-unclear-process", "content-week-with-ai", "pipeline-stage-definitions"] },
   founder: {
     title: "Eric Tran trực tiếp tư vấn cho\u00a0bạn",
     text: "15 năm bán phần mềm cho doanh nghiệp, phần lớn thời gian ngồi với người bán hàng và người quản lý để hiểu công việc của họ đang vướng\u00a0ở\u00a0đâu.",
-    button: "Kể việc bạn đang vướng",
+    button: "Trao đổi 30 phút, miễn phí",
   },
 };
 

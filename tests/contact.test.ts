@@ -38,7 +38,7 @@ describe("contact schema", () => {
     expect(errorsFor({ phone: "", contactMethod: "email" })).toEqual({});
   });
   it("lets the short form leave only a Zalo number and a few words", () => {
-    const seat = { inquiryType: "one-on-one", contactMethod: "zalo", company: "", email: "", goal: "Báo giá" };
+    const seat = { inquiryType: "public-workshop", contactMethod: "zalo", company: "", email: "", goal: "Báo giá" };
     expect(errorsFor(seat)).toEqual({});
     expect(errorsFor({ ...seat, inquiryType: "sme-consulting" })).toEqual({ company: "required" });
     expect(errorsFor({ ...seat, contactMethod: "email" })).toEqual({ email: "required" });
@@ -100,8 +100,8 @@ describe("delivery", () => {
     expect(JSON.parse(f.mock.calls[1][1]!.body as string)).not.toHaveProperty("reply_to");
   });
   it("writes an email a person can read, with a Zalo link and no empty rows", () => {
-    const { subject, text } = inquiryEmail({ ...valid, inquiryType: "one-on-one", contactMethod: "zalo", company: "", email: "", phone: "0900 000 000" }, new Date("2027-01-05T02:30:00Z"));
-    expect(subject).toBe("Tư vấn 1:1: Nguyễn Văn A");
+    const { subject, text } = inquiryEmail({ ...valid, inquiryType: "public-workshop", contactMethod: "zalo", company: "", email: "", phone: "0900 000 000" }, new Date("2027-01-05T02:30:00Z"));
+    expect(subject).toBe("Giữ chỗ workshop: Nguyễn Văn A");
     expect(text).toContain("https://zalo.me/84900000000");
     expect(text).toContain(valid.goal);
     expect(text).toContain("09:30");

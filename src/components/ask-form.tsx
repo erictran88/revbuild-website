@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { contactForm } from "@content/contact-form";
-import { businessInquiries } from "@content/inquiry-types";
-import { audiences, ebooks, type Audience } from "@content/library";
+import { ebooks } from "@content/library";
 import { askForm as t } from "@content/pages/consulting";
 import { tasks } from "@content/tasks";
 import { buttonClass } from "@/components/button";
@@ -14,30 +13,19 @@ import type { Locale } from "@/lib/i18n";
 
 const fields: Field[] = ["fullName", "phone", "company", "goal", "consent"];
 
-/**
- * The short form: name, Zalo, the problem, and the company for businesses.
- * With `audience` it is fixed. Without it the visitor chooses, and links can choose for them:
- * /contact?type=sme-consulting, plus &viec=lead or ?ebook=… to fill in the first sentence.
- */
-export function AskForm({ locale, audience }: { locale: Locale; audience?: Audience }) {
-  const [chosen, setChosen] = useState<Audience>(audience ?? "individual");
-  const business = chosen === "business";
+/** The short form: name, Zalo, company and the problem. Links can fill in the first sentence: /contact?viec=lead or ?ebook=… */
+export function AskForm({ locale }: { locale: Locale }) {
   const shared = contactForm[locale];
-  const { formRef, status, errors, submitError, onSubmit } = useInquiry(locale, fields, { inquiryType: business ? "sme-consulting" : "one-on-one", contactMethod: "zalo" });
+  const { formRef, status, errors, submitError, onSubmit } = useInquiry(locale, fields, { inquiryType: "sme-consulting", contactMethod: "zalo" });
 
   useEffect(() => {
-    const read = () => {
-      if (audience) return;
-      const params = new URLSearchParams(location.search);
-      const task = tasks.find((x) => x.id === params.get("viec"));
-      const ebook = ebooks.find((x) => x.id === params.get("ebook"));
-      if (businessInquiries.includes(params.get("type") ?? "") || (ebook ?? task?.role)?.audience === "business") setChosen("business");
-      const goal = formRef.current?.elements.namedItem("goal");
-      const words = ebook ? t.fromEbook(ebook.title) : task && (task.role.audience === "business" ? t.fromPain : t.fromTask)(task.label);
-      if (words && goal instanceof HTMLTextAreaElement && !goal.value) goal.value = words;
-    };
-    read();
-  }, [audience, formRef]);
+    const params = new URLSearchParams(location.search);
+    const task = tasks.find((x) => x.id === params.get("viec"));
+    const ebook = ebooks.find((x) => x.id === params.get("ebook"));
+    const goal = formRef.current?.elements.namedItem("goal");
+    const words = ebook ? t.fromEbook(ebook.title) : task && t.fromPain(task.label);
+    if (words && goal instanceof HTMLTextAreaElement && !goal.value) goal.value = words;
+  }, [formRef]);
 
   if (status === "sent") {
     return (
@@ -61,15 +49,10 @@ export function AskForm({ locale, audience }: { locale: Locale; audience?: Audie
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative grid gap-4">
-      {!audience && (
-        <div role="group" aria-label={t.audience} className="switch mb-2 w-full">
-          {audiences.map((a) => <button key={a} type="button" aria-pressed={chosen === a} onClick={() => setChosen(a)} className="grow">{t.audiences[a]}</button>)}
-        </div>
-      )}
       <div>{label("fullName", t.fullName)}<input {...props("fullName")} type="text" autoComplete="name" className={control} />{error("fullName")}</div>
       <div>{label("phone", t.phone)}<input {...props("phone")} type="tel" autoComplete="tel" className={control} />{error("phone")}</div>
-      {business && <div>{label("company", t.company)}<input {...props("company")} type="text" autoComplete="organization" className={control} />{error("company")}</div>}
-      <div>{label("goal", t.goal[chosen])}<textarea {...props("goal")} rows={4} className={control} />{error("goal")}</div>
+      <div>{label("company", t.company)}<input {...props("company")} type="text" autoComplete="organization" className={control} />{error("company")}</div>
+      <div>{label("goal", t.goal)}<textarea {...props("goal")} rows={4} className={control} />{error("goal")}</div>
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>

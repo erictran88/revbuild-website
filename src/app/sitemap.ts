@@ -21,7 +21,7 @@ const same = (path: string): Paths => Object.fromEntries(locales.map((l) => [l, 
 
 /** Placeholder products and articles are left out until they are replaced with real content. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/learn", "/personal", "/business", "/apply", "/build", "/services", "/about", "/contact", ...useCases.map((u) => `/apply/${u.slug}`)].filter(isLivePage).flatMap((p) => entries(same(p)));
+  const pages = ["/", "/learn", "/business", "/apply", "/build", "/services", "/about", "/contact", ...useCases.map((u) => `/apply/${u.slug}`)].filter(isLivePage).flatMap((p) => entries(same(p)));
   const built = products.filter((p) => !p.placeholder && isLivePage("/build")).flatMap((p) => entries(same(`/build/${p.slug}`)));
 
   const seen = new Set<string>();

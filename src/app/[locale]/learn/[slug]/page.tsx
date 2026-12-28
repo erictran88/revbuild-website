@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { articleCategories, audienceOf } from "@content/articles/categories";
+import { articleCategories } from "@content/articles/categories";
 import { mainNav } from "@content/navigation";
 import { site } from "@content/site";
 import { tasks } from "@content/tasks";
@@ -66,8 +66,7 @@ export default async function ArticlePage({ params }: Props) {
   const { locale, article } = await load(params);
   const t = ui[locale];
   const url = `${siteUrl}${localePath(locale, `/learn/${article.slug}`)}`;
-  const audience = audienceOf(article.category);
-  const next = getLibrary(locale).filter((i) => i.kind === "article" && i.audience === audience && i.id !== article.key).slice(0, 3);
+  const next = getLibrary(locale).filter((i) => i.kind === "article" && i.id !== article.key).slice(0, 3);
   // Tasks are written in Vietnamese only.
   const tryOut = locale === "vi" ? tasks.filter((x) => x.article === article.key) : [];
   return (
@@ -83,7 +82,7 @@ export default async function ArticlePage({ params }: Props) {
               <span>{t.readMin(article.minutes)}</span>
             </p>
           </div>
-          <Cover id={article.key} audience={audience} image={article.cover} />
+          <Cover id={article.key} image={article.cover} />
         </header>
         <div className="border-y border-line bg-white">
           <div className="wrap grid justify-between gap-x-16 gap-y-14 py-[clamp(3rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,42rem)_21rem]">
@@ -124,7 +123,7 @@ export default async function ArticlePage({ params }: Props) {
                   <ul className="mt-4 space-y-5">
                     {next.map((i) => (
                       <li key={i.id} className="group relative grid grid-cols-[6.5rem_1fr] items-center gap-4">
-                        <Cover id={i.id} audience={i.audience} image={i.cover} className="rounded-sm [&_.line-art]:[stroke-width:1.25]" />
+                        <Cover id={i.id} image={i.cover} className="rounded-sm [&_.line-art]:[stroke-width:1.25]" />
                         <Link href={i.href!} className="leading-snug font-medium decoration-accent decoration-2 underline-offset-4 before:absolute before:inset-0 group-hover:underline">{i.title}</Link>
                       </li>
                     ))}
@@ -135,7 +134,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </div>
       </article>
-      <FinalCta locale={locale} kind={audience === "business" ? "business" : "personal"} />
+      <FinalCta locale={locale} kind="business" />
       {!article.placeholder && (
         <JsonLd
           data={{

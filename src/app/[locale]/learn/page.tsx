@@ -18,7 +18,7 @@ export default async function LearnPage({ params }: PageProps<"/[locale]/learn">
     <>
       <PageHeader title={learnPage[locale].headline} intro={learnPage[locale].intro} />
       <section className="bg-white"><div className="wrap section-y"><Library items={getLibrary(locale)} locale={locale} /></div></section>
-      <FinalCta locale={locale} kind="personal" />
+      <FinalCta locale={locale} kind="business" />
     </>
   );
 }

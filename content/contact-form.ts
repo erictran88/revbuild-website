@@ -37,7 +37,6 @@ export const contactForm: Localized<FormCopy> = {
     selectPrompt: "Chọn một mục",
     groups: { individual: "Cho cá nhân", business: "Cho doanh nghiệp", other: "Khác" },
     inquiryTypes: {
-      "one-on-one": "Tư vấn 1:1",
       "sme-consulting": "Tư vấn quy trình bán hàng, CRM và AI",
       "public-workshop": "Nhận lịch workshop mở",
       "corporate-workshop": "Workshop cho doanh nghiệp",
@@ -87,7 +86,6 @@ export const contactForm: Localized<FormCopy> = {
     selectPrompt: "Choose one",
     groups: { individual: "For individuals", business: "For businesses", other: "Other" },
     inquiryTypes: {
-      "one-on-one": "One-on-one session",
       "sme-consulting": "Sales process, CRM and AI",
       "public-workshop": "Public workshop dates",
       "corporate-workshop": "Corporate workshop",

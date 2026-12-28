@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { audiences, libraryUi, type Audience, type LibraryKind } from "@content/library";
+import { useState } from "react";
+import { libraryUi, type LibraryKind } from "@content/library";
 import { CopyPrompt } from "@/components/copy-prompt";
 import { Cover } from "@/components/cover";
 import { FilterChips } from "@/components/filter-chips";
@@ -12,26 +12,13 @@ import type { LibraryItem } from "@/lib/library";
 import { matches } from "@/lib/search";
 
 const kinds: LibraryKind[] = ["video", "article", "ebook", "prompt"];
-/** The `short` version is on the homepage. The full one adds search and keeps the audience in the URL: ?cho=doanh-nghiep */
+/** The `short` version is on the homepage. The full one adds search. */
 export function Library({ items, locale, short }: { items: LibraryItem[]; locale: Locale; short?: boolean }) {
   const t = libraryUi[locale];
-  const [audience, setAudience] = useState<Audience>("individual");
   const [kind, setKind] = useState<LibraryKind | "all">("all");
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const read = () => { if (!short && new URLSearchParams(location.search).get("cho") === "doanh-nghiep") setAudience("business"); };
-    read();
-  }, [short]);
-
-  function pick(next: Audience) {
-    setAudience(next);
-    setKind("all");
-    if (!short) history.replaceState(null, "", next === "business" ? "?cho=doanh-nghiep" : location.pathname);
-  }
-
-  const mine = items.filter((i) => i.audience === audience);
-  const found = mine.filter((i) => (kind === "all" || i.kind === kind) && matches([i.title, i.text, i.topic, i.prompt].join(" "), query));
+  const found = items.filter((i) => (kind === "all" || i.kind === kind) && matches([i.title, i.text, i.topic, i.prompt].join(" "), query));
   const of = (k: LibraryKind) => found.filter((i) => i.kind === k);
   let [films, cards, prompts] = [of("video"), [...of("article"), ...of("ebook")], of("prompt")];
   if (short) {
@@ -45,14 +32,11 @@ export function Library({ items, locale, short }: { items: LibraryItem[]; locale
   // The full library opens with the newest piece, large, and two more beside it.
   const lead = !short && cards.length >= 3 ? cards.slice(0, 3) : [];
   const rest = cards.slice(lead.length);
-  const options = (["all", ...kinds] as const).filter((k) => k === "all" || mine.some((i) => i.kind === k)).map((k) => ({ value: k, label: t.kinds[k] }));
+  const options = (["all", ...kinds] as const).filter((k) => k === "all" || items.some((i) => i.kind === k)).map((k) => ({ value: k, label: t.kinds[k] }));
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <div role="group" aria-label={t.audience} className="switch">
-          {audiences.map((a) => <button key={a} type="button" aria-pressed={audience === a} onClick={() => pick(a)}>{t.audiences[a]}</button>)}
-        </div>
         <FilterChips label={t.kind} options={options} value={kind} onChange={setKind} />
         {!short && (
           <input type="search" aria-label={t.search} placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} className="min-h-12 w-full rounded-sm border border-control bg-white px-4 placeholder:text-muted lg:ml-auto lg:w-72" />
@@ -108,7 +92,7 @@ function LibraryCard({ item, locale, look = "normal" }: { item: LibraryItem; loc
   const side = look === "side";
   return (
     <li className={`group relative ${look === "large" ? "lg:row-span-2" : ""} ${side ? "grid content-start gap-x-6 sm:grid-cols-2 sm:items-center" : ""}`}>
-      <Cover id={item.id} audience={item.audience} image={item.cover} />
+      <Cover id={item.id} image={item.cover} />
       <div className={side ? "mt-4 sm:mt-0" : "mt-4"}>
         <p className="text-sm font-semibold text-muted">{libraryUi[locale].kinds[item.kind]}, {item.topic}</p>
         <h3 className={`wide mt-1 ${look === "large" ? "text-[clamp(1.375rem,2.4vw,2rem)] leading-tight" : "text-xl leading-snug"}`}>

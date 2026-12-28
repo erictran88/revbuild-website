@@ -13,7 +13,7 @@ Nhiều người ngại dùng AI vì sợ lộ thông tin. Cũng có người d�
 ## Những thứ nên giữ lại
 
 - Mật khẩu, mã OTP, số thẻ, số căn cước.
-- Tên, số điện thoại, địa chỉ của khách hàng, học sinh, bệnh nhân.
+- Tên, số điện thoại, địa chỉ của khách hàng, ứng viên, nhân viên.
 - Lương, hợp đồng, giá vốn và những gì công ty ghi là mật.
 - Tài liệu của người khác mà bạn đã hứa không chia sẻ.
 
@@ -30,4 +30,4 @@ Với bảng tính, chỉ dán dòng tiêu đề và hai ba dòng dữ liệu gi
 ## Hai việc nên làm hôm nay
 
 1. Mở phần cài đặt của Claude, tìm mục về quyền riêng tư và xem nội dung trò chuyện có được dùng để huấn luyện AI không. Tắt nếu bạn không muốn.
-2. Hỏi công ty hoặc trường xem đã có quy định về AI chưa. Nếu có, quy định đó đứng trên mọi lời khuyên trong bài này.
+2. Hỏi công ty xem đã có quy định về AI chưa. Nếu có, quy định đó đứng trên mọi lời khuyên trong bài này.

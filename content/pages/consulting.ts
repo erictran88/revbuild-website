@@ -1,42 +1,15 @@
-/** The two service pages: /personal and /business, and the short form they share. Vietnamese only for now. */
-import type { Audience } from "@content/library";
+/** The service page, /business, and the short form. Vietnamese only for now. */
 
 type Item = { title: string; text: string };
-
-export const personalPage = {
-  seo: {
-    title: "Tư vấn AI 1:1 cho người không rành công nghệ",
-    description: "Buổi 1:1 với Eric Tran trên chính công việc của bạn: soạn bài, báo cáo, bảng tính, đề xuất. Không cần biết code.",
-  },
-  headline: "Không rành công nghệ vẫn dùng được\u00a0AI",
-  accent: "vẫn dùng được\u00a0AI",
-  intro: "Buổi 1:1 với Eric, dùng Claude trên chính công việc của bạn. Không cần biết code, không cần cài đặt gì phức tạp.",
-  button: "Kể việc bạn đang vướng",
-  jobs: { title: "Thường bắt đầu từ những việc\u00a0này", text: "Bấm vào một việc để xem cách làm và chép mẫu miễn phí." },
-  session: {
-    title: "Một buổi diễn ra thế\u00a0nào",
-    steps: [
-      { title: "Gửi trước một việc", text: "Bạn kể việc đang tốn thời gian nhất và cách bạn đang làm." },
-      { title: "Làm lại việc đó cùng Claude", text: "Hai bên làm từ đầu đến cuối, trên tư liệu thật đã bỏ thông tin riêng tư." },
-      { title: "Mang về để tự làm", text: "Bạn giữ mẫu yêu cầu, các bước và danh sách điều cần kiểm tra." },
-    ] satisfies Item[],
-  },
-  fit: {
-    yes: { title: "Hợp với bạn khi", items: ["Bạn có một việc lặp lại, tuần nào cũng làm", "Bạn đã thử AI nhưng chưa dùng được kết quả", "Bạn muốn tự làm được sau buổi học"] },
-    no: { title: "Chưa hợp khi", items: ["Bạn muốn học lập trình", "Bạn muốn Claude làm thay hoàn toàn, không cần xem lại", "Bạn cần người dạy chuyên môn của nghề bạn"] },
-    note: "Bạn hiểu nghề của mình. Eric giúp bạn giao đúng phần việc cho Claude.",
-  },
-  form: { title: "Kể việc bạn đang\u00a0vướng", text: "Một câu cũng được. Eric đọc và nhắn lại cho bạn qua Zalo.", note: "Eric báo phí trước khi chốt lịch. Bạn chưa phải trả gì khi gửi form này." },
-};
 
 export const businessPage = {
   seo: {
     title: "Tư vấn quy trình bán hàng, CRM và AI cho doanh nghiệp SME",
     description: "Xây quy trình Sales và Marketing rõ ràng trước, rồi đưa CRM và AI vào đúng chỗ. Buổi trao đổi đầu dài 30 phút, miễn phí.",
   },
-  headline: "Quy trình bán hàng rõ\u00a0trước, CRM và AI theo\u00a0sau",
+  headline: "Quy trình rõ\u00a0trước, CRM và AI theo\u00a0sau",
   accent: "rõ\u00a0trước",
-  intro: "Dành cho doanh nghiệp SME muốn đội bán hàng làm cùng một cách, và người quản lý thấy rõ việc gì đang diễn ra.",
+  intro: "Dành cho doanh nghiệp SME muốn Sales và Marketing làm cùng một cách, và người quản lý thấy rõ việc gì đang diễn ra.",
   button: "Trao đổi 30 phút, miễn phí",
   pains: {
     title: "Bạn có đang gặp những điều\u00a0này?",
@@ -71,21 +44,18 @@ export const businessPage = {
       { title: "AI có tự gửi gì cho khách của tôi không?", text: "Không. Claude tìm, soạn và nhắc. Người của bạn duyệt trước khi gửi." },
     ] satisfies Item[],
   },
-  form: { title: "Đội bán hàng của bạn đang vướng ở\u00a0đâu?", text: "Mô tả ngắn là đủ. Eric đọc và nhắn Zalo để hẹn 30 phút trao đổi.", note: "Báo giá sau khi hai bên đã rõ phạm vi." },
+  form: { title: "Kể cho Eric chỗ đội bạn đang\u00a0vướng", text: "Mô tả ngắn là đủ. Eric đọc và nhắn Zalo để hẹn 30 phút trao đổi.", note: "Báo giá sau khi hai bên đã rõ phạm vi." },
 };
 
 /** Four fields at most. Replies go through Zalo. */
 export const askForm = {
-  audience: "Bạn liên hệ cho",
-  audiences: { individual: "Cá nhân", business: "Doanh nghiệp" } satisfies Record<Audience, string>,
   fullName: "Tên của bạn",
   phone: "Số Zalo",
   company: "Tên công ty",
-  goal: { individual: "Việc bạn muốn làm cùng Claude", business: "Chỗ đội bạn đang vướng" } satisfies Record<Audience, string>,
+  goal: "Chỗ đội bạn đang vướng",
   consent: "RevBuild được liên hệ với tôi qua Zalo về yêu cầu này",
   submit: "Gửi cho Eric",
   /** Written into the form when the visitor comes from a task or an ebook. */
-  fromTask: (label: string) => `Tôi muốn làm cùng Claude: ${label}.`,
   fromPain: (label: string) => `Công ty tôi đang gặp: ${label}.`,
   fromEbook: (title: string) => `Tôi muốn nhận ebook: ${title}.`,
   success: { title: "Eric đã nhận được.", text: "Eric sẽ nhắn Zalo cho bạn." },

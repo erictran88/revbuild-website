@@ -8,7 +8,6 @@ import { contactForm } from "@content/contact-form";
 import { offers } from "@content/offers";
 import * as pages from "@content/pages/others";
 import { liveLocales } from "@content/launch";
-import { audiences } from "@content/library";
 import { roles, tasks } from "@content/tasks";
 import { products } from "@content/products";
 import { useCases } from "@content/use-cases";
@@ -74,7 +73,7 @@ describe("bilingual content", () => {
 
 describe("homepage tasks and library", () => {
   it("lets every visitor finish the sentence and get a complete answer", () => {
-    expect(new Set(roles.map((r) => r.audience))).toEqual(new Set(["individual", "business"]));
+    for (const r of roles) expect(r.tasks.length, r.id).toBeGreaterThanOrEqual(3);
     for (const t of tasks) {
       expect(t.id, "ids are used in links").toMatch(/^[a-z]+(-[a-z]+)*$/);
       expect(t.steps.map((s) => s.who), t.id).toEqual(["you", "ai", "you", "ai", "you"]);
@@ -83,11 +82,11 @@ describe("homepage tasks and library", () => {
       if (t.article) expect(article?.placeholder, `${t.id} → ${t.article}`).toBe(false);
     }
   });
-  it("has something for both audiences, and no id twice", () => {
+  it("has articles and prompts, and no id twice", () => {
     const items = getLibrary("vi");
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
-    for (const audience of audiences)
-      for (const kind of ["article", "prompt"]) expect(items.filter((i) => i.audience === audience && i.kind === kind).length, `${audience} ${kind}`).toBeGreaterThanOrEqual(3);
+    for (const kind of ["article", "prompt"]) expect(items.filter((i) => i.kind === kind).length, kind).toBeGreaterThanOrEqual(3);
+    for (const id of home.vi.library.first) expect(items.some((i) => i.id === id), id).toBe(true);
     for (const i of items) expect(i.href || i.prompt || i.kind === "video", i.id).toBeTruthy();
     expect(getLibrary("en").some((i) => i.kind === "prompt")).toBe(false);
   });

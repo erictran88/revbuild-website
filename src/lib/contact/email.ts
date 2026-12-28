@@ -9,7 +9,7 @@ export const zaloLink = (phone: string) => `https://zalo.me/${phone.replace(/\D/
 /** The message RevBuild receives. It leaves out everything the visitor did not fill in. */
 export function inquiryEmail(input: ContactInput, submittedAt: Date) {
   const workshop = input.inquiryType === "public-workshop";
-  const goal = input.inquiryType === "sme-consulting" ? "Chỗ đang vướng" : workshop || input.inquiryType === "one-on-one" ? "Việc muốn làm cùng Claude" : "Điều muốn đạt được";
+  const goal = input.inquiryType === "sme-consulting" ? "Chỗ đang vướng" : workshop ? "Việc muốn làm cùng Claude" : "Điều muốn đạt được";
   const subject = `${workshop ? "Giữ chỗ workshop" : t.inquiryTypes[input.inquiryType]}: ${input.fullName}${input.company && `, ${input.company}`}`;
   const rows: [string, string][] = [
     ["Tên", input.fullName],

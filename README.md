@@ -30,7 +30,7 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 ## Việc cần làm trước khi go-live
 
 - [ ] Đặt nơi nhận form: `CONTACT_WEBHOOK_URL` hoặc bộ biến Resend. **Chưa đặt thì form báo lỗi cho khách.** Gửi thử một lần trên bản production.
-- [ ] Duyệt lời hứa và cách làm việc ở trang Cá nhân và Doanh nghiệp (`content/pages/consulting.ts`), cùng 12 mẫu yêu cầu trong `content/tasks.ts`.
+- [ ] Duyệt lời hứa và cách làm việc ở trang Dịch vụ (`content/pages/consulting.ts`), cùng 9 mẫu yêu cầu trong `content/tasks.ts`.
 - [ ] Duyệt tiểu sử trong `content/founder.ts`, thêm ảnh và liên kết.
 - [ ] Đọc lại các bài viết đang đăng. Bài còn là mẫu thì không hiện trong thư viện: tìm `placeholder: true` trong thư mục `content/`.
 - [ ] Xin Anthropic xác nhận cách nhắc tên Claude: trang Về RevBuild (`content/pages/about.ts`), chủ đề "Claude thực hành" và bài viết về Claude. Không dùng logo của họ.
@@ -43,7 +43,7 @@ Mở http://localhost:3000. Muốn thử form khi chưa có nơi nhận, đặt 
 ```
 content/                 Toàn bộ nội dung. Sửa chữ ở đây, không cần động vào giao diện
   launch.ts              TRANG VÀ NGÔN NGỮ NÀO ĐANG MỞ cho khách xem
-  tasks.ts               CÂU Ở TRANG CHỦ: nghề, việc đang vướng, mẫu yêu cầu, ai làm phần nào
+  tasks.ts               CÂU Ở TRANG CHỦ: vai trò, chỗ đang vướng, mẫu yêu cầu, ai làm phần nào
   library.ts             THƯ VIỆN: video, ebook, nhãn bộ lọc
   sales-prompts.ts       12 mẫu yêu cầu cho người bán hàng
   offers.ts              (trang đang ẩn) WORKSHOP, DỊCH VỤ, GIÁ, lịch workshop
@@ -54,10 +54,10 @@ content/                 Toàn bộ nội dung. Sửa chữ ở đây, không c�
   inquiry-types.ts       Loại yêu cầu, dùng chung cho URL và form
   founder.ts  contact.ts Hồ sơ founder, thông tin liên hệ công khai
   contact-form.ts  ui.ts Nhãn form, thông báo lỗi, nhãn giao diện
-  pages/                 Nội dung từng trang và thẻ SEO. consulting.ts là trang Cá nhân và Doanh nghiệp
+  pages/                 Nội dung từng trang và thẻ SEO. consulting.ts là trang Dịch vụ (/business)
   articles/<tên>/        vi.md và en.md của cùng một bài viết
 src/
-  app/[locale]/          Các trang: learn, personal, business, apply, build, services, about, contact
+  app/[locale]/          Các trang: learn, business, apply, build, services, about, contact
   app/api/contact/       Nhận form
   app/og/                Ảnh chia sẻ mạng xã hội, tự tạo lúc build
   app/globals.css        Design token: màu, cỡ chữ, khoảng cách
@@ -69,7 +69,9 @@ tests/  e2e/             Unit test và test trình duyệt
 
 ## Mở và ẩn trang
 
-Web đang mở: trang chủ, Thư viện (`/learn`), Cá nhân (`/personal`), Doanh nghiệp (`/business`) và Liên hệ, chỉ tiếng Việt. Các trang Ứng dụng, Xây dựng, Workshop & Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
+RevBuild chỉ phục vụ doanh nghiệp SME, về Sales và Marketing. Trang và nội dung cho cá nhân đã gỡ, bản cũ nằm trong lịch sử git.
+
+Web đang mở: trang chủ, Dịch vụ (`/business`), Thư viện (`/learn`) và Liên hệ, chỉ tiếng Việt. Các trang Ứng dụng, Xây dựng, Workshop & Dịch vụ, Về RevBuild và bản tiếng Anh vẫn nằm trong code nhưng tự chuyển về trang chủ.
 
 Mở lại trong `content/launch.ts`: thêm `"/services"` vào `livePages`, hoặc `"en"` vào `liveLocales`. Menu, chân trang và sitemap tự cập nhật. Trước khi mở, thay hết nội dung mẫu của trang đó.
 
@@ -96,9 +98,9 @@ Có thể sửa ngay trên GitHub: mở file, bấm biểu tượng bút chì, l
 
 Loại nội dung nào chưa có gì thì tự ẩn khỏi bộ lọc.
 
-**Thêm nghề hoặc việc ở trang chủ:** sửa `content/tasks.ts`. Mỗi việc có link riêng để chia sẻ, ví dụ `revbuild.vn/vi#soan-bai`. Link phần doanh nghiệp của thư viện: `/vi/learn?cho=doanh-nghiep`.
+**Thêm vai trò hoặc chỗ vướng ở trang chủ:** sửa `content/tasks.ts`. Mỗi việc có link riêng để chia sẻ, ví dụ `revbuild.vn/vi#du-bao`.
 
-Trang chủ, Cá nhân và Doanh nghiệp chỉ có tiếng Việt: phải viết bản tiếng Anh trước khi mở `"en"`.
+Trang chủ và Dịch vụ chỉ có tiếng Việt: phải viết bản tiếng Anh trước khi mở `"en"`.
 
 **Ảnh Eric:** bỏ ảnh vào `public/images/`, rồi điền `photo` trong `content/founder.ts`. Ảnh hiện ở phần giới thiệu Eric, cắt thành hình vuông nên để mặt ở giữa. Chưa có ảnh thì chỉ hiện chữ.
 
@@ -117,7 +119,7 @@ date: 2027-01-15
 Nội dung Markdown.
 ```
 
-`category` là một trong: `fundamentals`, `claude`, `sales`, `marketing`, `productivity`, `business`, `build`. Bài `sales`, `marketing`, `business` nằm ở phần Doanh nghiệp của thư viện, còn lại ở phần Cá nhân. Mỗi ngôn ngữ có slug riêng; nút đổi ngôn ngữ tự tìm đúng bản dịch. **Hình bìa:** điền `cover`, hoặc vẽ thêm một hình cùng tên thư mục bài trong `scenes` của `src/components/scene.tsx`. Trường tùy chọn: `cover` (ảnh 16:9 trong `public/`), `author`, `updated`, `placeholder`. Thời gian đọc được tính tự động.
+`category` là một trong: `fundamentals`, `claude`, `sales`, `marketing`, `productivity`, `business`, `build`. Mỗi ngôn ngữ có slug riêng; nút đổi ngôn ngữ tự tìm đúng bản dịch. **Hình bìa:** điền `cover`, hoặc vẽ thêm một hình cùng tên thư mục bài trong `scenes` của `src/components/scene.tsx`. Trường tùy chọn: `cover` (ảnh 16:9 trong `public/`), `author`, `updated`, `placeholder`. Thời gian đọc được tính tự động.
 
 **Thêm tình huống ứng dụng:** thêm một mục vào `content/use-cases.ts`.
 
@@ -152,7 +154,7 @@ Dữ liệu gửi tới webhook:
 
 ```json
 {
-  "inquiryType": "one-on-one | sme-consulting | public-workshop | corporate-workshop | ai-workflow | custom-project | other",
+  "inquiryType": "sme-consulting | public-workshop | corporate-workshop | ai-workflow | custom-project | other",
   "fullName": "", "email": "", "company": "", "jobTitle": "", "goal": "",
   "budget": "undecided | under-20m | 20-50m | 50-100m | over-100m",
   "contactMethod": "email | phone | zalo", "phone": "",
@@ -162,7 +164,7 @@ Dữ liệu gửi tới webhook:
 }
 ```
 
-- Form ngắn (trang Cá nhân, Doanh nghiệp, Liên hệ) chỉ hỏi tên, số Zalo, việc đang vướng, thêm tên công ty với doanh nghiệp: `inquiryType` là `one-on-one` hoặc `sme-consulting`, `contactMethod` là `zalo`, `email` để trống.
+- Form ngắn (trang Dịch vụ, Liên hệ) chỉ hỏi tên, số Zalo, tên công ty và chỗ đang vướng: `inquiryType` là `sme-consulting`, `contactMethod` là `zalo`, `email` để trống.
 - Công ty bắt buộc với yêu cầu doanh nghiệp. Số điện thoại bắt buộc khi khách chọn gọi điện hoặc Zalo.
 - Web không lưu yêu cầu vào cơ sở dữ liệu. Nơi nhận là nơi duy nhất giữ dữ liệu cá nhân, nên hãy giới hạn người truy cập ở đó.
 - Email miễn phí (Gmail...) vẫn được nhận nhưng đánh dấu `emailKind: "free"` để lọc lead.
@@ -198,7 +200,7 @@ Không sự kiện nào chứa dữ liệu cá nhân. Trong GA4, đánh dấu `g
 **Ý tưởng:** RevBuild là Rev (doanh thu) và Build (xây). Hình chính là bốn khối ghép khít, mỗi khối mang một việc trong ngày làm. Logo là chữ R ghép từ các khối đó.
 
 - **Nền sáng, một màu chữ:** nền trắng ấm, mọi chữ dùng một màu xanh đen. Tiêu đề nét 600, bo tròn.
-- **Ba màu, có nghĩa cố định:** cam đào là cá nhân và việc người làm, xanh bạc hà là doanh nghiệp và việc AI làm, xanh rừng là nút và liên kết.
+- **Ba màu, có nghĩa cố định:** cam đào là việc người làm, xanh bạc hà là việc AI làm, xanh rừng là nút và liên kết.
 - **Nền trang luôn trơn.** Dải màu loang (`.wash`) chỉ dùng cho khung chứa form và nền chờ của video.
 - **Khung nội dung** rộng tối đa 1280px (`wrap`), lề hai bên khoảng 80px trên màn hình 1440.
 - Không đổ bóng, không tiêu đề hai màu.

@@ -4,9 +4,9 @@ type PageIntro = { seo: { title: string; description: string }; headline: string
 
 export const learnPage: Localized<PageIntro> = {
   vi: {
-    seo: { title: "Thư viện AI: bài viết và mẫu yêu cầu làm sẵn", description: "Bài viết và mẫu yêu cầu cho Claude, chép về dùng ngay, cho giáo viên, nhân viên văn phòng, chuyên gia và đội bán hàng." },
+    seo: { title: "Thư viện Sales, Marketing và AI cho SME", description: "Bài viết và mẫu yêu cầu cho Claude về quy trình bán hàng, CRM và nội dung. Chép về dùng ngay cho đội của bạn." },
     headline: "Xem, đọc, rồi làm\u00a0thử",
-    intro: "Chọn phần dành cho bạn. Mỗi nội dung dừng ở một việc bạn thử được ngay hôm nay.",
+    intro: "Về Sales, Marketing và cách đưa AI vào. Mỗi nội dung dừng ở một việc đội bạn thử được ngay hôm nay.",
   },
   en: {
     seo: { title: "Learn Practical AI: Guides and Articles", description: "Guides to using AI and Claude in sales, marketing, productivity, and business operations, written from real work." },
@@ -149,14 +149,14 @@ export const servicesPage: Localized<
 
 export const contactPage: Localized<PageIntro & { nextTitle: string; next: string[]; directTitle: string }> = {
   vi: {
-    seo: { title: "Liên hệ RevBuild: tư vấn 1:1 và doanh nghiệp", description: "Kể việc bạn đang vướng. Eric trực tiếp đọc và nhắn lại qua Zalo. Doanh nghiệp được trao đổi 30 phút miễn phí." },
-    headline: "Kể việc bạn đang\u00a0vướng",
+    seo: { title: "Liên hệ RevBuild: tư vấn Sales và Marketing", description: "Kể chỗ đội bạn đang vướng. Eric trực tiếp đọc và nhắn lại qua Zalo. Buổi trao đổi đầu dài 30 phút, miễn phí." },
+    headline: "Kể chỗ đội bạn đang\u00a0vướng",
     intro: "Mô tả ngắn là đủ. Bạn chưa cần biết giải pháp là gì.",
     nextTitle: "Sau khi bạn gửi",
     next: [
       "Eric trực tiếp đọc yêu cầu của bạn.",
-      "Cá nhân: Eric nhắn Zalo, báo phí rồi hai bên mới chốt lịch.",
-      "Doanh nghiệp: hai bên trao đổi 30 phút, miễn phí. Nếu chưa phù hợp, bạn sẽ được nói thẳng.",
+      "Eric nhắn Zalo để hẹn 30 phút trao đổi, miễn phí.",
+      "Nếu chưa phù hợp, bạn được nói thẳng. Phí chỉ báo khi hai bên đã rõ phạm vi.",
     ],
     directTitle: "Liên hệ trực tiếp",
   },

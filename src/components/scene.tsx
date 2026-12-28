@@ -46,27 +46,6 @@ const scenes = {
       </>
     ),
   },
-  /** Things on the desk of someone who does not work in tech. */
-  personal: {
-    box: "0 0 400 290",
-    art: (
-      <>
-        <g transform="rotate(-7 105 160)">
-          <rect x="34" y="52" width="142" height="196" rx="14" />
-          <path d="M58 86h58M58 116h94M58 138h94M58 160h70M58 196l9 9 17 -19M58 224h94M98 198h54" />
-        </g>
-        <g transform="rotate(4 285 190)">
-          <rect x="188" y="122" width="194" height="136" rx="14" fill="var(--color-paper)" />
-          <path d="M188 156H382M188 190H382M188 224H382M236.5 122V258M285 122V258M333.5 122V258" />
-          <rect x="285" y="190" width="48.5" height="34" fill={green} />
-        </g>
-        <g transform="rotate(6 262 62)">
-          <path d="M224 18h76a10 10 0 0 1 10 10v50l-24 24h-62a10 10 0 0 1 -10 -10V28a10 10 0 0 1 10 -10ZM310 78h-14a10 10 0 0 0 -10 10v14" fill="var(--color-paper)" />
-          <path d="M232 42h58M232 60h40" />
-        </g>
-      </>
-    ),
-  },
   /** Leads from three places join one process, and every step can be counted. */
   business: {
     box: "0 0 440 320",
@@ -78,38 +57,6 @@ const scenes = {
         <path d="M192 100h24M192 90h24M192 110h14M269 101l8 8 15 -17" />
         <path d="M204 140V252M280 140V222M356 140V188" strokeDasharray="1 8" />
         <path d="M160 306H424M182 306V272a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306M258 306V242a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306M334 306V208a6 6 0 0 1 6 -6h32a6 6 0 0 1 6 6V306" />
-      </>
-    ),
-  },
-
-  /** One for each job, keyed by the id in content/tasks.ts. */
-  "giao-vien": {
-    box: "0 0 190 144",
-    art: (
-      <>
-        <rect x="8" y="10" width="174" height="98" rx="12" />
-        <path d="M58 108L44 138M132 108L146 138M30 84L54 38 78 84ZM98 40h58M98 58h36" />
-        <Sq x={144} y={83} s={24} solid />
-      </>
-    ),
-  },
-  "van-phong": {
-    box: "0 0 190 144",
-    art: (
-      <>
-        <rect x="28" y="12" width="134" height="96" rx="12" />
-        <path d="M6 126H184M14 126a10 10 0 0 0 10 10H166a10 10 0 0 0 10 -10M28 44H162M28 76H162M72.5 12V108M117.5 12V108" />
-        <rect x="72.5" y="44" width="45" height="32" fill={green} />
-      </>
-    ),
-  },
-  "chuyen-gia": {
-    box: "0 0 190 144",
-    art: (
-      <>
-        <rect x="16" y="8" width="102" height="128" rx="12" />
-        <path d="M36 34h36M36 54h62M36 70h62M36 86h40M36 114c8 -14 14 -12 11 -3s7 6 11 0 6 4 14 0M142 52h28a12 12 0 0 1 12 12v24a12 12 0 0 1 -12 12h-12l-14 14v-14h-2a12 12 0 0 1 -12 -12V64a12 12 0 0 1 12 -12Z" />
-        <Sq x={156} y={76} s={22} solid />
       </>
     ),
   },

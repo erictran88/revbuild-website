@@ -16,7 +16,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p lang="en" className="mt-4 max-w-[22rem] text-ink-muted">{site.support} {site.model}</p>
         </div>
         <nav aria-label={ui[locale].footerNav}>
-          <ul className="grid grid-cols-2 gap-x-12 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-12">
             {links.map((l) => <li key={l.href}><a href={localePath(locale, l.href)} className="inline-block py-1.5 hover:underline">{l.label[locale]}</a></li>)}
           </ul>
         </nav>

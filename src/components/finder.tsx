@@ -26,13 +26,12 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
   );
 }
 
-/** "Tôi là …, tuần nào cũng đau đầu vì …" and the answer. Every task has its own link: /vi#bao-cao */
+/** "Tôi là …, tuần nào cũng đau đầu vì …" and the answer. Every task has its own link: /vi#du-bao */
 export function Finder({ locale, articles }: { locale: Locale; articles: Record<string, { title: string; href: string }> }) {
   const [id, setId] = useState(tasks[0].id);
   const panel = useRef<HTMLDivElement>(null);
   const task = tasks.find((x) => x.id === id)!;
   const article = task.article && articles[task.article];
-  const next = t.next[task.role.audience];
 
   useEffect(() => {
     const read = () => {
@@ -89,16 +88,16 @@ export function Finder({ locale, articles }: { locale: Locale; articles: Record<
           </ol>
           {article && <p className="mt-6 text-base text-muted">{t.read} <Link href={article.href} className="link-line text-ink">{article.title}</Link></p>}
         </section>
-        <section className={task.youtube ? "" : `soft rounded-sm p-5 sm:p-6 ${task.role.audience === "business" ? "" : "[--cover:var(--color-apricot-tint)]"}`}>
+        <section className={task.youtube ? "" : "soft rounded-sm p-5 sm:p-6"}>
           {task.youtube && <div className="mb-5"><Video id={task.youtube} title={task.title} play={libraryUi[locale].play} /></div>}
-          <h2 className="wide text-item">{next.title}</h2>
-          <p className="mt-2">{next.text}</p>
+          <h2 className="wide text-item">{t.next.title}</h2>
+          <p className="mt-2">{t.next.text}</p>
           <Link
-            href={`${localePath(locale, "/contact")}?type=${task.role.audience === "business" ? "sme-consulting" : "one-on-one"}&viec=${id}`}
+            href={`${localePath(locale, "/contact")}?viec=${id}`}
             data-event="consult_cta_click"
             className={buttonClass("line", "mt-5")}
           >
-            {next.button}
+            {t.next.button}
           </Link>
         </section>
       </div>

@@ -5,7 +5,7 @@ import { ProjectLink, WorkshopLink } from "@/components/cta-links";
 import { localePath, type Locale } from "@/lib/i18n";
 
 /** Closing section. `kind` matches the visitor of each page, so the site doesn't repeat one CTA everywhere. */
-export function FinalCta({ locale, kind = "both" }: { locale: Locale; kind?: "both" | "workshop" | "project" | "personal" | "business" }) {
+export function FinalCta({ locale, kind = "both" }: { locale: Locale; kind?: "both" | "workshop" | "project" | "business" }) {
   const t = finalCta[locale][kind];
   return (
     <section className="on-dark glow-deep text-white">
@@ -17,7 +17,7 @@ export function FinalCta({ locale, kind = "both" }: { locale: Locale; kind?: "bo
         <div className="flex flex-wrap gap-3">
           {kind === "workshop" && <WorkshopLink locale={locale} variant="light" />}
           {kind === "project" && <ProjectLink locale={locale} variant="light" />}
-          {(kind === "personal" || kind === "business") && <ButtonLink href={localePath(locale, `/${kind}`)} variant="light">{cta[kind][locale]}</ButtonLink>}
+          {kind === "business" && <ButtonLink href={localePath(locale, "/business")} variant="light">{cta.business[locale]}</ButtonLink>}
           {kind === "both" && (
             <>
               <ProjectLink locale={locale} variant="light" />

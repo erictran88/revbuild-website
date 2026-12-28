@@ -68,7 +68,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
         </div>
       </section>
 
-      <AskPanel locale={locale} audience="business" {...t.form} />
+      <AskPanel locale={locale} {...t.form} />
     </div>
   );
 }
