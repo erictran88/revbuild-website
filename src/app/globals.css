@@ -18,21 +18,20 @@
   --color-muted: #53605a;
 
   /* Forest green: buttons and links. White text on it. */
-  --color-accent: #1d7a54;
-  --color-accent-tint: #e4f2ea;
+  --color-accent: #057548;
+  --color-accent-tint: #dbf5e7;
   /* Apricot: the work people do. Mint green: the work AI does.
      Always put ink on apricot and green, never white. */
   --color-apricot: #fbdcc0;
-  --color-green: #86cba4;
+  --color-green: #7ee0ae;
   --color-apricot-tint: #fdf0e4;
-  --color-green-tint: #e6f3ea;
-  --color-green-soft: #c5e6d2;
-  /* Edges and small marks only: green, blue, orange tell three things apart side by side. */
-  --color-blue: #2a66bd;
+  --color-green-tint: #dbf5e7;
+  --color-green-soft: #b9ecd1;
+  /* Marks only: what needs attention first. */
   --color-orange: #e07a35;
   /* Orange dark enough to read as text on its tint */
   --color-orange-ink: #98490f;
-  --color-deep: #0f3b2b;
+  --color-deep: #08271c;
   --color-error: #b3261e;
 
   /* On dark (ink) sections */
@@ -162,19 +161,19 @@
   .site-header[data-float] .site-bar { transform: translateY(0.625rem); padding-inline: clamp(0.875rem, 2vw, 1.5rem); gap: clamp(0.5rem, 2vw, 1.75rem); border-color: var(--color-line); background: rgb(255 255 255 / 0.93); backdrop-filter: blur(0.75rem); box-shadow: 0 1rem 2rem -1.5rem rgb(21 36 29 / 0.4); pointer-events: auto; }
 
   /* Small phones: the floating bar may use the page margins too. */
-  @media (max-width: 24.5rem) {
+  @media (max-width: 23.4rem) {
     .site-header[data-float] .site-bar { margin-inline: -0.75rem; }
     .site-bar { gap: 0.5rem; }
   }
 
   /* White carries the page. Color sits on an edge, a word or a soft light, never on a large flat panel. */
   .card { --tone: var(--color-accent); border: 1px solid var(--color-line); border-top: 3px solid var(--tone); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 1.5rem 3rem -2rem rgb(21 36 29 / 0.22); }
-  .wash { border: 1px solid var(--color-line); background: linear-gradient(#edf5f0, var(--color-white)); }
+  .wash { border: 1px solid var(--color-line); background: linear-gradient(#e2f6ea, var(--color-white)); }
   .soft { --cover: var(--color-green-tint); border: 1px solid var(--color-line); background: linear-gradient(var(--cover), var(--color-white)); }
-  .glow { background: radial-gradient(circle at 82% 12rem, #dcf0e4, transparent min(38rem, 85vw)); }
-  .hero-glow { background: linear-gradient(#eaf5ee, var(--color-paper) 85%); }
-  .deep-glow { background: radial-gradient(60rem 34rem at 50% 78%, #1f7a55, transparent) var(--color-deep); }
-  .btn-primary { background: linear-gradient(135deg, var(--color-accent), #26835c); box-shadow: 0 0.625rem 1.25rem -0.75rem rgb(29 122 84 / 0.7); }
+  .glow { background: radial-gradient(circle at 82% 12rem, #c4efd7, transparent min(38rem, 85vw)); }
+  .hero-glow { background: linear-gradient(#d3f3e1, var(--color-paper) 80%); }
+  .deep-glow { background: radial-gradient(60rem 34rem at 50% 78%, #0c8f5b, transparent) var(--color-deep); }
+  .btn-primary { background: var(--color-accent); box-shadow: 0 0.625rem 1.25rem -0.75rem rgb(5 117 72 / 0.7); }
   .btn-primary:hover { background: var(--color-ink); box-shadow: none; }
 
   /* Lines keep the same weight at every size. The homepage line is drawn on, which needs a scaling stroke. */
@@ -192,18 +191,18 @@
   @media (max-width: 40rem) { .tab { flex: 1; flex-direction: column; gap: 0.25rem; font-size: 1rem; } }
 
   /* The colored field that pictures and tools stand on */
-  .stage, .field { border-radius: 1.75rem; background: radial-gradient(90% 80% at 100% 100%, #1f7a55, transparent) , linear-gradient(200deg, #d9efe2, #7cc59d); padding: clamp(0.75rem, 3vw, 2.5rem); }
-  .field { background: linear-gradient(#e6f3ea, #a9d9be); padding: clamp(0.75rem, 4vw, 3.5rem); }
+  .stage, .field { border-radius: 1.75rem; background: radial-gradient(90% 85% at 100% 100%, #057a4b, transparent), linear-gradient(200deg, #bff0d5, #3fc58a); padding: clamp(0.75rem, 3vw, 2.5rem); }
+  .field { background: linear-gradient(#d3f3e1, #62cf9f); padding: clamp(0.75rem, 4vw, 3.5rem); }
 
   /* The last card of a page, half on the page and half on the footer */
-  .closing { padding-top: clamp(3rem, 6vw, 5rem); background: linear-gradient(transparent 60%, var(--color-ink) 60%); }
-  .closing-card { display: grid; align-items: end; gap: 0 2rem; padding-inline: clamp(1.5rem, 5vw, 4.5rem); border: 1px solid var(--color-line); border-top: 4px solid var(--color-accent); border-radius: 1.75rem; background: linear-gradient(120deg, var(--color-white) 45%, #dff1e6); box-shadow: 0 2.5rem 4rem -2.5rem rgb(0 0 0 / 0.45); overflow: hidden; }
+  .closing { margin-bottom: -1px; padding-top: clamp(3rem, 6vw, 5rem); background: linear-gradient(transparent 60%, var(--color-ink) 60%); }
+  .closing-card { display: grid; align-items: end; gap: 0 2rem; padding-inline: clamp(1.5rem, 5vw, 4.5rem); border: 1px solid var(--color-line); border-top: 4px solid var(--color-accent); border-radius: 1.75rem; background: linear-gradient(120deg, var(--color-white) 45%, #cbf1dc); box-shadow: 0 2.5rem 4rem -2.5rem rgb(0 0 0 / 0.45); overflow: hidden; }
   @media (min-width: 64rem) { .closing-card { grid-template-columns: 1.2fr 1fr; } .scene { width: min(100%, 27rem); stroke-width: 2.5; } }
 
   /* One wide card, then two side by side. Pictures run off the bottom edge. */
   .bento { display: grid; gap: 1.25rem; margin-top: clamp(2.25rem, 4vw, 3.25rem); }
-  .bento > li { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 1.75rem; background: linear-gradient(160deg, #1b4d3a, #123f2f); overflow: hidden; }
-  .bento-picture { padding: 0 clamp(1rem, 3vw, 2.25rem); background: radial-gradient(70% 90% at 60% 100%, #4db586, transparent); }
+  .bento > li { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 1.75rem; background: linear-gradient(160deg, #12412f, #0b3224); overflow: hidden; }
+  .bento-picture { padding: 0 clamp(1rem, 3vw, 2.25rem); background: radial-gradient(70% 90% at 60% 100%, #35d08d, transparent); }
   .sheet { border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-white); color: var(--color-ink); font-size: 0.9375rem; line-height: 1.5; box-shadow: 0 -1rem 3rem -1rem rgb(0 0 0 / 0.35); }
   @media (min-width: 64rem) {
     .bento { grid-template-columns: 1fr 1fr; }
@@ -231,7 +230,7 @@
   .workflow-step button { display: flex; align-items: center; gap: 0.875rem; width: 100%; min-height: 3rem; padding: 0.625rem 1rem 0.625rem 0.75rem; border-radius: inherit; text-align: left; line-height: 1.3; cursor: pointer; }
   .workflow-step:hover { border-color: var(--color-control); }
   .workflow-step svg { width: 1.125rem; flex: none; fill: none; stroke: var(--color-muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
-  .workflow-step:has([aria-expanded="true"]) { border-color: var(--color-accent); box-shadow: 0 0.75rem 1.5rem -1.25rem rgb(29 122 84 / 0.8); }
+  .workflow-step:has([aria-expanded="true"]) { border-color: var(--color-accent); box-shadow: 0 0.75rem 1.5rem -1.25rem rgb(5 117 72 / 0.8); }
   .workflow-step [aria-expanded="true"] svg { transform: rotate(180deg); }
   .screen { width: 100%; min-width: 0; border-radius: var(--radius-lg); background: var(--color-white); box-shadow: 0 1.5rem 3rem -1.5rem rgb(15 59 43 / 0.55); font-size: 0.9375rem; line-height: 1.5; }
   .screen .paper { padding: 0.875rem 1rem; border: 1px solid var(--color-line); border-left: 3px solid var(--tone); border-radius: var(--radius-sm); }

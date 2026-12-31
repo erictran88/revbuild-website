@@ -53,7 +53,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     <header data-float={away && !open ? "" : undefined} className="site-header sticky top-0 z-40">
       <div className="wrap"><div className="site-bar">
         <Link href={localePath(locale)} aria-label={t.home} className="shrink-0">
-          <Logo className="h-5 w-auto min-[24.5rem]:h-6 sm:h-[1.75rem]" />
+          <Logo className="h-5 w-auto min-[23.4rem]:h-6 sm:h-[1.75rem]" />
         </Link>
 
         <nav aria-label={t.mainNav} className="ml-auto hidden lg:block">
@@ -74,7 +74,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0">
           <LanguageSwitcher locale={locale} />
-          <a href={localePath(locale, "/contact")} data-event="consult_cta_click" className="inline-flex min-h-11 items-center rounded-full bg-accent px-3 font-medium whitespace-nowrap text-white transition-colors hover:bg-ink min-[24.5rem]:px-4 sm:px-5">{cta.consult[locale]}</a>
+          <a href={localePath(locale, "/contact")} data-event="consult_cta_click" className="inline-flex min-h-11 items-center rounded-full bg-accent px-3 font-medium whitespace-nowrap text-white transition-colors hover:bg-ink min-[23.4rem]:px-4 sm:px-5">{cta.consult[locale]}</a>
           <button
             ref={toggleRef}
             type="button"

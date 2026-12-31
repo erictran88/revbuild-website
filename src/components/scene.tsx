@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * Flat, no shadow, no second accent. Covers are 320 by 180.
  */
 const line = "#15241d";
-const green = "var(--tone, #3aa176)";
+const green = "var(--tone, #22ab74)";
 
 const Sq = ({ x, y, s, solid, ...rest }: { x: number; y: number; s: number; solid?: boolean; strokeDasharray?: string; fill?: string }) => (
   <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} fill={solid ? green : undefined} {...rest} />

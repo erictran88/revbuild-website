@@ -153,7 +153,7 @@ test("the tabs work with the keyboard, and each has its own link", async ({ page
 });
 
 test("the floating bar fits small phones", async ({ page }) => {
-  for (const width of [320, 360, 390]) {
+  for (const width of [320, 360, 375, 390]) {
     await page.setViewportSize({ width, height: 740 });
     await page.goto("/vi#quan-ly-lead");
     await expect(page.locator(".site-header")).toHaveAttribute("data-float", "");

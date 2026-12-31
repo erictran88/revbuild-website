@@ -21,12 +21,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(200deg, #dcf0e4, #fafaf9 55%)", color: "#15241d", padding: "64px 72px", fontFamily: "Body" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(200deg, #c4efd7, #fafaf9 55%)", color: "#15241d", padding: "64px 72px", fontFamily: "Body" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", height: 174 }}>
           <Logo width={250} height={50} />
           {/* The pile of blocks from the homepage, the top one solved. */}
           <svg width={174} height={174} viewBox="0 0 174 174" fill="none" stroke="#15241d" strokeWidth={3}>
-            {[[0, 2], [1, 2], [2, 2], [1, 1], [2, 1], [2, 0]].map(([x, y]) => <rect key={`${x}${y}`} x={2 + x * 58} y={2 + y * 58} width={52} height={52} rx={12} fill={y ? "none" : "#3aa176"} />)}
+            {[[0, 2], [1, 2], [2, 2], [1, 1], [2, 1], [2, 0]].map(([x, y]) => <rect key={`${x}${y}`} x={2 + x * 58} y={2 + y * 58} width={52} height={52} rx={12} fill={y ? "none" : "#22ab74"} />)}
           </svg>
         </div>
         <div style={{ display: "flex", fontFamily: "Heading", fontSize: title.length > 48 ? 60 : 76, lineHeight: 1.18, letterSpacing: "-0.015em", maxWidth: 1000 }}>{title}</div>
