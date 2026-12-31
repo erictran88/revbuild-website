@@ -36,7 +36,7 @@ export function Library({ items, locale, short }: { items: LibraryItem[]; locale
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div className={`flex flex-wrap items-center gap-x-6 gap-y-4 ${short ? "justify-center" : ""}`}>
         <FilterChips label={t.kind} options={options} value={kind} onChange={setKind} />
         {!short && (
           <input type="search" aria-label={t.search} placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} className="min-h-12 w-full rounded-sm border border-control bg-white px-4 placeholder:text-muted lg:ml-auto lg:w-72" />

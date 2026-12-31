@@ -68,7 +68,8 @@ test("the sentence on the homepage answers each job and each pain", async ({ pag
   await page.goto("/vi");
   const finder = page.locator(".finder");
   await expect(finder.locator("ol > li")).toHaveCount(5);
-  // The copy button is worth more than anything else on this page: no scrolling to reach it.
+  // One click from the top of the page to the prompt, ready to copy.
+  await page.getByRole("link", { name: "Thử một mẫu trước" }).first().click();
   if (viewport!.width >= 1024) await expect(finder.getByRole("button", { name: "Chép mẫu" })).toBeInViewport({ ratio: 1 });
   const open = await finder.getByRole("link", { name: /Mở trong Claude/ }).getAttribute("href");
   expect(new URL(open!).searchParams.get("q")).toContain("quy tắc xử lý lead");
@@ -104,7 +105,12 @@ test("the card beside the answer follows the problem, for all nine", async ({ pa
 test("the picture follows the steps of each area of work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vi");
+  await expect(page.locator("#marketing")).toBeVisible();
   const area = page.locator("#sales-pipeline");
+  await expect(area).toBeHidden();
+  await page.getByRole("tab", { name: "Sales pipeline" }).click();
+  await expect(page).toHaveURL(/#sales-pipeline$/);
+  await expect(page.locator("#marketing")).toBeHidden();
   const forecast = area.locator("dl");
   await expect(forecast).toHaveCSS("opacity", "1");
   await area.getByRole("button", { name: "Tìm cơ hội có rủi ro" }).click();
@@ -117,21 +123,52 @@ test("the picture follows the steps of each area of work", async ({ page }) => {
 
 test("a picked step stays, even when the picture only then comes into view", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/vi");
+  await page.goto("/vi#sales-pipeline");
   const area = page.locator("#sales-pipeline");
+  await expect(area).toBeVisible();
   const button = area.getByRole("button", { name: "Tìm cơ hội có rủi ro" });
   await button.evaluate((el) => { el.scrollIntoView({ block: "start", behavior: "instant" }); (el as HTMLElement).click(); });
   await expect(area.locator(".screen")).toBeInViewport({ ratio: 0.5 });
   await page.waitForTimeout(1500);
   await expect(area.locator(".screen")).toHaveAttribute("data-step", "1");
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+});
+
+test("the tabs work with the keyboard, and each has its own link", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vi#quan-ly-lead");
+  const tab = (name: string) => page.getByRole("tab", { name });
+  await expect(tab("Quản lý lead")).toHaveAttribute("aria-selected", "true");
+  await expect(tab("Quản lý lead")).toBeInViewport();
+  await tab("Quản lý lead").press("ArrowRight");
+  await expect(tab("Sales pipeline")).toBeFocused();
+  await tab("Sales pipeline").press("ArrowRight");
+  await expect(page.locator("#marketing")).toBeVisible();
+  for (const id of ["marketing", "quan-ly-lead", "sales-pipeline"]) {
+    await page.locator(`#tab-${id}`).click();
+    await expect(page.locator(`#${id} .screen`)).toHaveAttribute("data-step", "3");
+    const axe = await new AxeBuilder({ page }).include("#ung-dung").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].target}`), id).toEqual([]);
+  }
+});
+
+test("the floating bar fits small phones", async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/vi#quan-ly-lead");
+    await expect(page.locator(".site-header")).toHaveAttribute("data-float", "");
+    await page.waitForTimeout(400);
+    const [bar, menu] = [await page.locator(".site-bar").boundingBox(), await page.getByRole("button", { name: "Menu" }).boundingBox()];
+    expect(bar!.x + bar!.width - menu!.x - menu!.width, `${width}`).toBeGreaterThanOrEqual(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${width}`).toBeLessThanOrEqual(0);
+  }
 });
 
 test("the homepage closes with an invitation, and a way back to the prompts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vi");
   await page.getByLabel("Vai trò của bạn").selectOption("người làm marketing");
-  await page.getByRole("link", { name: "Thử một mẫu trước" }).click();
+  await page.getByRole("link", { name: "Thử một mẫu trước" }).last().click();
   await expect(page.locator(".finder-sentence")).toBeInViewport();
   await expect(page.getByLabel("Chỗ đang vướng")).toHaveValue("noi-dung");
 });

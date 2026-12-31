@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { leads, marketing, pipeline, workflowsUi } from "@content/workflows";
+import { deliverables, leads, marketing, pipeline, workflowsUi } from "@content/workflows";
 
 /**
  * The pictures of the three areas of work, built from text so they stay sharp and easy to edit.
@@ -56,7 +56,7 @@ export function MarketingScreen() {
   );
 }
 
-const levelLook = { high: "bg-(--tone) text-ink", mid: "bg-(--tint) text-(--tone-ink)", low: "bg-band text-muted" };
+const levelLook = { high: "bg-orange text-ink", mid: "bg-apricot-tint text-orange-ink", low: "bg-band text-muted" };
 
 export function LeadScreen() {
   const s = leads.screen;
@@ -121,5 +121,54 @@ export function PipelineScreen() {
         ))}
       </dl>
     </Frame>
+  );
+}
+
+/** A sheet that shows what the team gets, on the dark cards of the homepage. */
+function Sheet({ title, alt, children }: { title: string; alt: string; children: ReactNode }) {
+  return (
+    <div role="img" aria-label={alt} className="sheet">
+      <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3"><p className="font-semibold">{title}</p><p className="text-sm text-muted">{deliverables.sample}</p></div>
+      <div className="grid gap-2 p-4 sm:p-5">{children}</div>
+    </div>
+  );
+}
+
+export function ProcessSheet() {
+  const s = deliverables.process;
+  const row = "grid grid-cols-[1fr_1.7fr_1fr] gap-3 px-3";
+  return (
+    <Sheet title={s.title} alt={s.alt}>
+      <p className={`${row} text-sm text-muted`}>{s.columns.map((c) => <span key={c}>{c}</span>)}</p>
+      {s.rows.map((r, i) => (
+        <p key={r[0]} className={`${row} items-center rounded-sm py-2.5 leading-snug ${i === s.rows.length - 1 ? "bg-accent-tint" : "bg-band"}`}>
+          <span className="font-semibold">{r[0]}</span><span>{r[1]}</span><span className="text-muted">{r[2]}</span>
+        </p>
+      ))}
+      <p className="mt-1 rounded-sm bg-apricot-tint px-3 py-2.5 leading-snug text-orange-ink">{s.rule}</p>
+    </Sheet>
+  );
+}
+
+export function CrmSheet() {
+  const s = deliverables.crm;
+  return (
+    <Sheet title={s.title} alt={s.alt}>
+      {s.keep.map((k) => <p key={k.field} className="flex justify-between gap-4 rounded-sm border border-line px-3 py-2"><span className="font-semibold">{k.field}</span><span className="text-accent">{k.user}</span></p>)}
+      {s.drop.map((d) => <p key={d} className="flex justify-between gap-4 rounded-sm border border-dashed border-line px-3 py-2 text-muted"><span className="line-through">{d}</span><span>{s.dropped}</span></p>)}
+    </Sheet>
+  );
+}
+
+export function PromptSheet() {
+  const s = deliverables.ai;
+  return (
+    <Sheet title={s.title} alt={s.alt}>
+      {s.prompts.map((p) => <p key={p.role} className="flex items-center gap-3 rounded-sm bg-band px-3 py-2"><span className="w-24 shrink-0 text-muted">{p.role}</span><span className="font-semibold">{p.name}</span></p>)}
+      <div className="mt-1 grid grid-cols-2 gap-2 leading-snug">
+        <p className="rounded-sm bg-accent-tint px-3 py-2"><span className="block text-sm font-semibold text-accent">{s.allow.label}</span>{s.allow.text}</p>
+        <p className="rounded-sm bg-apricot-tint px-3 py-2"><span className="block text-sm font-semibold text-orange-ink">{s.deny.label}</span>{s.deny.text}</p>
+      </div>
+    </Sheet>
   );
 }

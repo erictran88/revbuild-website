@@ -147,3 +147,42 @@ export const pipeline: Area<{
     ],
   },
 };
+
+/** The pictures beside "Ba việc RevBuild làm": what the team holds in its hands at the end. Made up as well. */
+export const deliverables = {
+  sample: "Ví dụ minh họa",
+  process: {
+    title: "Quy trình bán hàng",
+    alt: "Minh họa: quy trình bán hàng một trang, mỗi giai đoạn có điều kiện chuyển bước và người phụ trách.",
+    columns: ["Giai đoạn", "Chuyển bước khi", "Ai lo"],
+    rows: [
+      ["Đã gặp", "Khách nói rõ nhu cầu", "Người bán"],
+      ["Báo giá", "Khách hẹn ngày trả lời", "Người bán"],
+      ["Đàm phán", "Khách góp ý hợp đồng", "Quản lý"],
+      ["Đã chốt", "Khách đã ký", "Người bán"],
+    ],
+    rule: "Lead mới: liên hệ trong ngày. Quá hạn thì chuyển người khác.",
+  },
+  crm: {
+    title: "Thông tin một cơ hội",
+    alt: "Minh họa: màn hình CRM chỉ giữ ba trường có người dùng đến, hai trường không ai dùng đã bị bỏ.",
+    keep: [
+      { field: "Nguồn khách", user: "Marketing xem" },
+      { field: "Bước tiếp theo", user: "Người bán xem" },
+      { field: "Ngày dự kiến chốt", user: "Quản lý xem" },
+    ],
+    drop: ["Số fax", "Ngày thành lập"],
+    dropped: "Bỏ, không ai dùng",
+  },
+  ai: {
+    title: "Bộ mẫu cho Claude",
+    alt: "Minh họa: mỗi vai trò có một mẫu riêng cho Claude, kèm quy tắc dữ liệu nào được đưa vào AI.",
+    prompts: [
+      { role: "Marketing", name: "Lịch nội dung" },
+      { role: "Người bán", name: "Tin nhắn đầu tiên" },
+      { role: "Quản lý", name: "Câu hỏi họp pipeline" },
+    ],
+    allow: { label: "Được đưa vào", text: "Câu hỏi đã bỏ tên khách" },
+    deny: { label: "Không đưa vào", text: "Số điện thoại, giá riêng" },
+  },
+};

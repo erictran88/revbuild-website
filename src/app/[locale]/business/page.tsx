@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { businessPage as t } from "@content/pages/consulting";
 import { AskPanel } from "@/components/ask-panel";
+import { Bento } from "@/components/bento";
 import { buttonClass } from "@/components/button";
 import { PageHeader } from "@/components/page-header";
 import { Questions } from "@/components/questions";
@@ -11,8 +12,6 @@ import { getLocale } from "@/lib/page";
 export async function generateMetadata({ params }: PageProps<"/[locale]/business">): Promise<Metadata> {
   return pageMetadata({ locale: await getLocale(params), ...t.seo, path: "/business", ogKey: "business" });
 }
-
-const tones = ["tone-orange", "tone-blue", ""];
 
 export default async function BusinessPage({ params }: PageProps<"/[locale]/business">) {
   const locale = await getLocale(params);
@@ -36,20 +35,13 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/busi
         </div>
       </section>
 
-      <section>
-        <div className="wrap section-y">
-          <h2 className="wide text-section">{t.parts.title}</h2>
-          <ol className="rise mt-9">
-            {t.parts.items.map((p, i) => (
-              <li key={p.title} className={`card p-6 sm:p-8 ${tones[i]}`}>
-                <h3 className="wide text-2xl">{i + 1}. {p.title}</h3>
-                <p className="mt-2 font-medium">{p.text}</p>
-                <ul className="mt-5 list-[square] space-y-2 pl-5">{p.get.map((g) => <li key={g}>{g}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Bento
+        title={t.parts.title}
+        items={t.parts.items.map((p) => ({
+          title: p.title,
+          body: <><p className="mt-3 font-medium">{p.text}</p><ul className="mt-4 list-[square] space-y-2 pl-5 marker:text-green">{p.get.map((g) => <li key={g}>{g}</li>)}</ul></>,
+        }))}
+      />
 
       <section className="bg-white">
         <div className="wrap section-y">

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center rounded-sm px-6 py-3 text-center font-medium leading-tight transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
+  "inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center font-medium leading-tight transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
 
 const variants = {
   primary: "btn-primary text-white",
